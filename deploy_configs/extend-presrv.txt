@@ -1,0 +1,8 @@
+;サイトリスト一覧ページ用の定義
+[sitelist]
+site_nmjpn = "シェーキーズ"
+
+;ベーシック認証
+[basic_auth]
+usernm = "shakeys"
+passwd = "shakeys4010"
