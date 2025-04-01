@@ -1,0 +1,78 @@
+extends /_bases/_layout
+
+//-
+  ---------------------------------------------------------
+  ページ固有のlink要素の読み込み
+  ---------------------------------------------------------
+append headStylesheet
+  link(rel="stylesheet" href=`${currentCssPath}style.css`)
+
+//-
+  ---------------------------------------------------------
+  ここからコンテンツ
+  ---------------------------------------------------------
+block contents
+  main#main
+    div.e-title
+      hgroup.e-title_hgroup
+        h1.e-title_ja #{meta[pageUrl].pageName}
+        p.e-title_en: span History
+
+    div.l-container
+      div.l-container_md
+        section.year
+          h2.year_heading 誕生#[span 1954]
+          div.year_body
+            section.yearItem.is-sacrament
+              div.yearItem_body
+                h3.yearItem_heading サクラメント生まれのピザパーラー
+                p.yearItem_text シェーキーズは1954年にアメリカはカリフォルニア州のサクラメントにて誕生しました。子供から大人まで楽しめるピザレストランチェーンとして半世紀に渡って世界中で愛されています。
+              figure.yearItem_fig
+                +avif(`${currentImgPath}fig_1954_sacramento@2x.png`, 'アメリカのカリフォルニア州の地図')
+            section.yearItem
+              div.yearItem_body
+                h3.yearItem_heading 「シェイクハンド」→「シェーキーズ」
+                p.yearItem_text シェーキーズとは、創設者の一人である"シャーウッド・ジョンソン"が喜びの表現としてお客様と何度も握手を繰り返し「シェイクハンド」→「シェー キーズ」と呼ばれるようになったことから名づけられました。#[br]シャーウッド・ジョンソンは、1954年カリフォルニア州サクラメントでお 客様一人一人が気軽にくつろげる雰囲気のピザハウスを始めました。お店は大盛況で、ジョンソンは毎日握手をしてお客様を迎え入れました。#[br]シェーキーズでは、それ以来伝統であるアメリカンクリスピーピザの味を今も引き継いでいます。
+              figure.yearItem_pic
+                +avif(`${currentImgPath}pic_1954_sherwood-johnson@2x.png`, 'シャーウッド・ジョンソン')
+            section.yearItem.is-world
+              div.yearItem_body
+                h3.yearItem_heading 世界のシェーキーズ
+                p.yearItem_text 現在では、シェーキーズ発祥の国であるアメリカはもちろん、アジアでもシェーキーズが愛されています。
+                p.yearItem_note.u-indent ※各国の店舗についてのご質問は、お返事しかねますのでご了承ください。
+                ul.worldList
+                  li.worldListItem
+                    a(href="https://www.shakeys.com/" target="_blank")
+                      div.worldListItem_flag
+                        +avif(`${currentImgPath}fig_flag_united-states.png`)
+                      div.worldListItem_body
+                        p.worldListItem_ja #[span アメリカ合衆国]
+                        p.worldListItem_en United States
+                  li.worldListItem
+                    a(href="https://www.shakeyspizza.ph/" target="_blank")
+                      div.worldListItem_flag
+                        +avif(`${currentImgPath}fig_flag_philippines.png`)
+                      div.worldListItem_body
+                        p.worldListItem_ja #[span フィリピン]
+                        p.worldListItem_en Philippines
+
+        section.year
+          h2.year_heading 日本上陸#[span 1973]
+          div.year_body
+            section.yearItem.is-pioneer
+              div.yearItem_body
+                h3.yearItem_heading 日本でのピザのパイオニア
+                p.yearItem_text アメリカカリフォルニア州サクラメントで生まれたシェーキーズが日本に上陸したのは、日本のフードビジネス草創期まっただ中の1973年。赤坂に一号店（現在は閉店）をオープンし、以来40年以上に渡って日本でのピザのパイオニアとして、たくさんのピザ好きのお客様にご利用いただいております。
+              figure.yearItem_fig
+                +avif(`${currentImgPath}pic_1973_pioneer@2x.png`)
+            section.yearItem
+              div.yearItem_body
+                h3.yearItem_heading ランチバイキング
+                p.yearItem_text オープン当時、まだ日本では一般的とは言えなかったピザを「ランチバイキング」によってリーズナブルな価格で気軽に楽しめる新しいアメリカンフードとして位置づけたのです。確かな品質に加え、日本でのピザのパイオニアとして、広くその名をしられることとなりました。
+              figure.yearItem_pic
+                +avif(`${currentImgPath}pic_1973_viking@2x.png`, alt="ランチバイキングの様子")
+            section.yearItem
+              div.yearItem_body
+                h3.yearItem_heading We Serve Fun
+                p.yearItem_text 当時に比べ、イタリアのナポリピザ・宅配ピザに代表されるパンタイプのピザなど多様な選択肢がある中、従来の手法で「サクッとした食感のアメリカ ンタイプピザ」をかたくなに作り続けていく事が出来るのは、ひとえに「ピザといったらシェーキーズ」と支持していただけるファンの方々に支えられ ているおかげです。
+                p.yearItem_text 今までも、これからも、アメリカンタイプのピザを気軽に楽しめるピザレストランとして「We Serve Fun」をモットーにお客様に喜んで頂けるお店作りを心がけています。

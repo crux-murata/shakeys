@@ -1,0 +1,197 @@
+@use 'sass:color';
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+ * 汎用ボタン
+ * ------------------------------------------------------------ */
+
+/* 01
+* -------------------------------------------------- */
+.e-btn01 {
+  display: inline-grid;
+  grid-template-columns: repeat(2, auto);
+  column-gap: f.rem(10px);
+  align-items: center;
+  justify-content: center;
+  min-inline-size: f.rem(230px);
+  min-block-size: f.rem(50px);
+  padding-block: f.rem(v.$space10);
+  padding-inline: f.rem(v.$space30);
+  margin-block-start: f.rem(v.$space40);
+  font-weight: 900;
+  line-height: v.$line-height16;
+  text-align: center;
+  cursor: pointer;
+  background-color: v.$main-color;
+  border: 0;
+  border-radius: var(--border-radius-infinity);
+  @include m.reset-link(v.$sub-color04);
+  @include m.transition(background-color);
+  &::before {
+    font-size: f.rem(v.$font-size16);
+    content: f.ico(circle_next);
+    @include m.iconfont-reset;
+  }
+  &:visited,
+  &:hover,
+  &:active {
+    color: v.$sub-color04;
+  }
+  &.is-hover,
+  a.is-hover & {
+    background-color: v.$sub-color03;
+  }
+
+  // アイコンの設定
+  &[target='_blank'] {
+    &::before {
+      font-size: 1.2em;
+      content: f.ico(blank);
+    }
+  }
+  &[href$='.pdf'] {
+    &::before {
+      font-size: 1.3em;
+      content: f.ico(pdf);
+    }
+  }
+  &[href^='tel:'] {
+    &::before {
+      font-size: 1.3em;
+      content: f.ico(tel);
+    }
+  }
+
+  // 横幅の設定
+  &[data-btn-width='auto'] {
+    min-inline-size: auto;
+  }
+  &[data-btn-width='fluid'] {
+    min-inline-size: 100%;
+  }
+
+  // フォントの大きさ
+  &[data-btn-font='large'] {
+    font-size: f.clamp-vw(lg, md, v.$font-size24, v.$font-size20);
+    line-height: v.$line-height12;
+  }
+}
+@include m.mq(max, sm) {
+  .e-btn01 {
+    &:not([data-btn-width='auto']) {
+      inline-size: 100%;
+      min-inline-size: auto !important;
+      max-inline-size: f.rem(400px);
+    }
+  }
+}
+
+/* 02
+* -------------------------------------------------- */
+.e-btn02 {
+  position: relative;
+  display: inline-grid;
+  min-inline-size: f.rem(280px);
+  block-size: 100%;
+  min-block-size: f.rem(65px);
+  padding-block: f.rem(10px);
+  padding-inline: 1em;
+  margin-block-start: 40px;
+  overflow: hidden;
+  font-weight: 900;
+  line-height: v.$line-height16;
+  text-align: center;
+  cursor: pointer;
+  background: linear-gradient(182deg, v.$main-color 2.85%, #670005 99.49%);
+  background-color: v.$main-color;
+  border: 0;
+  border-radius: v.$radius10;
+  @include m.reset-link(#fff);
+  &::before {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    content: '';
+    background: var(
+      --gradation02,
+      linear-gradient(180deg, v.$sub-color03 0%, #633816 100%)
+    );
+    opacity: 0;
+    @include m.transition(opacity);
+  }
+  span {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: repeat(2, auto);
+    column-gap: f.rem(5px);
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    text-align: center;
+    &::before {
+      content: f.ico(circle_next);
+      @include m.iconfont-reset;
+    }
+  }
+  &:visited,
+  &:hover,
+  &:active {
+    color: v.$sub-color04;
+  }
+  &:active {
+    transform: scale(0.98);
+  }
+  &.is-hover {
+    background-color: v.$sub-color03;
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  // アイコンの設定
+  &[target='_blank'] {
+    span {
+      &::before {
+        font-size: 1.2em;
+        content: f.ico(blank);
+      }
+    }
+  }
+  &[href$='.pdf'] {
+    span {
+      &::before {
+        font-size: 1.3em;
+        content: f.ico(pdf);
+      }
+    }
+  }
+  &[href^='tel:'] {
+    span {
+      &::before {
+        font-size: 1.3em;
+        content: f.ico(tel);
+      }
+    }
+  }
+
+  // 横幅の設定
+  &[data-btn-width='auto'] {
+    min-inline-size: auto;
+  }
+  &[data-btn-width='fluid'] {
+    min-inline-size: 100%;
+  }
+}
+@include m.mq(max, sm) {
+  .e-btn02 {
+    &:not([data-btn-width='auto']) {
+      inline-size: 100%;
+      min-inline-size: auto !important;
+      max-inline-size: f.rem(400px);
+    }
+  }
+}

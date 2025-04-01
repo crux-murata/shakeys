@@ -1,0 +1,14 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+* フリーエリア
+* ------------------------------------------------------------ */
+.freeArea {
+  padding-block: f.clamp-vw(lg, sm, v.$space60, v.$space30);
+  padding-inline: f.clamp-vw(lg, sm, v.$space60, v.$space20);
+  margin-block-start: f.rem(v.$space60);
+  background-color: #fff;
+  border-radius: v.$radius20;
+}

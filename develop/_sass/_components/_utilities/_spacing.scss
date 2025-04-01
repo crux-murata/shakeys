@@ -1,0 +1,52 @@
+$num: 5;
+
+/* ------------------------------------------------------------
+ * マージン
+ * ------------------------------------------------------------ */
+@for $i from 1 through 10 {
+  .u-mt#{$i * $num} {
+    margin-block-start: #{$i * $num}px !important;
+  }
+  .u-mr#{$i * $num} {
+    margin-inline-end: #{$i * $num}px !important;
+  }
+  .u-mb#{$i * $num} {
+    margin-block-end: #{$i * $num}px !important;
+  }
+  .u-ml#{$i * $num} {
+    margin-inline-start: #{$i * $num}px !important;
+  }
+}
+.u-mt1em {
+  margin-block-start: 1em !important;
+}
+.u-mt1_5em {
+  margin-block-start: 1.5em !important;
+}
+.u-mt2em {
+  margin-block-start: 2em !important;
+}
+.u-mt2_5em {
+  margin-block-start: 2.5em !important;
+}
+.u-mt3em {
+  margin-block-start: 3em !important;
+}
+
+/* ------------------------------------------------------------
+ * パディング
+ * ------------------------------------------------------------ */
+@for $i from 1 through 10 {
+  .u-pt#{$i * $num} {
+    padding-block-start: #{$i * $num}px !important;
+  }
+  .u-pr#{$i * $num} {
+    padding-inline-end: #{$i * $num}px !important;
+  }
+  .u-pb#{$i * $num} {
+    padding-block-end: #{$i * $num}px !important;
+  }
+  .u-pl#{$i * $num} {
+    padding-inline-start: #{$i * $num}px !important;
+  }
+}

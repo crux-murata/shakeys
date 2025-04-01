@@ -1,0 +1,25 @@
+<mt:Ignore>
+========================================
+名前 : m-announcement
+========================================
+</mt:Ignore>
+
+<mt:SetVar name="linkData" />
+<mt:SetVar name="blank" />
+
+<mt:If tag="cf_linkpdf">
+  <mt:cf_linkpdfAsset>
+    <mt:SetVarBlock name="linkData"><mt:AssetURL></mt:SetVarBlock>
+  </mt:cf_linkpdfAsset>
+<mt:ElseIf tag="cf_linkurl">
+  <mt:SetVarBlock name="linkData"><mt:cf_linkurl></mt:SetVarBlock>
+</mt:If>
+
+<article class="announcementItem">
+  <a href="<mt:Var name="linkData" encode_html="1"/>" <mt:If tag="cf_blank" >target="_blank"</mt:If>>
+    <p class="announcementItem_date">
+      <time datetime="<mt:EntryDate format="%Y-%m-%d"/>"><mt:EntryDate format="%Y年%b月%e日" strip=""/></time>
+    </p>
+    <h3 class="announcementItem_heading"><span><mt:EntryTitle encode_html="1"/></span></h3>
+  </a>
+</article>

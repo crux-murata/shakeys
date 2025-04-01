@@ -1,0 +1,37 @@
+# root = true | false
+# trueに設定することで、上位階層の.editorconfigを探索しなくなります。
+
+# indent_style = tab | space
+# インデントの種類を指定します。
+
+# indent_size = Integer（整数） | tab
+# 1インデントあたりの半角スペース数を指定します。
+# indent_sizeの値にtabを指定した場合は、tab_widthで設定した値が使用されます。
+
+# tab_width = A Positive Integer（正の整数）
+# インデントがタブの場合の、1インデントの幅を正の整数で指定します。
+
+# end_of_line = lf | cr | crlf
+# 改行コードを指定します。
+
+# charset = latin1 | utf-8 | utf-8-bom | utf-16be | utf-16le
+# 文字コードを指定します。
+
+# trim_trailing_whitespace = true | false
+# 行末（改行コードの前）にある空白文字（スペースやタブ）を削除します。
+
+# insert_final_newline = true | false
+# 最後の行に空行を入れます。
+
+root = true
+
+[*]
+charset                  = utf-8
+indent_style             = space
+indent_size              = 2
+end_of_line              = lf
+trim_trailing_whitespace = true
+insert_final_newline     = true
+
+[*.php]
+indent_style = tab

@@ -1,0 +1,59 @@
+@use '_functions/' as f;
+
+// ---------------------------------------------------------
+// アイコンフォント絶対配置
+// @include m.iconfont-absolute(before or after, フォント名, top, right, bottom, left, サイズ, 色);
+// @include m.iconfont-absolute(before or after, $font-name:, $top:, $right:, $bottom:, $left:, $font-size:, $color:);
+// ---------------------------------------------------------
+@mixin iconfont-absolute(
+  $before-or-after,
+  $font-name,
+  $top: null,
+  $right: null,
+  $bottom: null,
+  $left: null,
+  $font-size: null,
+  $color: null
+) {
+  position: relative;
+  &::#{$before-or-after} {
+    position: absolute;
+    font-family: icons;
+    font-size: $font-size;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    line-height: 1;
+    color: $color;
+    text-decoration: none;
+    text-transform: none;
+    speak: none;
+    content: f.ico($font-name);
+    @if $top != 50% {
+      inset-block-start: $top;
+    }
+    @if $bottom != 50% {
+      inset-block-end: $bottom;
+    }
+    @if $left != 50% {
+      inset-inline-start: $left;
+    }
+    @if $right != 50% {
+      inset-inline-end: $right;
+    }
+    @if ($top == 50% or $bottom == 50%) and ($right == 50% or $left == 50%) {
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      transform: translate(-50%, -50%);
+    } @else {
+      @if $top == 50% or $bottom == 50% {
+        inset-block-start: 50%;
+        transform: translateY(-50%);
+      }
+      @if $right == 50% or $left == 50% {
+        inset-inline-start: 50%;
+        transform: translateX(-50%);
+      }
+    }
+  }
+}

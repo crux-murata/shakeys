@@ -1,0 +1,13 @@
+@use '_variables/_sass/' as v;
+@use '_functions' as f;
+@use '_mixins' as m;
+
+/* ------------------------------------------------------------
+ * コンテンツ
+ * ------------------------------------------------------------ */
+.l-contents {
+  display: flow-root;
+  padding-block-end: f.rem(v.$space10);
+  overflow: hidden;
+  line-height: v.$line-height20;
+}

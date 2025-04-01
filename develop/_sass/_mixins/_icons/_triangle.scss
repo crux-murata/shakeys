@@ -1,0 +1,67 @@
+@use 'sass:map';
+
+// ---------------------------------------------------------
+// 三角形
+// ---------------------------------------------------------
+// @include m.ico-triangle(before or after, up-left or up-right or down-right or down-left or up or right or down, top or right or bottom or left, left, 幅, 高さ, 色);
+// @include m.ico-triangle(before or after, $direction:, $top:, $right:, $bottom:, $left:, $width:, $height:, $color:);
+// ---------------------------------------------------------
+@mixin ico-triangle(
+  $before-or-after,
+  $direction: null,
+  $top: null,
+  $right: null,
+  $bottom: null,
+  $left: null,
+  $width: 1em,
+  $height: 1em,
+  $color: currentColor
+) {
+  position: relative;
+  &::#{$before-or-after} {
+    $direction-map: (
+      up: polygon(50% 0, 0 100%, 100% 100%),
+      right: polygon(0 0, 0% 100%, 100% 50%),
+      down: polygon(0 0, 100% 0%, 50% 100%),
+      left: polygon(0 50%, 100% 100%, 100% 0),
+      up-left: polygon(100% 0, 0 0, 0 100%),
+      up-right: polygon(100% 0, 0 0, 100% 100%),
+      down-right: polygon(100% 0, 0 100%, 100% 100%),
+      down-left: polygon(0 0, 0 100%, 100% 100%)
+    );
+
+    position: absolute;
+    display: block;
+    inline-size: $width;
+    block-size: $height;
+    clip-path: #{map.get($direction-map, $direction)};
+    content: '';
+    background-color: $color;
+    @if $top != 50% {
+      inset-block-start: $top;
+    }
+    @if $bottom != 50% {
+      inset-block-end: $bottom;
+    }
+    @if $left != 50% {
+      inset-inline-start: $left;
+    }
+    @if $right != 50% {
+      inset-inline-end: $right;
+    }
+    @if ($top == 50% or $bottom == 50%) and ($right == 50% or $left == 50%) {
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      transform: translate(-50%, -50%);
+    } @else {
+      @if $top == 50% or $bottom == 50% {
+        inset-block-start: 50%;
+        transform: translateY(-50%);
+      }
+      @if $right == 50% or $left == 50% {
+        inset-inline-start: 50%;
+        transform: translateX(-50%);
+      }
+    }
+  }
+}

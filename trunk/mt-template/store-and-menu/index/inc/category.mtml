@@ -1,0 +1,20 @@
+<mt:Ignore>
+========================================
+名前 : 【インクルード】カテゴリー一覧
+出力 : assets/cmsinc/category.html
+========================================
+</mt:Ignore>
+<mt:SubCategories top="1">
+    <mt:SubCatisFirst>
+<nav class="areaNav">
+    <ul class="areaNavList">
+        <li class="areaNavList_item"><a href="/store-and-menu/">すべて</a></li>
+    </mt:SubCatisFirst>
+    <mt:If tag="CategoryCount" ge="1">
+        <li class="areaNavList_item"><a href="<mt:CategoryArchiveLink remove_host="1">"><mt:CategoryLabel></a></li>
+    </mt:If>
+    <mt:SubCatisLast>
+    </ul>
+</nav>
+    </mt:SubCatisLast>
+</mt:SubCategories>

@@ -1,0 +1,132 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+ * パンくず
+ * ------------------------------------------------------------ */
+.e-breadcrumbs {
+  background-color: #fff;
+}
+.e-breadcrumbsList {
+  --min-height: #{f.clamp-vw(md, sm, 60px, 50px)};
+  --background-color-rgb: 255 255 255;
+  --shadow-size: var(--page-gap);
+  --shadow-color-rgb: 0 0 0;
+  --shadow-opacity: 0.4;
+
+  display: flex;
+  li {
+    a,
+    &:last-child {
+      display: flex;
+      column-gap: f.rem(v.$space10);
+      align-items: center;
+      min-block-size: var(--min-height);
+      padding-block: f.rem(v.$space5);
+      font-size: f.rem(v.$font-size14);
+      line-height: 1;
+    }
+    a {
+      padding-inline-start: f.rem(v.$space10);
+      color: inherit;
+      text-decoration: none;
+      @include m.transition(color);
+      &::after {
+        font-size: f.rem(v.$font-size10);
+        color: v.$base-text-color;
+        content: f.ico(next);
+        @include m.iconfont-reset;
+      }
+      span {
+        text-decoration: underline transparent;
+        text-underline-offset: 0.25em;
+        @include m.transition(text-decoration);
+      }
+      &.is-hover {
+        color: v.$main-color;
+        span {
+          text-decoration: underline;
+        }
+      }
+    }
+    &:first-child {
+      a {
+        font-family: v.$font-lexend;
+        font-size: f.clamp-vw(md, sm, v.$font-size16, v.$font-size14);
+        font-weight: 900;
+        color: v.$main-color;
+        text-transform: uppercase;
+        &.is-hover {
+          color: v.$base-text-color;
+        }
+        &::before {
+          font-size: f.clamp-vw(md, sm, v.$font-size18, v.$font-size16);
+          content: f.ico(home);
+          @include m.iconfont-reset;
+        }
+      }
+    }
+    &[aria-current='page'] {
+      padding-inline-start: f.rem(v.$space10);
+      color: v.$main-color;
+    }
+  }
+}
+@include m.mq(min, md) {
+  .e-breadcrumbsList {
+    flex-wrap: wrap;
+    align-items: center;
+    max-inline-size: f.rem(v.$contents-width-max);
+    margin-inline: auto;
+  }
+}
+@include m.mq(max, md) {
+  .e-breadcrumbsList {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(var(--background-color-rgb)) 50%,
+        rgb(var(--background-color-rgb) / 0)
+      ),
+      linear-gradient(
+          90deg,
+          rgb(var(--background-color-rgb) / 0),
+          rgb(var(--background-color-rgb)) 50%
+        )
+        0 100%,
+      radial-gradient(
+        farthest-side at 0 50%,
+        rgb(var(--shadow-color-rgb) / var(--shadow-opacity)),
+        transparent
+      ),
+      radial-gradient(
+          farthest-side at 100% 50%,
+          rgb(var(--shadow-color-rgb) / var(--shadow-opacity)),
+          transparent
+        )
+        0 100%;
+    background-color: rgb(var(--background-color-rgb));
+    background-repeat: no-repeat;
+    background-attachment: local, local, scroll, scroll;
+    background-position:
+      0 0,
+      100%,
+      0 0,
+      100%;
+    background-size:
+      calc(var(--shadow-size) * 2) 100%,
+      calc(var(--shadow-size) * 2) 100%,
+      var(--shadow-size) 100%,
+      var(--shadow-size) 100%;
+    li {
+      white-space: nowrap;
+      a,
+      &:last-child {
+        min-block-size: var(--min-height);
+      }
+    }
+  }
+}

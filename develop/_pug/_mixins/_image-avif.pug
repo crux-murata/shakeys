@@ -1,0 +1,65 @@
+//- AVIF画像を<picture>タグを利用して表示させるためのmixin
+  引数：
+    src：画像のパス。ファイル名に「@倍率」を含めると<srcset>タグに指定倍率分のファイル名が出力されます。
+    alt：img要素のalt属性。引数を指定しない場合、空（alt=""）となります。
+    isFluid：画像のstyle属性（width、max-inline-size）を出力したくない場合は true を指定する。
+  Pug：
+    +avif('image@2x.png', '代替テキスト', true)(img 要素の属性=属性値)
+    img 要素の属性を出力したくない場合は false を指定する。(loading=false)
+  HTML：
+    <picture>
+      <source srcset="image.avif, image@2x.avif 2x" width="1000" height="600" type="image/avif">
+      <img style="inline-size: 100%; max-inline-size: 62.50rem;" src="image.png" srcset="image.png, image@2x.png 2x" alt="代替テキスト" width="1000" height="600" loading="lazy">
+    </picture>
+mixin avif(src, alt='', isFluid=false)
+  -
+    const {hasDensity, imagePath, imageExtension, imageWidth, imageHeight, excludeExtensionPath} = getImageInfo(src)
+    const imageWidthRem = (imageWidth / baseFontSize).toFixed(2) + 'rem'
+    const style = isFluid ? false : `inline-size: min(100%, ${imageWidthRem});`
+    let {avifPath} = getImageInfo(src)
+    let srcset = hasDensity ? imagePath : false
+  picture
+    if block
+      block
+    if (hasDensity)
+      -
+        const density = src.match(/^.*@([0-9])x\.(png|jpg)$/)[1]
+      - for (let i = 2; i <= density; i++)
+        -
+          avifPath += `, ${excludeExtensionPath}@${i}x.${imageExtension}.avif ${i}x`
+          srcset += `, ${excludeExtensionPath}@${i}x.${imageExtension} ${i}x`
+    source(srcset=avifPath width=imageWidth height=imageHeight type="image/avif")
+    img(style=style src=imagePath srcset=srcset alt=alt width=imageWidth height=imageHeight loading="lazy")&attributes(attributes)
+
+//- <source>タグを出力するmixin
+  +avif内にネストして記述します。
+  引数：
+    mediaWidth：ブレイクポイントを管理している変数(md、sm)、またはピクセル値（xxxpx）。
+    src：画像のパス。ファイル名に「@倍率」を含めると<srcset>タグに指定倍率分のファイル名が出力されます。
+    mediaFeature：メディア特性。「max」または「min」のみ設定可能。初期値は「max」。
+  Pug：
+    +avif('lg@2x.png', "代替テキスト")(img 要素の属性=属性値)
+      +avifSource(sm, 'sm.png')
+  HTML：
+    <picture>
+      <source media="(max-width: 520px)" srcset="sm.avif" width="800" height="600" type="image/avif">
+      <source media="(max-width: 520px)" srcset="sm.png" width="800" height="600">
+      <source srcset="lg.avif, lg@2x.avif 2x" width="1000" height="600" type="image/avif">
+      <img style="inline-size: 100%; max-inline-size: 62.50rem;" src="lg.png" srcset="lg.png, lg@2x.png 2x" alt="代替テキスト" width="1000" height="600" loading="lazy">
+    </picture>
+mixin avifSource(mediaWidth, src, mediaFeature='max')
+  -
+    const {hasDensity, imagePath, imageExtension, imageWidth, imageHeight, excludeExtensionPath} = getImageInfo(src)
+    let {avifPath} = getImageInfo(src)
+    let srcset = hasDensity ? imagePath : src
+  if (mediaWidth !== 'md' || mediaWidth !== 'sm')
+    - mediaWidth = mediaWidth
+  if (hasDensity)
+    -
+      const density = src.match(/^.*@([0-9])x\.(png|jpg)$/)[1]
+    - for (let i = 2; i <= density; i++)
+      -
+        avifPath += `, ${excludeExtensionPath}@${i}x.${imageExtension}.avif ${i}x`
+        srcset += `, ${excludeExtensionPath}@${i}x.${imageExtension} ${i}x`
+  source(media=`(${mediaFeature}-width: ${mediaWidth})` srcset=avifPath width=imageWidth height=imageHeight type="image/avif")
+  source(media=`(${mediaFeature}-width: ${mediaWidth})` srcset=srcset width=imageWidth height=imageHeight)

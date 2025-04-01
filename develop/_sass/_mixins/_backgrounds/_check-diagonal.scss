@@ -1,0 +1,36 @@
+@use 'sass:color';
+
+// ---------------------------------------------------------
+// 斜めチェック
+// @include m.bg-check-diagonal(チェックの色, チェックの大きさ, 背景色, 透明度);
+// @include m.bg-check-diagonal($check-color:, $check-size:, $background-color:, $opacity:);
+// ---------------------------------------------------------
+@mixin bg-check-diagonal(
+  $check-color: #000,
+  $check-size: 20px,
+  $background-color: #fff,
+  $opacity: 1
+) {
+  background-color: $background-color;
+  background-image: linear-gradient(
+      -45deg,
+      color.adjust($check-color, $alpha: (1 - $opacity) * -1) 25%,
+      transparent 25%,
+      transparent 50%,
+      color.adjust($check-color, $alpha: (1 - $opacity) * -1) 50%,
+      color.adjust($check-color, $alpha: (1 - $opacity) * -1) 75%,
+      transparent 75%,
+      transparent 100%
+    ),
+    linear-gradient(
+      45deg,
+      color.adjust($check-color, $alpha: (1 - $opacity) * -1) 25%,
+      transparent 25%,
+      transparent 50%,
+      color.adjust($check-color, $alpha: (1 - $opacity) * -1) 50%,
+      color.adjust($check-color, $alpha: (1 - $opacity) * -1) 75%,
+      transparent 75%,
+      transparent 100%
+    );
+  background-size: ($check-size * 2) ($check-size * 2);
+}

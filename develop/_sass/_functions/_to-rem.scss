@@ -1,0 +1,13 @@
+@use 'sass:math';
+@use '_variables/_sass/' as v;
+@use '_functions/_strip-unit' as f;
+@use '_functions/to-fixed';
+
+// ------------------------------------------------------------
+// px を rem に変換
+// rem($px);
+// ------------------------------------------------------------
+@function rem($px) {
+  $num: f.strip-unit(math.div($px, v.$base-font-size));
+  @return #{to-fixed.decimal-floor($num, 4)}rem;
+}

@@ -1,0 +1,14 @@
+@use 'sass:color';
+
+// ---------------------------------------------------------
+// グラデーション
+// @include m.bg-gradient(角度●●deg, 色, 色相差の割合20%);
+// @include m.bg-gradient($angle:deg, $color:, $amount:%);
+// ---------------------------------------------------------
+@mixin bg-gradient($angle: 180deg, $color: #0bd, $amount: 20%) {
+  background: linear-gradient(
+    $angle,
+    $color,
+    color.adjust-hue($color, $amount)
+  );
+}

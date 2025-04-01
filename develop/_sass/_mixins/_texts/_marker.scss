@@ -1,0 +1,11 @@
+// ---------------------------------------------------------
+// 蛍光ペンで線を引いたような効果
+// @include m.marker(線の幅（0%太い←→細い100%）, 線の色);
+// @include m.marker($border-size:, $border-color:);
+// ---------------------------------------------------------
+@mixin marker($border-size: 50%, $border-color: #ffff00) {
+  background: linear-gradient(
+    transparent $border-size,
+    $border-color $border-size
+  );
+}

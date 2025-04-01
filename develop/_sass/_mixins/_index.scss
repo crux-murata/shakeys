@@ -1,0 +1,34 @@
+// 背景
+@forward '_backgrounds/check';
+@forward '_backgrounds/check-diagonal';
+@forward '_backgrounds/dot';
+@forward '_backgrounds/gradient';
+@forward '_backgrounds/stripe';
+@forward '_backgrounds/stripe-diagonal';
+@forward '_backgrounds/stripes';
+
+// アイコン
+@forward '_icons/arrow';
+@forward '_icons/check';
+@forward '_icons/circle';
+@forward '_icons/font-absolute';
+@forward '_icons/font-inline';
+@forward '_icons/font-reset';
+@forward '_icons/symbol';
+@forward '_icons/triangle';
+
+// テキスト
+@forward '_texts/ellipsis';
+@forward '_texts/gradient-text';
+@forward '_texts/marker';
+@forward '_texts/reset-link';
+@forward '_texts/text-divider';
+@forward '_texts/text-side-diagonal-line';
+
+// ユーティリティ
+@forward '_utilities/clearfix';
+@forward '_utilities/container-query';
+@forward '_utilities/media-query';
+@forward '_utilities/transition';
+@forward '_utilities/visually-hidden';
+@forward '_utilities/avif-background-image';

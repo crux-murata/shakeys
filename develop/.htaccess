@@ -1,0 +1,113 @@
+#------------------------------------------------------------
+# HTTPステータスコードによる振り分け
+#------------------------------------------------------------
+# 空404エラーページを設定
+ErrorDocument 404 /404.html
+
+#------------------------------------------------------------
+# リダイレクト
+#------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # index.htmlなしのURLに統一
+  RewriteCond %{THE_REQUEST} ^.*/index\.s?html
+  RewriteRule ^(.*)index\.s?html$ /$1 [R=301,L]
+
+  # 旧ページから新ページへリダイレクト
+  RewriteBase /
+
+  ## 店舗ページのリダイレクト
+  RewriteRule ^store/?(index.html)?$ /store-and-menu/ [L,R=301]
+  RewriteRule ^store/SEISEKISAKURAGAOKA/?(index.php)?$ /store-and-menu/seiseki-sakuragaoka.html [L,R=301]
+  RewriteRule ^store/SHINJUKUDORI/?(index.php)?$ /store-and-menu/shinjuku-seno-bldg.html [L,R=301]
+  RewriteRule ^store/IKEBUKURO/?(index.php)?$ /store-and-menu/ikebukuro-higashiguchi.html [L,R=301]
+  RewriteRule ^store/KICHIJOJI/?(index.php)?$ /store-and-menu/kichijoji.html [L,R=301]
+  RewriteRule ^store/aeonmallzama/?(index.php)?$ /store-and-menu/aeonmall-zama.html [L,R=301]
+  RewriteRule ^store/YOKOHAMANISHIGUCHI/?(index.php)?$ /store-and-menu/yokohama-nishiguchi.html [L,R=301]
+  RewriteRule ^store/lalaport/?(index.php)?$ /store-and-menu/lalaport-tokyo-bay.html [L,R=301]
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s+/store/FKD%20UTSUNOMIYA/?(index.php)?\s [NC]
+  RewriteRule ^store/FKD\ UTSUNOMIYA/?(index.php)?$ /store-and-menu/interpark.html [L,R=301]
+  RewriteRule ^store/YOMIURILAND/?(index.php)?$ /store-and-menu/yomiuriland.html [L,R=301]
+  RewriteRule ^store/ANNEXKAWATOKU/?(index.php)?$ /store-and-menu/annex-kawatoku.html [L,R=301]
+  RewriteRule ^store/MARKISSHIZUOKA/?(index.php)?$ /store-and-menu/markis-shizuoka.html [L,R=301]
+  RewriteRule ^store/PLAZAHOUSE/?(index.php)?$ /store-and-menu/plazahouse.html [L,R=301]
+  RewriteRule ^store/TSUBOKAWA/?(index.php)?$ /store-and-menu/tsubogawa.html [L,R=301]
+  RewriteRule ^store/AEONHAEBARU/?(index.php)?$ /store-and-menu/aeon-haebaru.html [L,R=301]
+
+  ## メニューPDFのリダイレクト
+  RewriteRule ^store/docs/sh_menu.pdf$ /store-and-menu/upfiles/sh_menu.pdf [L,R=301]
+  RewriteRule ^store/docs/sh_menu_kawatoku.pdf$ /store-and-menu/upfiles/sh_menu_kawatoku.pdf [L,R=301]
+  RewriteRule ^store/docs/sh_menu_fc.pdf$ /store-and-menu/upfiles/sh_menu_fc.pdf [L,R=301]
+  RewriteRule ^store/docs/sh_tomenu.pdf$ /store-and-menu/upfiles/sh_tomenu.pdf [L,R=301]
+  RewriteRule ^store/docs/sh_tomenu_IP.pdf$ /store-and-menu/upfiles/sh_tomenu_IP.pdf [L,R=301]
+  RewriteRule ^store/docs/sh_tomenu_kawatoku.pdf$ /store-and-menu/upfiles/sh_tomenu_kawatoku.pdf [L,R=301]
+  RewriteRule ^store/docs/sh_tomenu_shizuoka.pdf$ /store-and-menu/upfiles/sh_tomenu_shizuoka.pdf [L,R=301]
+  RewriteRule ^store/docs/sh_tomenu_fc.pdf$ /store-and-menu/upfiles/sh_tomenu_fc.pdf [L,R=301]
+  RewriteRule ^store/docs/sh_eimenu_shinjuku.pdf$ /store-and-menu/upfiles/sh_eimenu_shinjuku.pdf [L,R=301]
+  RewriteRule ^store/docs/sh_eimenu.pdf$ /store-and-menu/upfiles/sh_eimenu.pdf [L,R=301]
+  RewriteRule ^store/docs/sh_eimenu_kichijoji.pdf$ /store-and-menu/upfiles/sh_eimenu_kichijoji.pdf [L,R=301]
+  RewriteRule ^store/docs/sh_eimenu_fc.pdf$ /store-and-menu/upfiles/sh_eimenu_fc.pdf [L,R=301]
+  RewriteRule ^store/docs/sh_tomenu_fc.pdf$ /store-and-menu/upfiles/sh_tomenu_fc.pdf [L,R=301]
+
+  ## Newsのリダイレクト
+  RewriteRule ^news/2022_1116_takeaway.html$ /delivery/ [L,R=301]
+
+  ## シェーキーズの安全・安心のリダイレクト
+  RewriteRule ^quality/oishisa/?.*$ /quality/ [L,R=301]
+  RewriteRule ^quality/gensen-sozai/?.*$ /quality/ [L,R=301]
+  RewriteRule ^quality/gensanchi/?.*$ /quality/ [L,R=301]
+  RewriteRule ^quality/docs/sh_production.pdf$ /quality/ [L,R=301]
+</IfModule>
+
+#------------------------------------------------------------
+# Gzip圧縮
+#------------------------------------------------------------
+<IfModule mod_deflate.c>
+  SetOutputFilter DEFLATE
+  BrowserMatch ^Mozilla/4 gzip-only-text/html
+  BrowserMatch ^Mozilla/4\.0[678] no-gzip
+  BrowserMatch \bMSI[E] !no-gzip !gzip-only-text/html
+  SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|ico)$ no-gzip dont-vary
+  Header append Vary User-Agent env=!dont-vary
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine on
+  RewriteCond %{HTTP:Accept-Encoding} gzip
+  RewriteCond %{REQUEST_URI} (\.css|\.js)$
+  RewriteCond %{REQUEST_FILENAME}\.gz -s
+  RewriteRule .* %{REQUEST_URI}.gz [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.css\.gz$">
+    ForceType text/css
+    AddEncoding x-gzip .gz
+  </FilesMatch>
+
+  <FilesMatch "\.js\.gz$">
+    ForceType application/x-javascript
+    AddEncoding x-gzip .gz
+  </FilesMatch>
+</IfModule>
+
+#------------------------------------------------------------
+# キャッシュコントロール
+#------------------------------------------------------------
+<IfModule mod_headers.c>
+  # 1時間
+  <FilesMatch "\.(html)(\.gz)?$">
+    Header set Cache-Control "max-age=3600, public"
+  </FilesMatch>
+
+  # 2週間
+  <FilesMatch "\.(css|js|gif|jpe?g|png|webp|avif|svg|pdf)(\.gz)?$">
+    Header set Cache-Control "max-age=1209600, public"
+  </FilesMatch>
+
+  # 1年
+  <FilesMatch "\.(ico|woff|woff2)$">
+    Header set Cache-Control "max-age=31536000, public"
+  </FilesMatch>
+</IfModule>

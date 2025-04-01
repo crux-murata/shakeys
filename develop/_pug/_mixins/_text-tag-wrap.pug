@@ -1,0 +1,25 @@
+//- 文字列を分解してタグで囲むmixin
+  str - [string] 文字列
+  tag - [string] タグ
+  brIndexs - [mumber] brを挿入したい文字番号（カンマ区切りで複数指定可能）
+  Pug：
+    +textTagWrap("あかさたな", "span", 2, 4)("属性を設定する場合ここに記述")
+  HTML：
+    <span>あ</span>
+    <span>か</span>
+    <br>
+    <span>さ</span>
+    <span>た</span>
+    <br>
+    <span>な</span>
+mixin textTagWrap(str, tag, ...brIndexs)
+  - texts = str.split('')
+  each text, index in texts
+    case tag
+      when 'span'
+        span&attributes(attributes)= text
+      default
+        #{tag}&attributes(attributes)= text
+    each brIndex in brIndexs
+      if index + 1 === brIndex
+        br

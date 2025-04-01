@@ -1,0 +1,120 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+ * 記事の本文の設定
+ * ------------------------------------------------------------ */
+.m-editorBody {
+  display: flow-root;
+  > *:first-child {
+    margin-block-start: 0;
+  }
+  :is(h2, h3, h4, h5, h6) {
+    font-weight: 900;
+    line-height: v.$line-height18;
+  }
+  h2 {
+    padding-block: f.rem(v.$space10);
+    margin-block-start: f.rem(v.$space60);
+    font-size: f.clamp-vw(md, sm, v.$font-size20, v.$font-size18);
+    color: v.$main-color;
+    border-block: f.rem(2px) solid;
+  }
+  h3 {
+    padding-block-end: f.rem(v.$space5);
+    margin-block-start: f.rem(v.$space60);
+    font-size: f.clamp-vw(md, sm, v.$font-size20, v.$font-size16);
+    color: v.$main-color;
+    border-block-end: f.rem(2px) solid;
+  }
+  h4 {
+    padding-inline-start: f.rem(v.$space10);
+    margin-block-start: f.rem(v.$space60);
+    font-size: f.clamp-vw(md, sm, v.$font-size18, v.$font-size16);
+    border-inline-start: f.rem(4px) solid;
+  }
+  h5 {
+    margin-block-start: f.rem(v.$space40);
+    font-size: f.clamp-vw(md, sm, v.$font-size18, v.$font-size16);
+  }
+  h6 {
+    margin-block-start: f.rem(v.$space30);
+  }
+  :is(ul, ol) {
+    margin-block-start: 1em;
+  }
+  p:has(.e-btn02) {
+    text-align: center;
+    + p:has(.e-btn02) {
+      .e-btn02 {
+        margin-block-start: f.rem(v.$space20);
+      }
+    }
+  }
+  p:not(:has(.e-btn02)) {
+    margin-block-start: 1em;
+  }
+  hr {
+    margin-block: f.rem(v.$space60);
+    border: 0;
+    border-block-start: f.rem(1px) solid v.$gray-color60;
+  }
+  ul {
+    list-style-type: disc;
+  }
+  ol {
+    list-style-type: decimal;
+  }
+  li {
+    margin-inline-start: 1em;
+  }
+  em {
+    font-style: italic;
+  }
+  blockquote {
+    position: relative;
+    padding-block: f.rem(v.$space50) f.rem(v.$space60);
+    padding-inline: f.clamp-vw(md, sm, v.$space50, v.$space30);
+    margin-block-start: f.rem(v.$space40);
+    color: v.$sub-color02;
+    background-color: v.$sub-color04;
+    border-radius: v.$radius20;
+    &::before,
+    &::after {
+      position: absolute;
+      font-family: v.$font-lexend;
+      font-size: v.$font-size50;
+      line-height: 1;
+    }
+    &::before {
+      inset-block-start: f.rem(v.$space20);
+      inset-inline-start: f.clamp-vw(md, sm, v.$space30, v.$space10);
+      content: '“';
+    }
+    &::after {
+      inset-block-end: 0;
+      inset-inline-end: f.clamp-vw(md, sm, v.$space30, v.$space10);
+      content: '”';
+    }
+    > *:first-child {
+      margin-block-start: 0;
+    }
+  }
+  table {
+    inline-size: 100%;
+    margin-block-start: f.rem(v.$space40);
+    :is(th, td) {
+      padding: f.rem(v.$space10);
+      border: f.rem(1px) solid v.$gray-color40;
+    }
+    th {
+      font-weight: 500;
+      background-color: v.$sub-color04;
+    }
+  }
+  video {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+}

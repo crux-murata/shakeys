@@ -1,0 +1,20 @@
+//-
+  パスから画像の情報を返す関数
+-
+  const getPageInfo = (pageUrl) => {
+    const pageUrlArray = pageUrl.split('/').filter(item => item)
+    const breadcrumbsArray = createBreadcrumbsArray(pageUrl)
+    const currentImgPath = getCurrentPath(pageUrl, 'img')
+    const currentCssPath = getCurrentPath(pageUrl, 'css')
+    const currentJsPath = getCurrentPath(pageUrl, 'js')
+    const bodyAttributes = setBodyAttributes(pageUrlArray)
+    const category = pageUrlArray[0]
+    return {
+      pageUrlArray,
+      breadcrumbsArray,
+      currentImgPath,
+      currentCssPath,
+      currentJsPath,
+      bodyAttributes
+    }
+  }

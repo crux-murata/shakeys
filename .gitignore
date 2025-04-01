@@ -1,0 +1,50 @@
+# Node
+.env
+node_modules
+
+# Google Cloud Platform サービスアカウントキー
+gcp-credentials.json
+
+# Visual Studio Code
+.vscode/*
+.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Mac
+Thumbs.db
+
+# Windows
+.DS_Store
+
+# CSS
+# gulpで生成されるソースマップが環境によって異なるため
+*.css.map
+
+# WordPress
+# SiteGuard WP Plugin の生成ファイル
+/develop/_wp/wp-content/siteguard/*
+/develop/_wp/wp-content/plugins/siteguard/error.log
+
+# MovableTypeのダッシュボードにアクセスすると更新される統計情報
+/develop/_mt/mt-static/support/dashboard/stats/**/*.json
+
+# a-blogcms
+
+/develop/a-blog/license.php
+/develop/a-blog/.htaccess
+/develop/a-blog/.htpasswd
+/develop/a-blog/archives/*
+/develop/a-blog/!/archives/.htaccess
+/develop/a-blog/media/*
+/develop/a-blog/!/media/.htaccess
+/develop/a-blog/storage/*
+/develop/a-blog/!/storage/.htaccess
+/develop/a-blog/cache/*
+/develop/a-blog/!/cache/.htaccess
+/develop/a-blog/private/backup*
+/develop/a-blog/_setup*
+/develop/a-blog/setup*
+# /themes/*/dest/*

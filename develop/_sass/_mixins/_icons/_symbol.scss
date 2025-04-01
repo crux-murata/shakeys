@@ -1,0 +1,94 @@
+// ---------------------------------------------------------
+// プラス（＋）、マイナス（－）、バツ（✕）
+// @include m.ico-symbol(plus or minus or cross, top, right, bottom, left, 大きさ, 線の幅, 色);
+// @include m.ico-symbol(plus or minus or cross, $top:, $right:, $bottom:, $left:, $size:, $border-width:, $color:);
+// ---------------------------------------------------------
+@mixin ico-symbol(
+  $type,
+  $top: null,
+  $right: null,
+  $bottom: null,
+  $left: null,
+  $size: 1em,
+  $border-width: 1px,
+  $color: currentColor
+) {
+  position: relative;
+  &::before,
+  &::after {
+    $sqrt2: 1.4142;
+    $half-size: '(#{$size} / 2) - (#{$border-width} / 2)';
+    $quarter-border-diag-line: '((#{$border-width} * #{$sqrt2}) / 4)';
+    $cross-vertical-overflow-size: '(((#{$size} * sqrt(2) / 2) - #{$size}) / 2)';
+    $cross-horizontal-space-size: '(#{$size} / 2) - (#{$border-width} / 2) + (((#{$size} * sqrt(2) / 2) - #{$size}) / 2)';
+    $adjust-cross-horizontal-position: '#{$cross-vertical-overflow-size} + #{$quarter-border-diag-line}';
+    $adjust-cross-vertical-position: '#{$cross-horizontal-space-size} + #{$quarter-border-diag-line}';
+
+    position: absolute;
+    @if $top != 50% {
+      inset-block-start: $top;
+      @if $type == cross {
+        margin-block-start: calc(#{$adjust-cross-vertical-position});
+      } @else {
+        margin-block-start: calc(#{$half-size});
+      }
+    }
+    @if $bottom != 50% {
+      inset-block-end: $bottom;
+      @if $type == cross {
+        margin-block-end: calc(#{$adjust-cross-vertical-position});
+      } @else {
+        margin-block-end: calc(#{$half-size});
+      }
+    }
+    @if $left != 50% {
+      inset-inline-start: $left;
+      @if $type == cross {
+        margin-inline-start: calc(#{$adjust-cross-horizontal-position});
+      }
+    }
+    @if $right != 50% {
+      inset-inline-end: $right;
+      @if $type == cross {
+        margin-inline-end: calc(#{$adjust-cross-horizontal-position});
+      }
+    }
+    @if $top == 50% or $bottom == 50% {
+      inset-block-start: 50%;
+      margin-block-start: calc(($border-width / 2) * -1);
+    }
+    @if $right == 50% or $left == 50% {
+      inset-inline-start: 50%;
+      margin-inline-start: calc(($size / 2) * -1);
+    }
+  }
+  &::before {
+    display: block;
+    inline-size: $size;
+    block-size: $border-width;
+    content: '';
+    background-color: $color;
+  }
+  @if $type != minus {
+    &::after {
+      display: block;
+      inline-size: $size;
+      block-size: $border-width;
+      content: '';
+      background-color: $color;
+    }
+    &::before {
+      @if $type == plus {
+        transform: rotate(90deg);
+      }
+      @if $type == cross {
+        transform: rotate(45deg);
+      }
+    }
+    &::after {
+      @if $type == cross {
+        transform: rotate(-45deg);
+      }
+    }
+  }
+}

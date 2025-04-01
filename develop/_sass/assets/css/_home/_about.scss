@@ -1,0 +1,126 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+ * 店舗一覧
+ * ------------------------------------------------------------ */
+.about {
+  margin-block-start: f.rem(v.$space60);
+  overflow: hidden;
+  a {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    @include m.reset-link(#fff);
+    &::before,
+    &::after {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-start: 0;
+      inline-size: 100%;
+      block-size: f.rem(220px);
+      content: '';
+    }
+    &::before {
+      background: v.$gradient-hover;
+    }
+    &::after {
+      background: v.$gradient;
+      @include m.transition(opacity, 0.5s);
+    }
+    &.is-hover {
+      &::after {
+        opacity: 0;
+      }
+    }
+  }
+}
+.about_inner {
+  --piza-width: #{f.rem(652px)};
+  --piza-visible-width: #{f.clamp-vw(lg, sm, 500px, 100px)};
+  --piza-position: calc((var(--piza-width) - var(--piza-visible-width)) * -1);
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  max-inline-size: f.rem(v.$contents-width-lg);
+  min-block-size: f.rem(260px);
+  padding-block: f.rem(v.$space20);
+  margin-inline: auto;
+  text-align: center;
+  &::before,
+  &::after {
+    position: absolute;
+    inset-block-end: 0;
+    block-size: f.rem(260px);
+    aspect-ratio: 5 / 2;
+    content: '';
+    background-size: 100% auto;
+  }
+  &::before {
+    inset-inline-start: var(--piza-position);
+    @include m.avif-bg('/assets/img/home/deco_about_piza_left_lg', 'png');
+  }
+  &::after {
+    inset-inline-end: var(--piza-position);
+    @include m.avif-bg('/assets/img/home/deco_about_piza_right_lg', 'png');
+  }
+}
+.about_body {
+  position: relative;
+  z-index: 1;
+  padding-inline: var(--page-gap);
+}
+.about_en {
+  margin-block-start: calc(f.rem(v.$space30) * -1);
+  font-family: v.$font-lexend;
+  font-weight: 900;
+}
+.about_ja {
+  &.e-btn01 {
+    margin-block-start: f.rem(v.$space10);
+  }
+}
+@include m.mq(min, md, true) {
+  .about_inner {
+    &::before {
+      @include m.avif-bg('/assets/img/home/deco_about_piza_left_lg@2x', 'png');
+    }
+    &::after {
+      @include m.avif-bg('/assets/img/home/deco_about_piza_right_lg@2x', 'png');
+    }
+  }
+}
+@include m.mq(max, sm) {
+  .about {
+    margin-block-start: f.rem(v.$space40);
+    a {
+      &::before,
+      &::after {
+        block-size: 100%;
+      }
+    }
+  }
+  .about_inner {
+    padding-block-end: 25%;
+    &::before,
+    &::after {
+      position: absolute;
+      inset-block-end: 0;
+      inline-size: 50%;
+      block-size: auto;
+      aspect-ratio: 88 / 35;
+    }
+    &::before {
+      inset-inline-start: 0;
+      @include m.avif-bg('/assets/img/home/deco_about_piza_left_sm', 'png');
+    }
+    &::after {
+      inset-inline-end: 0;
+      @include m.avif-bg('/assets/img/home/deco_about_piza_right_sm', 'png');
+    }
+  }
+}

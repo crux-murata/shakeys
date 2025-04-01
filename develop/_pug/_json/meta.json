@@ -1,0 +1,68 @@
+{
+  "/": {
+    "pageName": "Home",
+    "title": "シェーキーズ",
+    "description": "バイキング（食べ放題）スタイルでアメリカンタイプのクリスピーピザ、デザートピザ、フライドポテト、パスタ、ドリンクが楽しめるShakey's（シェーキーズ）。",
+    "ogImage": ""
+  },
+  "/404.html": {
+    "pageName": "お探しのページは見つかりません",
+    "title": "お探しのページは見つかりません | シェーキーズ",
+    "description": "",
+    "ogImage": ""
+  },
+  "/news/": {
+    "pageName": "お知らせ",
+    "title": "お知らせ | シェーキーズ",
+    "description": "",
+    "ogImage": ""
+  },
+  "/news/entry/": {
+    "pageName": "記事タイトル",
+    "title": "記事タイトル | シェーキーズ",
+    "description": "",
+    "ogImage": ""
+  },
+  "/store-and-menu/": {
+    "pageName": "店舗・メニュー紹介",
+    "title": "店舗・メニュー紹介 | シェーキーズ",
+    "description": "",
+    "ogImage": ""
+  },
+  "/store-and-menu/category/": {
+    "pageName": "エリア名",
+    "title": "エリア名 | シェーキーズ",
+    "description": "",
+    "ogImage": ""
+  },
+  "/store-and-menu/entry/": {
+    "pageName": "店舗名",
+    "title": "店舗名 | シェーキーズ",
+    "description": "",
+    "ogImage": ""
+  },
+  "/delivery/": {
+    "pageName": "テイクアウト＆デリバリー",
+    "title": "テイクアウト＆デリバリー | シェーキーズ",
+    "description": "シェーキーズはお家でも楽しんでいただくため「テイクアウト」「デリバリー」をご用意しております。ご利用できる店舗の一覧にてご紹介しております。",
+    "ogImage": ""
+  },
+  "/about/": {
+    "pageName": "シェーキーズのこと",
+    "title": "シェーキーズのこと | シェーキーズ",
+    "description": "小麦粉や生地、オリジナルソースなどアツアツなピザを引き立てるシェーキーズの美味しさの秘密をご紹介。",
+    "ogImage": ""
+  },
+  "/quality/": {
+    "pageName": "クオリティ",
+    "title": "クオリティ | シェーキーズ",
+    "description": "シェーキーズでは安全・安心でお客様に楽しんでいただくための「おいしさのこだわり」、美味しく食べていただくための「厳選素材」をご紹介しております。",
+    "ogImage": ""
+  },
+  "/history/": {
+    "pageName": "ヒストリー",
+    "title": "ヒストリー | シェーキーズ",
+    "description": "シェーキーズが日本に上陸して半世紀以上。皆様に愛されるシェーキーズの歴史をご紹介。",
+    "ogImage": ""
+  }
+}

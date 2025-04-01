@@ -1,0 +1,47 @@
+@use 'sass:list';
+
+// ---------------------------------------------------------
+// transition
+// @include m.transition(プロパティ, 変化秒数, イージング, 変化開始秒数);
+// @include m.transition($property:, $duration:, $easing:, $delay:);
+// それぞれの引数に半角スペースを開けて設定すると複数のプロパティを設定できます
+// @include m.transition(
+//   $property: width height,
+//   $duration: 0.5s 1s,
+//   $easing: ease ease-in,
+//   $delay: 0.5s 1s
+// );
+// ---------------------------------------------------------
+@mixin transition(
+  $property: all,
+  $duration: 0.2s,
+  $easing: ease-out,
+  $delay: null
+) {
+  $transition: ();
+  @for $i from 1 through list.length($property) {
+    @for $j from 0 to (list.length($property)) - (list.length($duration)) {
+      $duration: list.join($duration, list.nth($duration, -1));
+    }
+    @for $j from 0 to (list.length($property)) - (list.length($easing)) {
+      $easing: list.join($easing, list.nth($easing, -1));
+    }
+    @for $j from 0 to (list.length($property)) - (list.length($delay)) {
+      $delay: list.join($delay, list.nth($delay, -1));
+    }
+
+    $transition: list.append(
+      $transition,
+      (
+        list.nth($property, $i)
+          list.nth($duration, $i)
+          list.nth($easing, $i)
+          list.nth($delay, $i)
+      ),
+      $separator: comma
+    );
+  }
+  & {
+    transition: $transition;
+  }
+}

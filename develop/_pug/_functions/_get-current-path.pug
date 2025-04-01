@@ -1,0 +1,37 @@
+//-
+  編集しているページの assets ディレクトリのパスを返す
+
+-
+  function getCurrentPath(pageUrl, fileType, isIndex) {
+    let regexp = null
+    let replaceStr = `$1assets/${fileType}/`
+    // ホーム
+    if (pageUrl === '/') {
+      regexp = /(^\/)/
+      // ホームの画像は home ディレクトリに格納
+      if (fileType === 'img') {
+        replaceStr += `home/`
+      }
+    }
+    // ホーム以外
+    else {
+      // pageUrlに .html を含む
+      if (/.s?html$/.test(pageUrl)) {
+        regexp = /(^\/)(.*).s?html$/
+        replaceStr += `$2/`
+      }
+      // pageUrlに .html を含まない
+      else {
+        regexp = /(^\/)(.*)$/
+        // カテゴリートップの画像は index フォルダに格納
+        if (fileType === 'img' && isIndex) {
+          replaceStr += `$2index/`
+        }
+        // カテゴリートップ以外
+        else {
+          replaceStr += `$2`
+        }
+      }
+    }
+    return pageUrl.replace(regexp, replaceStr)
+  }

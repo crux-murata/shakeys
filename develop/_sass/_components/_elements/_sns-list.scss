@@ -1,0 +1,31 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+ * SNSアイコンリスト
+ * ------------------------------------------------------------ */
+.e-snsList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-block-start: f.rem(v.$space30);
+}
+.e-snsList_item {
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: f.rem(v.$space10);
+    img {
+      inline-size: f.rem(40px);
+      border-radius: v.$radius5;
+      @include m.transition(opacity);
+    }
+    &.is-hover {
+      img {
+        opacity: 0.7;
+      }
+    }
+  }
+}

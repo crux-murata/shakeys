@@ -1,0 +1,60 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ============================================================
+ *
+ * テイクアウト＆デリバリー
+ *
+ * ============================================================ */
+.area_inner {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: f.rem(v.$space20);
+}
+.store {
+  padding-block: f.rem(v.$space15) f.rem(v.$space20);
+  padding-inline: f.rem(v.$space20);
+  background-color: #fff;
+  border-radius: v.$radius10;
+}
+.store_heading {
+  font-size: f.clamp-vw(md, sm, v.$font-size18, v.$font-size16);
+  font-weight: 900;
+  line-height: v.$line-height16;
+}
+.storeItem {
+  margin-block-start: f.rem(v.$space10);
+  + .storeItem {
+    margin-block-start: f.rem(v.$space20);
+  }
+}
+.storeItem_heading {
+  padding-block-end: f.rem(v.$space5);
+  margin-block-end: f.rem(v.$space10);
+  font-weight: 900;
+  line-height: v.$line-height16;
+  border-block-end: f.rem(1px) solid v.$gray-color60;
+}
+.storeItem_btn {
+  margin-block-start: f.rem(v.$space10);
+  text-align: center;
+  .e-btn02 {
+    max-inline-size: f.rem(400px);
+    margin-block-start: 0;
+  }
+}
+.storeItemDeliveryList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: f.rem(v.$space10);
+  justify-content: center;
+}
+.storeItemDeliveryList_item {
+  flex-basis: f.rem(130px);
+}
+@include m.mq(max, sm) {
+  .area_inner {
+    grid-template-columns: none;
+  }
+}

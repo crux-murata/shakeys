@@ -1,0 +1,62 @@
+<mt:Ignore>
+========================================
+名前 : 記事詳細
+メモ : 記事のタイプによって出力を分けています。m-detail-urlを参照してください。
+出力 : <mt:Include module="m-detail-url" strip_linefeeds="1">
+========================================
+</mt:Ignore>
+<mt:Include module="m-config" parent="1" />
+
+<mt:Ignore> meta設定 </mt:Ignore>
+<mt:SetVars>
+common_title=<mt:EntryTitle encode_html="1" /> <mt:Var name="common_separator" /> <mt:Var name="common_title" />
+common_description=<mt:EntryExcerpt words="100" strip_linefeeds="1" encode_html="1" />
+common_body_css_id=p-newsEntry
+common_body_css_class=p-news
+common_page_css=/assets/css/news/entry/style.css
+<mt:If tag="cf_news_image">
+  <mt:cf_news_imageAsset>
+    common_ogimage=<mt:AssetURL />
+  </mt:cf_news_imageAsset>
+</mt:If>
+</mt:SetVars>
+
+<mt:Ignore> 変数 </mt:Ignore>
+<mt:SetVar name="isNoArchiveDetail" value="true" />
+
+<mt:Ignore> 表示部分 </mt:Ignore>
+<mt:Unless compress="1">
+<mt:Include module="m-head" parent="1" />
+<mt:Include module="m-breadcrumbs" parent="1" />
+<main id="main">
+  <div class="l-container">
+    <div class="l-container_sm">
+      <article class="entry">
+        <div class="entry_inner">
+          <header class="entry_header">
+            <p class="entry_date">
+              <time datetime="<mt:EntryDate format="%Y-%m-%d" />"><mt:EntryDate format="$common_format_date" strip="" /></time>
+            </p>
+            <h1 class="entry_title"><mt:EntryTitle encode_html="1" /></h1>
+          </header>
+        <mt:If tag="cf_news_image">
+          <div class="entry_pic">
+            <mt:cf_news_imageAsset>
+              <img src="<mt:AssetThumbnailURL width="800" remove_host="1" />" width="<mt:AssetProperty property="image_width" />" height="<mt:AssetProperty property="image_height" />" alt="">
+            </mt:cf_news_imageAsset>
+          </div>
+        </mt:If>
+          <div class="m-editorBody">
+            <mt:EntryBody />
+          </div>
+        </div>
+        <footer class="entry_footer">
+          <p class="entry_share">この記事をシェアする</p>
+          <mt:Var name="common_share_sns" />
+        </footer>
+      </article>
+    </div>
+  </div>
+</main>
+<mt:Include module="m-footer" parent="1" />
+</mt:Unless>

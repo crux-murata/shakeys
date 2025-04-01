@@ -1,0 +1,33 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:meta';
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+
+// ---------------------------------------------------------
+// コンテナクエリ用のミックスイン
+// @include m.cq(min or max, xxxpx);
+// ---------------------------------------------------------
+@mixin cq($min-or-max: null, $width: null) {
+  // 引数の指定がある場合
+  @if $min-or-max and $width {
+    // 数値か判定
+    @if meta.type-of($width) != number {
+      @warn 'TypeError: $width is not a number: #{type-of($width)}';
+    } @else if math.unit($width) != px {
+      @warn 'UnitError: $width is not a px : #{unit($width)}';
+    }
+    @if $min-or-max == min {
+      $width: #{f.rem($width + 1px)};
+      @container (min-width: #{$width}) {
+        @content;
+      }
+    } @else if $min-or-max == max {
+      @container (max-width: #{f.rem($width)}) {
+        @content;
+      }
+    }
+  } @else {
+    @warn 'TypeError: invalid arguments';
+  }
+}

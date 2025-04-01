@@ -1,0 +1,62 @@
+@use 'sass:map';
+@use '_variables/_sass/' as v;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+ * メディアクエリによって要素を消す
+ * ------------------------------------------------------------ */
+
+/* 以上
+* -------------------------------------------------- */
+// PC以上だったら要素を消す
+@include m.mq(min, lg) {
+  .u-minLargeHide {
+    display: none;
+  }
+}
+
+// タブレット以上だったら要素を消す
+@include m.mq(min, md) {
+  .u-minMediumHide {
+    display: none;
+  }
+}
+
+// スマホ以上だったら要素を消す
+@include m.mq(min, sm) {
+  .u-minSmallHide {
+    display: none;
+  }
+}
+
+/* 以下
+* -------------------------------------------------- */
+// PC以下なら要素を消す
+@include m.mq(max, lg) {
+  .u-maxLargeHide {
+    display: none;
+  }
+}
+
+// タブレット以下なら要素を消す
+@include m.mq(max, md) {
+  .u-maxMediumHide {
+    display: none;
+  }
+}
+
+// スマホ以下だったら要素を消す
+@include m.mq(max, sm) {
+  .u-maxSmallHide {
+    display: none;
+  }
+}
+
+/* ブレイクポイント間
+* -------------------------------------------------- */
+// タブレットなら要素を消す
+@media (min-width: map.get(v.$breakpoint-map, sm) + 0.98) and (max-width: map.get(v.$breakpoint-map, md)) {
+  .u-mediumHide {
+    display: none;
+  }
+}

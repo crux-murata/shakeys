@@ -1,0 +1,73 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:meta';
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+
+// ---------------------------------------------------------
+// メディアクエリ用のミックスイン
+// @include m.mq(min or max, $breakpoint-map or xxxpx, trueでレティナ対応用のメディア特性を追加);
+// ---------------------------------------------------------
+@mixin mq($min-or-max: null, $width: null, $retina: false) {
+  // 幅の指定がある場合
+  @if $min-or-max and $width {
+    // @include m.mq(min, $breakpoint-map, true);の場合
+    @if $min-or-max == min and map.get(v.$breakpoint-map, $width) and $retina {
+      $width: f.rem(map.get(v.$breakpoint-map, $width) + 0.98);
+    }
+
+    // $width に $breakpoint-map の key を指定
+    @else if map.get(v.$breakpoint-map, $width) {
+      $width: f.rem(map.get(v.$breakpoint-map, $width));
+    }
+
+    // $width に数値を入力
+    @else {
+      // 数値か判定
+      @if meta.type-of($width) != number {
+        @warn 'TypeError: $width is not a number: #{type-of($width)}';
+      } @else if math.unit($width) != px {
+        @warn 'UnitError: $width is not a px : #{unit($width)}';
+      }
+
+      $width: f.rem($width);
+    }
+
+    // 幅とデバイスピクセル比を判別
+    @if $retina {
+      @if $min-or-max == min {
+        @media (min-width: $width) and (resolution >= 2dppx) {
+          @content;
+        }
+      } @else if $min-or-max == max {
+        @media (max-width: $width) and (resolution >= 2dppx) {
+          @content;
+        }
+      }
+    }
+
+    // 幅だけ判別
+    @else {
+      @if $min-or-max == min {
+        @media not all and (max-width: $width) {
+          @content;
+        }
+      } @else if $min-or-max == max {
+        @media (max-width: $width) {
+          @content;
+        }
+      }
+    }
+  }
+
+  // 幅の指定がなくデバイスピクセル比だけ判別
+  @else if $min-or-max == null or $width == null {
+    @if $retina {
+      @media (resolution >= 2dppx) {
+        @content;
+      }
+    } @else {
+      @warn 'TypeError: invalid arguments';
+    }
+  }
+}

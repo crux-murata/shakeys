@@ -1,0 +1,36 @@
+@use '_functions/' as f;
+
+// ---------------------------------------------------------
+// アイコンフォントインライン配置
+// @include m.iconfont-inline(before or after, フォント名, サイズ, 色, 左右マージン, 縦方向の揃え位置);
+// @include m.iconfont-inline(before or after, $fontName:, $font-size:, $color:, $margin:, $vertical-align:);
+// ---------------------------------------------------------
+@mixin iconfont-inline(
+  $before-or-after,
+  $fontName,
+  $font-size: null,
+  $color: null,
+  $margin: 0.5em,
+  $vertical-align: middle
+) {
+  &::#{$before-or-after} {
+    font-family: icons;
+    font-size: $font-size;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    line-height: 1;
+    color: $color;
+    text-decoration: none;
+    text-transform: none;
+    vertical-align: $vertical-align;
+    speak: none;
+    content: f.ico($fontName);
+    @if $before-or-after == before {
+      margin-inline-end: $margin;
+    }
+    @if $before-or-after == after {
+      margin-inline-start: $margin;
+    }
+  }
+}

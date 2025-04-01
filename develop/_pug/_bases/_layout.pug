@@ -1,0 +1,64 @@
+//-
+  ---------------------------------------------------------
+  共通関数とミックスインを読み込み
+  ---------------------------------------------------------
+include /_globals/_variables
+include /_functions/_create-breadcrumbs-array
+include /_functions/_get-current-path
+include /_functions/_get-image-info
+include /_functions/_get-page-info
+include /_functions/_set-body-attributes
+include /_mixins/_hreflang
+include /_mixins/_image-avif
+include /_mixins/_image
+include /_mixins/_text-tag-wrap
+include /_mixins/_time
+
+//-
+  ---------------------------------------------------------
+  ページ共通の変数を定義
+  ---------------------------------------------------------
+block setVar
+  -
+    let pageUrl = documentRootPath
+    let {pageUrlArray, breadcrumbsArray, currentImgPath, currentCssPath, currentJsPath, bodyAttributes} = getPageInfo(pageUrl)
+
+//-
+  ---------------------------------------------------------
+  html
+  ---------------------------------------------------------
+doctype html
+html(lang="ja")
+  include _head
+
+  body&attributes(bodyAttributes)
+    //#include virtual="/assets/inc/gtm-body.html"
+    //-
+      ---------------------------------------------------------
+      ヘッダー
+      ---------------------------------------------------------
+      PHPインクルードを利用する場合
+      <?php include($_SERVER['DOCUMENT_ROOT'].'/assets/inc/header.html'); ?>
+
+    //#include virtual="/assets/inc/header.html"
+
+    //-
+      ---------------------------------------------------------
+      コンテンツ
+      ---------------------------------------------------------
+    div.l-contents
+      if breadcrumbsArray
+        include /_bases/_breadcrumbs
+      block contents
+
+    //-
+      ---------------------------------------------------------
+      フッター
+      ---------------------------------------------------------
+      PHPインクルードを利用する場合
+      <?php include($_SERVER['DOCUMENT_ROOT'].'/assets/inc/footer.html'); ?>
+
+    //#include virtual="/assets/inc/footer.html"
+
+    //- ページ固有のJSを記述
+    block inlineJS

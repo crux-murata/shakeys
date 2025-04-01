@@ -1,0 +1,38 @@
+//- リンクカードを出力するmixin
+  title - [string] 表示するページのタイトル
+  url - [string] 表示するページのURL
+  image - [string] 表示するページのOGイメージのURL
+  isImageSquare - [boolean] OPG画像が正方形の場合 true にする
+  Pug：
+    +linkCard({
+      title: '表示するページのタイトル',
+      url: '表示するページのURL',
+      image: '表示するページのOGイメージのURL',
+      isImageSquare: true
+    })
+  HTML：
+    <div class="m-linkCard">
+      <a href="表示するページのURL" target="_blank">
+        <div class="m-linkCard_body">
+          <p class="m-linkCard_title">表示するページのタイトル</p>
+          <p class="m-linkCard_url">表示するページのURL</p>
+        </div>
+        <div class="m-linkCard_image"><img src="表示するページのOGイメージのURL" alt=""></div>
+      </a>
+    </div>
+mixin linkCard(options)
+  -
+    const title = options.title;
+    const url = options.url;
+    const image = options.image;
+    const squareImageClass = options.isImageSquare ? 'is-square' : null
+    const target = /^http/.test(url) ? '_blank' : null
+
+  div.e-linkCard
+    a(href=url target=target)
+      div.e-linkCard_body
+        p.e-linkCard_title #{title}
+        p.e-linkCard_url #{url}
+      if (image)
+        div.e-linkCard_image(class=squareImageClass)
+          img(src=image alt="")

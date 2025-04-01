@@ -1,0 +1,21 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+* タイトル
+* ------------------------------------------------------------ */
+.e-title_hgroup {
+  position: relative;
+  padding-inline-start: f.clamp-vw(lg, sm, 85px, 55px);
+  &::before {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: f.clamp-vw(lg, sm, 80px, 50px);
+    aspect-ratio: 1 / 1;
+    content: '';
+    background: url(/assets/img/common/deco_piza.svg);
+    background-size: 100% auto;
+  }
+}

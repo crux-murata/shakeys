@@ -1,0 +1,151 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ============================================================
+ *
+ * ヒストリー
+ *
+ * ============================================================ */
+.year {
+  margin-block-start: f.rem(v.$space60);
+  + .year {
+    margin-block-start: f.clamp-vw(md, sm, v.$space100, v.$space80);
+  }
+}
+.year_heading {
+  display: flex;
+  row-gap: f.rem(v.$space20);
+  font-size: f.clamp-vw(lg, sm, v.$font-size80, v.$font-size40);
+  font-weight: 900;
+  color: v.$main-color;
+  span {
+    font-family: v.$font-lexend;
+    font-size: f.clamp-vw(lg, sm, v.$font-size60, v.$font-size34);
+  }
+}
+.year_body {
+  display: grid;
+  row-gap: f.rem(v.$space60);
+}
+.yearItem {
+  position: relative;
+}
+.yearItem_body {
+  max-inline-size: f.rem(550px);
+}
+.yearItem_heading {
+  font-size: f.clamp-vw(md, sm, v.$font-size28, v.$font-size20);
+  font-weight: 900;
+  line-height: v.$line-height16;
+  color: v.$main-color;
+}
+.yearItem_text {
+  + .yearItem_text {
+    margin-block-start: 1em;
+  }
+}
+.yearItem_pic {
+  margin-block-start: f.rem(v.$space20);
+}
+@include m.mq(min, md) {
+  .yearItem_fig {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: f.rem(600px);
+  }
+}
+@include m.mq(min, sm) {
+  .year {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: f.clamp-vw(md, sm, v.$space40, v.$space20);
+  }
+  .year_heading {
+    flex-direction: column;
+    inline-size: 2.2em;
+    line-height: 1;
+  }
+}
+@include m.mq(max, md) {
+  .yearItem_fig {
+    margin-inline-end: calc(var(--page-gap) * -1);
+  }
+}
+@include m.mq(max, sm) {
+  .year_heading {
+    column-gap: f.rem(v.$space10);
+    align-items: baseline;
+  }
+}
+
+/* ------------------------------------------------------------
+ * サクラメント生まれのピザパーラー
+ * ------------------------------------------------------------ */
+@include m.mq(min, md) {
+  .yearItem {
+    &.is-sacrament {
+      .yearItem_fig {
+        block-size: f.clamp-vw(md, sm, 600px, 400px);
+        aspect-ratio: 4 / 3;
+      }
+    }
+  }
+}
+
+/* ------------------------------------------------------------
+ * 世界のシェーキーズ
+ * ------------------------------------------------------------ */
+.worldList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: f.rem(v.$space20) f.rem(v.$space40);
+  margin-block-start: f.rem(v.$space30);
+}
+.worldListItem {
+  a {
+    display: grid;
+    grid-template-columns: f.rem(100px) auto;
+    column-gap: f.rem(v.$space10);
+    line-height: v.$line-height18;
+    @include m.reset-link;
+    @include m.transition(opacity);
+    &.is-hover {
+      opacity: 0.6;
+    }
+  }
+}
+.worldListItem_ja {
+  display: flex;
+  column-gap: f.rem(v.$space5);
+  align-items: baseline;
+  color: v.$link-color;
+  &::after {
+    content: f.ico(blank);
+    @include m.iconfont-reset;
+  }
+  span {
+    text-decoration: underline;
+    @include m.transition(text-decoration);
+    &:is(.is-hover .worldListItem_ja span) {
+      text-decoration: none;
+    }
+  }
+}
+.worldListItem_en {
+  font-family: v.$font-lexend;
+}
+
+/* ------------------------------------------------------------
+ * 日本でのピザのパイオニア
+ * ------------------------------------------------------------ */
+@include m.mq(min, md) {
+  .yearItem {
+    &.is-pioneer {
+      .yearItem_fig {
+        block-size: f.rem(480px);
+        aspect-ratio: 16 / 9;
+      }
+    }
+  }
+}

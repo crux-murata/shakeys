@@ -1,0 +1,25 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+ * お知らせ
+ * ------------------------------------------------------------ */
+.news {
+  position: relative;
+  margin-block-start: f.clamp-vw(lg, sm, 160px, 0);
+  .m-newsList {
+    position: relative;
+    z-index: 1;
+  }
+}
+.news_deco {
+  position: absolute;
+  inset-block-start: calc(f.clamp-vw(lg, sm, 140px, 20px) * -1);
+  inset-inline-end: 0;
+  z-index: 1;
+  inline-size: f.clamp-vw(lg, sm, 467px, 115px);
+}
+.news_btn {
+  text-align: center;
+}

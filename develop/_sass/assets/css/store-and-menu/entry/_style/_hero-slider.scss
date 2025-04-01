@@ -1,0 +1,98 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+* ヒーロースライダー
+* ------------------------------------------------------------ */
+.heroSlider {
+  padding-block-start: f.rem(v.$space40);
+  background-color: v.$sub-color01;
+  .splide__slide {
+    inline-size: f.clamp-vw(lg, sm, 1000px, 480px);
+    img {
+      inline-size: 100%;
+      max-block-size: f.rem(500px);
+      object-fit: cover;
+      border-radius: v.$radius20;
+    }
+  }
+  &:has(:not(.splide__slide:nth-of-type(2))) {
+    padding-block-end: f.rem(v.$space40);
+    .splide__controller {
+      display: none;
+    }
+  }
+  &:has(.splide__slide:nth-of-type(2)) {
+    padding-block-end: f.rem(v.$space10);
+    .splide__controller {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-block-start: f.rem(v.$space10);
+    }
+  }
+  .splide__pagination {
+    display: block !important;
+    margin-block-end: -20px;
+    li {
+      position: relative;
+      z-index: 1;
+      inline-size: f.clamp-vw(md, xs, 50px, 40px);
+      block-size: f.clamp-vw(md, xs, 50px, 40px);
+      transform: rotate(-90deg);
+      button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: 100%;
+        block-size: 100%;
+        &::before {
+          inline-size: f.rem(16px);
+          block-size: f.rem(16px);
+          content: '';
+          background-color: #fff;
+          border-radius: 50%;
+          @include m.transition(background-color);
+        }
+        &:is(.is-hover, .is-active) {
+          &::before {
+            background-color: v.$main-color;
+          }
+        }
+      }
+    }
+  }
+  .splide__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: f.clamp-vw(md, xs, 50px, 40px);
+    block-size: f.clamp-vw(md, xs, 50px, 40px);
+    color: #fff;
+    span {
+      &::before {
+        font-size: f.rem(v.$font-size30);
+        @include m.iconfont-reset;
+        @include m.transition(color);
+      }
+      &.splide__toggle__play {
+        &::before {
+          content: f.ico(play);
+        }
+      }
+      &.splide__toggle__pause {
+        &::before {
+          content: f.ico(stop);
+        }
+      }
+    }
+    &.is-hover {
+      span {
+        &::before {
+          color: v.$main-color;
+        }
+      }
+    }
+  }
+}

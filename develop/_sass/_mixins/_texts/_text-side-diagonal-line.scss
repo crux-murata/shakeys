@@ -1,0 +1,33 @@
+// ---------------------------------------------------------
+// テキストの両端に斜め線（＼ テキスト ／）
+// 斜め線のデフォルトカラーはテキストの色と同じです
+// @include m.text-side-diagonal-line(線の色, 線の長さ, 線の幅, 線の位置, 角度);
+// @include m.text-side-diagonal-line($border-color:, $border-height:, $border-width:, $border-position:, $angle:);
+// ---------------------------------------------------------
+@mixin text-side-diagonal-line(
+  $border-color: null,
+  $border-width: 1px,
+  $border-height: 100%,
+  $border-position: 1em,
+  $angle: 45deg
+) {
+  position: relative;
+  display: inline-block;
+  padding-inline: $border-position;
+  &::before,
+  &::after {
+    position: absolute;
+    inset-block-start: 50%;
+    block-size: $border-height;
+    content: '';
+    border-inline-start: $border-width solid $border-color;
+  }
+  &::before {
+    inset-inline-start: 0;
+    transform: translateY(-50%) rotate(-$angle);
+  }
+  &::after {
+    inset-inline-end: 0;
+    transform: translateY(-50%) rotate($angle);
+  }
+}

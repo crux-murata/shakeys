@@ -1,0 +1,95 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+ * バナーリスト
+ * ------------------------------------------------------------ */
+.bnrList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: f.rem(v.$space20);
+  justify-content: center;
+  max-inline-size: f.rem(1330px);
+  margin-block-start: f.clamp-vw(lg, md, v.$space60, v.$space40);
+  margin-inline: auto;
+}
+.bnrListItem {
+  flex-basis: calc((100% - f.rem(v.$space40)) / 3);
+  a {
+    display: block;
+    @include m.reset-link(v.$main-color);
+  }
+}
+.bnrListItem_pic {
+  position: relative;
+  &::before,
+  &::after {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    z-index: -1;
+    inline-size: 100%;
+    aspect-ratio: 21 / 8;
+    content: '';
+    border-radius: var(--border-radius-infinity);
+    translate: 0 -50%;
+  }
+  &::before {
+    background: v.$gradient-hover;
+  }
+  &::after {
+    background: v.$gradient;
+    @include m.transition(opacity, 0.5s);
+  }
+}
+.bnrListItem_text {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: f.rem(v.$space5);
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  line-height: v.$line-height16;
+  text-align: center;
+  &::before {
+    content: f.ico(circle_next);
+    @include m.iconfont-reset;
+  }
+  @include m.transition(color, 0.5s);
+  &:is(.bnrListItem a[target='_blank'] .bnrListItem_text) {
+    &::before {
+      content: f.ico(blank);
+    }
+  }
+}
+.bnrListItem {
+  a {
+    &.is-hover {
+      .bnrListItem_pic {
+        &::after {
+          opacity: 0;
+        }
+      }
+      .bnrListItem_text {
+        color: v.$sub-color03;
+      }
+    }
+  }
+}
+@include m.mq(max, md) {
+  .bnrList {
+    max-inline-size: f.rem(690px);
+  }
+  .bnrListItem {
+    flex-basis: calc(50% - f.rem(v.$space10));
+  }
+}
+@include m.mq(max, sm) {
+  .bnrList {
+    max-inline-size: f.rem(335px);
+  }
+  .bnrListItem {
+    flex-basis: 100%;
+  }
+}

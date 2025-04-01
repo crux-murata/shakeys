@@ -1,0 +1,800 @@
+@charset "UTF-8";
+/* ============================================================
+ *
+ * 店舗・メニュー紹介詳細
+ *
+ * ============================================================ */
+/* ------------------------------------------------------------
+* ボタンリスト
+* ------------------------------------------------------------ */
+.btnList_container {
+  container-type: inline-size;
+}
+
+.btnList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-block-start: 2.5rem;
+}
+
+.btnList_item .e-btn02 {
+  margin-block-start: 0;
+}
+
+/* ----- 2カラム ----- */
+.btnList.is-col02 {
+  gap: 1.25rem;
+  justify-content: center;
+}
+.btnList.is-col02 .btnList_item {
+  flex-basis: min(31.25rem, 100%);
+}
+
+/* ----- 4カラム ----- */
+.btnList.is-col04 {
+  gap: 1.25rem clamp(0.625rem, -5.0632rem + 10.101cqw, 1.25rem);
+}
+.btnList.is-col04 .btnList_item {
+  --column-gap: clamp(1.875rem, -15.1894rem + 30.303cqw, 3.75rem);
+  flex-basis: calc((100% - var(--column-gap)) / 4);
+}
+
+@container (max-width: 56.25rem) {
+  .btnList.is-col04 {
+    -moz-column-gap: clamp(0.625rem, -0.6313rem + 3.3444cqw, 1.25rem);
+    column-gap: clamp(0.625rem, -0.6313rem + 3.3444cqw, 1.25rem);
+  }
+  .btnList.is-col04 .btnList_item {
+    --column-gap: clamp(1.25rem, -1.2626rem + 6.6889cqw, 2.5rem);
+    flex-basis: calc((100% - var(--column-gap)) / 3);
+  }
+}
+@container (max-width: 37.5rem) {
+  .btnList.is-col04 {
+    -moz-column-gap: clamp(0.625rem, -0.6345rem + 5.0251cqw, 1.25rem);
+    column-gap: clamp(0.625rem, -0.6345rem + 5.0251cqw, 1.25rem);
+  }
+  .btnList.is-col04 .btnList_item {
+    --column-gap: clamp(0.4687rem, 0.1538rem + 1.2562cqw, 0.625rem);
+    flex-basis: calc(50% - var(--column-gap));
+  }
+}
+@container (max-width: 25rem) {
+  .btnList.is-col04 {
+    -moz-column-gap: clamp(0.625rem, -0.6345rem + 5.0251cqw, 1.25rem);
+    column-gap: clamp(0.625rem, -0.6345rem + 5.0251cqw, 1.25rem);
+  }
+  .btnList.is-col04 .btnList_item {
+    flex-basis: 100%;
+  }
+}
+/* ------------------------------------------------------------
+* フリーエリア
+* ------------------------------------------------------------ */
+.freeArea {
+  padding-block: clamp(1.875rem, 0.7913rem + 3.3407vw, 3.75rem);
+  padding-inline: clamp(1.25rem, -0.1949rem + 4.4543vw, 3.75rem);
+  margin-block-start: 3.75rem;
+  background-color: #fff;
+  border-radius: 20px;
+}
+
+/* ------------------------------------------------------------
+* ヒーローイメージ
+* ------------------------------------------------------------ */
+.heroImage {
+  padding-block: 2.5rem;
+  padding-inline: var(--page-gap);
+  margin-block-end: clamp(2.5rem, 1.0255rem + 4.5454vw, 3.75rem);
+  text-align: center;
+  background-color: #231f20;
+}
+
+.heroImage_inner {
+  position: relative;
+  max-inline-size: 1000px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.heroImage_closed {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  font-size: clamp(1.125rem, 0.4748rem + 2.0044vw, 2.25rem);
+  font-weight: 900;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* ------------------------------------------------------------
+* ヒーロースライダー
+* ------------------------------------------------------------ */
+.heroSlider {
+  padding-block-start: 2.5rem;
+  background-color: #231f20;
+}
+.heroSlider .splide__slide {
+  inline-size: clamp(30rem, 11.2165rem + 57.9064vw, 62.5rem);
+}
+.heroSlider .splide__slide img {
+  inline-size: 100%;
+  max-block-size: 31.25rem;
+  -o-object-fit: cover;
+  object-fit: cover;
+  border-radius: 20px;
+}
+.heroSlider:has(:not(.splide__slide:nth-of-type(2))) {
+  padding-block-end: 2.5rem;
+}
+.heroSlider:has(:not(.splide__slide:nth-of-type(2))) .splide__controller {
+  display: none;
+}
+.heroSlider:has(.splide__slide:nth-of-type(2)) {
+  padding-block-end: 0.625rem;
+}
+.heroSlider:has(.splide__slide:nth-of-type(2)) .splide__controller {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-block-start: 0.625rem;
+}
+.heroSlider .splide__pagination {
+  display: block !important;
+  margin-block-end: -20px;
+}
+.heroSlider .splide__pagination li {
+  position: relative;
+  z-index: 1;
+  inline-size: clamp(2.5rem, 2.187rem + 1.5649vw, 3.125rem);
+  block-size: clamp(2.5rem, 2.187rem + 1.5649vw, 3.125rem);
+  transform: rotate(-90deg);
+}
+.heroSlider .splide__pagination li button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.heroSlider .splide__pagination li button::before {
+  inline-size: 1rem;
+  block-size: 1rem;
+  content: "";
+  background-color: #fff;
+  border-radius: 50%;
+}
+.heroSlider .splide__pagination li button::before {
+  transition: background-color 0.2s ease-out;
+}
+.heroSlider .splide__pagination li button:is(.is-hover, .is-active)::before {
+  background-color: #b10008;
+}
+.heroSlider .splide__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: clamp(2.5rem, 2.187rem + 1.5649vw, 3.125rem);
+  block-size: clamp(2.5rem, 2.187rem + 1.5649vw, 3.125rem);
+  color: #fff;
+}
+.heroSlider .splide__toggle span::before {
+  font-size: 1.875rem;
+  font-family: icons;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: none;
+  vertical-align: middle;
+  speak: none;
+}
+.heroSlider .splide__toggle span::before {
+  transition: color 0.2s ease-out;
+}
+.heroSlider .splide__toggle span.splide__toggle__play::before {
+  content: '\e814';
+}
+.heroSlider .splide__toggle span.splide__toggle__pause::before {
+  content: '\e817';
+}
+.heroSlider .splide__toggle.is-hover span::before {
+  color: #b10008;
+}
+
+/* ------------------------------------------------------------
+* メニュー
+* ------------------------------------------------------------ */
+/* ----- 見出し ----- */
+.menu > .e-hgroup01 {
+  margin-block-start: clamp(2.5rem, 1.0255rem + 4.5454vw, 3.75rem);
+}
+
+/* ----- バイキング ----- */
+.menuVikingHeader {
+  position: relative;
+  margin-block-start: clamp(2.5rem, 1.0255rem + 4.5454vw, 3.75rem);
+  text-align: center;
+}
+.menuVikingHeader::before, .menuVikingHeader::after {
+  position: absolute;
+  inset-block-start: 0;
+  z-index: -1;
+  inline-size: clamp(22.5rem, 4.1784rem + 30.5676vw, 31.25rem);
+  aspect-ratio: 25/22;
+  content: "";
+  background-size: 100% auto;
+}
+.menuVikingHeader::before {
+  inset-inline-start: 0;
+  translate: -40% 0;
+  background-image: url(/assets/img/common/deco_piza_01.png.avif);
+}
+.is-no-avif .menuVikingHeader::before {
+  background-image: url(/assets/img/common/deco_piza_01.png);
+}
+.menuVikingHeader::after {
+  inset-inline-end: 0;
+  translate: 40% 0;
+  background-image: url(/assets/img/common/deco_piza_02.png.avif);
+}
+.is-no-avif .menuVikingHeader::after {
+  background-image: url(/assets/img/common/deco_piza_02.png);
+}
+
+@media (min-width: 32.4987rem) and (resolution >= 2dppx) {
+  .menuVikingHeader::before {
+    background-image: url(/assets/img/common/deco_piza_01@2x.png.avif);
+  }
+  .is-no-avif .menuVikingHeader::before {
+    background-image: url(/assets/img/common/deco_piza_01@2x.png);
+  }
+  .menuVikingHeader::after {
+    background-image: url(/assets/img/common/deco_piza_02@2x.png.avif);
+  }
+  .is-no-avif .menuVikingHeader::after {
+    background-image: url(/assets/img/common/deco_piza_02@2x.png);
+  }
+}
+.menuVikingHeader_heading {
+  inline-size: -moz-fit-content;
+  inline-size: fit-content;
+  padding: 1.25rem;
+  margin-inline: auto;
+  font-size: clamp(1.375rem, 0.9415rem + 1.3363vw, 2.125rem);
+  font-weight: 900;
+  line-height: 1.6;
+  color: #b10008;
+  border-block: 0.25rem dashed;
+}
+
+.menuVikingHeader_text {
+  margin-block-start: 0.625rem;
+  font-size: clamp(1.125rem, 0.9082rem + 0.6681vw, 1.5rem);
+  font-weight: 900;
+  line-height: 1.8;
+}
+
+@media (max-width: 59.9375rem) {
+  .menuVikingHeader {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .menuVikingHeader::before, .menuVikingHeader::after {
+    position: static;
+    grid-row: 2/3;
+    inline-size: 100%;
+    translate: 0;
+  }
+  .menuVikingHeader::before {
+    grid-column: 1/2;
+  }
+  .menuVikingHeader::after {
+    grid-column: 2/3;
+  }
+  .menuVikingHeader_inner {
+    grid-row: 1/2;
+    grid-column: 1/3;
+  }
+}
+@media (max-width: 32.4375rem) {
+  :is(.menuIntroHeader_text, .menuIntroHeader_note) {
+    text-align: start;
+  }
+}
+/* ----- バイキングリスト ----- */
+.vikingList {
+  display: grid;
+  row-gap: 2.5rem;
+  max-inline-size: 62.5rem;
+  margin-block-start: 2.5rem;
+  margin-inline: auto;
+}
+
+.vikingListItem_inner {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  font-weight: 900;
+  background-color: #fff;
+  border-radius: 20px;
+}
+
+.vikingListItem_header {
+  padding-block: 2.5rem;
+  padding-inline: clamp(1.25rem, 0.624rem + 3.1298vw, 2.5rem);
+  line-height: 1.2;
+  color: #fff;
+  text-align: center;
+  background-color: #c9712c;
+  border-radius: 20px;
+}
+
+.vikingListItem_hgroup {
+  padding: 0.625rem;
+  border-block: 0.25rem solid;
+}
+
+.vikingListItem_en {
+  font-family: "Lexend", serif;
+  font-size: clamp(2.125rem, 1.2403rem + 2.7272vw, 2.875rem);
+  color: #c9712c;
+  text-shadow: 0.0625rem 0.0625rem 0 #fff, -0.0625rem 0.0625rem 0 #fff, -0.0625rem -0.0625rem 0 #fff, 0.0625rem -0.0625rem 0 #fff;
+}
+
+.vikingListItem_ja {
+  font-size: clamp(1.625rem, 1.0352rem + 1.8181vw, 2.125rem);
+}
+
+.vikingListItemHours {
+  display: grid;
+  row-gap: 0.3125rem;
+  margin-block-start: 1.25rem;
+}
+
+.vikingListItemHours_day {
+  font-size: clamp(1.25rem, 0.8076rem + 1.3636vw, 1.625rem);
+}
+
+.vikingListItemHours_time {
+  font-size: 1.25rem;
+}
+.vikingListItemHours_time em {
+  font-family: "Lexend", serif;
+  font-size: 1.75rem;
+}
+
+.vikingListItemHours_note {
+  font-weight: 500;
+}
+
+.vikingListItem_limit {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-block: 0.625rem;
+  padding-inline: 1.25rem;
+  margin-block-start: 1.25rem;
+  font-size: clamp(1.25rem, 0.8076rem + 1.3636vw, 1.625rem);
+  color: #c9712c;
+  background-color: #fff;
+  border-radius: 10px;
+}
+.vikingListItem_limit em {
+  font-family: "Lexend", serif;
+  font-size: clamp(1.75rem, 1.3076rem + 1.3636vw, 2.125rem);
+}
+
+.vikingListItem_body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: 2.5rem;
+  padding-inline: 1.25rem;
+  color: #c9712c;
+}
+
+.vikingListItemPrices_item {
+  display: flex;
+  flex-wrap: wrap;
+  -moz-column-gap: 0.625rem;
+  column-gap: 0.625rem;
+  align-items: center;
+}
+.vikingListItemPrices_item + .vikingListItemPrices_item {
+  margin-block-start: 1.25rem;
+}
+
+.vikingListItemPrices_term {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 8.125rem;
+  min-block-size: 3.125rem;
+  padding: 0.625rem;
+  font-size: clamp(1rem, 0.7051rem + 0.909vw, 1.25rem);
+  text-align: center;
+  background-color: #f2f2f2;
+}
+
+.vikingListItemPrices_desc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 1.625rem;
+  line-height: 1;
+}
+.vikingListItemPrices_desc em {
+  font-family: "Lexend", serif;
+  font-size: clamp(2rem, 0.673rem + 4.0909vw, 3.125rem);
+}
+.vikingListItemPrices_desc span {
+  font-size: clamp(0.875rem, 0.7275rem + 0.4545vw, 1rem);
+  font-weight: 500;
+}
+
+.vikingListItemMenu {
+  margin-block-start: 1.875rem;
+}
+
+@media (max-width: 59.9375rem) {
+  .vikingList {
+    max-inline-size: 37.5rem;
+    margin-block-start: -20vi;
+    margin-inline: auto;
+  }
+  .vikingListItem_inner {
+    grid-template-columns: none;
+  }
+}
+@media (max-width: 32.4375rem) {
+  .vikingListItemPrices_item {
+    flex-direction: column;
+    row-gap: 0.625rem;
+  }
+}
+.vikingListItemNotes {
+  margin-block-start: 1.25rem;
+}
+
+.vikingListItem.is-dinner .vikingListItem_header {
+  background-color: #744c28;
+}
+.vikingListItem.is-dinner :is(.vikingListItem_en, .vikingListItem_limit, .vikingListItem_body) {
+  color: #744c28;
+}
+
+.vikingListItem.is-holiday .vikingListItem_header {
+  background-color: #b10008;
+}
+.vikingListItem.is-holiday :is(.vikingListItem_en, .vikingListItem_limit, .vikingListItem_body) {
+  color: #b10008;
+}
+
+/* ----- 代表的なメニュー----- */
+.mainMenuList_container {
+  container-type: inline-size;
+}
+
+.mainMenuList {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.mainMenuListItem {
+  display: grid;
+  overflow: hidden;
+  font-weight: 900;
+  line-height: 1.6;
+  text-align: center;
+  background-color: #b10008;
+  border-radius: 20px;
+}
+.mainMenuListItem:first-child {
+  grid-row: 1/3;
+  grid-column: 1/3;
+  align-self: self-start;
+}
+
+.mainMenuListItem_inner {
+  padding-block: 1.25rem;
+  padding-inline: 1.25rem;
+}
+
+.mainMenuListItem_catch {
+  padding-block: 0.625rem;
+  padding-inline: 1.25rem;
+  font-size: clamp(0.875rem, 0.7275rem + 0.4545vw, 1rem);
+  color: #b10008;
+  background-color: #fff;
+  border-radius: var(--border-radius-infinity);
+}
+
+.mainMenuListItem_heading {
+  margin-block-start: 0.625rem;
+  font-size: clamp(1.125rem, 0.9775rem + 0.4545vw, 1.25rem);
+  color: #fff;
+}
+
+.mainMenuListItem_pic {
+  align-self: self-end;
+}
+.mainMenuListItem_pic img {
+  inline-size: 100%;
+  aspect-ratio: 1/1;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+
+@container (max-width: 50rem) {
+  .mainMenuList {
+    grid-template-columns: repeat(2, 1fr);
+    max-inline-size: 37.5rem;
+    margin-inline: auto;
+  }
+  .mainMenuListItem:first-child {
+    grid-row: 1/1;
+    grid-column: 1/1;
+  }
+}
+@container (max-width: 21.875rem) {
+  .mainMenuList {
+    grid-template-columns: none;
+  }
+}
+/* ------------------------------------------------------------
+* デリバリーサービスで注文する
+* ------------------------------------------------------------ */
+.deliveryList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  justify-content: center;
+  margin-block-start: 1.25rem;
+}
+
+.deliveryList_item a {
+  display: block;
+}
+
+@media (max-width: 59.9375rem) {
+  .deliveryList {
+    max-inline-size: 41.25rem;
+    margin-inline: auto;
+  }
+  .deliveryList_item {
+    flex-basis: calc(50% - 0.625rem);
+  }
+}
+/* ------------------------------------------------------------
+* 店舗情報
+* ------------------------------------------------------------ */
+/* ----- 見出し ----- */
+.store > .e-hgroup01 {
+  margin-block-start: clamp(2.5rem, 1.0255rem + 4.5454vw, 3.75rem);
+}
+
+/* ----- 店舗詳細 ----- */
+.storeInfoList {
+  padding-block: clamp(1.875rem, 0.7913rem + 3.3407vw, 3.75rem);
+  padding-inline: clamp(1.25rem, -0.1949rem + 4.4543vw, 3.75rem);
+  margin-block-start: clamp(2.5rem, 1.0255rem + 4.5454vw, 3.75rem);
+  background-color: #fff;
+  border-radius: 20px;
+}
+
+.storeInfoList_item {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.625rem 1.25rem;
+  padding-block: 20px;
+  padding-inline: clamp(0rem, -0.7225rem + 2.2271vw, 1.25rem);
+  border-block: 0.0625rem solid #c9c9c9;
+}
+.storeInfoList_item + .storeInfoList_item {
+  margin-block-start: -0.0625rem;
+}
+
+.storeInfoList_term span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  max-inline-size: 7.5em;
+  min-block-size: 2.5rem;
+  padding: 0.3125rem;
+  font-weight: 900;
+  color: #fff;
+  text-align: center;
+  background-color: #744c28;
+  border-radius: 10px;
+}
+
+.storeInfoList_desc {
+  margin-block-start: 0.3125rem;
+}
+
+@media (max-width: 32.4375rem) {
+  .storeInfoList_item {
+    grid-template-columns: none;
+  }
+}
+/* ----- WEB来店予約 ----- */
+.storeReservation {
+  margin-block-start: clamp(2.5rem, 1.7775rem + 2.2271vw, 3.75rem);
+}
+.storeReservation a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  font-weight: 900;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(178deg, #b10008 1.01%, #670005 98%);
+  border-radius: 20px;
+  color: #fff;
+  text-decoration: none;
+}
+.storeReservation a::before, .storeReservation a::after {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 13.75rem;
+  content: "";
+}
+.storeReservation a::before {
+  background: linear-gradient(180deg, #b10008 0%, #670005 100%);
+}
+.storeReservation a::after {
+  background: linear-gradient(180deg, #81010a 0%, #530105 100%);
+}
+.storeReservation a::after {
+  transition: opacity 0.5s ease-out;
+}
+.storeReservation a.is-hover::after {
+  opacity: 0;
+}
+
+.storeReservation_inner {
+  position: relative;
+  z-index: 1;
+  padding-block: 1.875rem;
+  padding-inline: 1.25rem;
+}
+.storeReservation_inner::before, .storeReservation_inner::after {
+  position: absolute;
+  inset-block-end: 0;
+  z-index: -1;
+  inline-size: clamp(9.6875rem, 1.1988rem + 26.1692vw, 24.375rem);
+  aspect-ratio: 78/31;
+  content: "";
+  background-size: 100% auto;
+}
+.storeReservation_inner::before {
+  inset-inline-start: 0;
+  background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_left.png.avif);
+}
+.is-no-avif .storeReservation_inner::before {
+  background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_left.png);
+}
+.storeReservation_inner::after {
+  inset-inline-end: 0;
+  background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_right.png.avif);
+}
+.is-no-avif .storeReservation_inner::after {
+  background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_right.png);
+}
+
+.storeReservation_ja {
+  font-size: clamp(1.125rem, 0.6826rem + 1.3636vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.storeReservation_en {
+  font-family: "Lexend", serif;
+  font-size: clamp(0.875rem, 0.7275rem + 0.4545vw, 1rem);
+  text-transform: uppercase;
+}
+
+.storeReservation_label.e-btn01 {
+  margin-block-start: 0.625rem;
+}
+
+@media (resolution >= 2dppx) {
+  .storeReservation_inner::before {
+    background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_left@2x.png.avif);
+  }
+  .is-no-avif .storeReservation_inner::before {
+    background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_left@2x.png);
+  }
+  .storeReservation_inner::after {
+    background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_right@2x.png.avif);
+  }
+  .is-no-avif .storeReservation_inner::after {
+    background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_right@2x.png);
+  }
+}
+@media (max-width: 32.4375rem) {
+  .storeReservation_inner::before, .storeReservation_inner::after {
+    display: none;
+  }
+}
+/* ------------------------------------------------------------
+* タブ
+* ------------------------------------------------------------ */
+.tab {
+  margin-block-start: clamp(2.5rem, 0.3326rem + 6.6815vw, 6.25rem);
+}
+
+.tablist {
+  border-block-end: 0.375rem solid #b10008;
+}
+
+.tablist_inner {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  -moz-column-gap: clamp(0.625rem, -0.1123rem + 2.2727vw, 1.25rem);
+  column-gap: clamp(0.625rem, -0.1123rem + 2.2727vw, 1.25rem);
+  max-inline-size: calc(62.5rem + var(--page-gap) * 2);
+  padding-inline: var(--page-gap);
+  margin-inline: auto;
+}
+
+.tablist_btn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 3.75rem;
+  padding: 0.625rem;
+  font-size: clamp(1rem, 0.8525rem + 0.4545vw, 1.125rem);
+  font-weight: 900;
+  color: #b10008;
+  text-align: center;
+  background-color: #fff;
+  border-block-start: 0.375rem solid #b10008;
+  border-inline: 0.375rem solid #b10008;
+  border-radius: 20px 20px 0 0;
+}
+.tablist_btn {
+  transition: color 0.2s ease-out, background-color 0.2s ease-out;
+}
+.tablist_btn span {
+  font-size: clamp(1.125rem, 0.6826rem + 1.3636vw, 1.5rem);
+}
+.tablist_btn:is([aria-selected=true], .is-hover) {
+  color: #fff;
+  background-color: #b10008;
+}
+
+.tabpanel.is-hide {
+  display: none;
+}
+
+/* ------------------------------------------------------------
+* タイトル
+* ------------------------------------------------------------ */
+.e-title_hgroup {
+  position: relative;
+  padding-inline-start: clamp(3.4375rem, 2.3538rem + 3.3407vw, 5.3125rem);
+}
+.e-title_hgroup::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: clamp(3.125rem, 2.0413rem + 3.3407vw, 5rem);
+  aspect-ratio: 1/1;
+  content: "";
+  background: url(/assets/img/common/deco_piza.svg);
+  background-size: 100% auto;
+}/*# sourceMappingURL=style.css.map */

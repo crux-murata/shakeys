@@ -1,0 +1,47 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+ * キャッチコピー
+ * ------------------------------------------------------------ */
+.catch {
+  position: relative;
+  max-inline-size: v.$contents-width-md;
+  padding-inline-start: f.clamp-vw(lg, sm, 170px, 0);
+  margin-block-start: f.clamp-vw(lg, sm, 60px, 40px);
+  margin-inline: auto;
+  font-weight: 900;
+  color: v.$main-color;
+  &::before {
+    position: absolute;
+    inset-block-start: calc(f.clamp-vw(lg, sm, 70px, 20px) * -1);
+    inset-inline-start: 0;
+    z-index: -1;
+    inline-size: f.clamp-vw(lg, sm, 400px, 220px);
+    aspect-ratio: 25 / 22;
+    content: '';
+    background-size: 100% auto;
+    @include m.avif-bg('/assets/img/common/deco_piza_02', 'png');
+  }
+}
+:is(.catch_en, .catch_ja) {
+  padding-inline: var(--page-gap);
+}
+.catch_en {
+  font-family: v.$font-lexend;
+  font-size: f.clamp-vw(lg, sm, v.$font-size60, v.$font-size28);
+  line-height: v.$line-height14;
+}
+.catch_ja {
+  margin-block-start: f.rem(v.$space30);
+  font-size: f.clamp-vw(lg, sm, v.$font-size26, v.$font-size16);
+  line-height: v.$line-height16;
+}
+@include m.mq(min, sm, true) {
+  .catch {
+    &::before {
+      @include m.avif-bg('/assets/img/common/deco_piza_01@2x', 'png');
+    }
+  }
+}

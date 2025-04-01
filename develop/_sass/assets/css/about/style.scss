@@ -1,0 +1,104 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ============================================================
+ *
+ * シェーキーズのこと
+ *
+ * ============================================================ */
+
+/* ------------------------------------------------------------
+ * おいしさの秘密
+ * ------------------------------------------------------------ */
+.secretItem {
+  position: relative;
+  display: flow-root;
+  padding-block-start: f.clamp-vw(md, sm, 370px, 200px);
+  margin-block-start: f.clamp-vw(md, sm, v.$space60, v.$space40);
+  margin-inline: calc(var(--page-gap) * -1);
+  container-type: inline-size;
+}
+.secretItem_body {
+  position: relative;
+  z-index: 1;
+  max-inline-size: f.rem(600px);
+  padding: f.clamp-vw(md, sm, v.$space40, v.$space20);
+  background-color: #fff;
+  border-radius: v.$radius20;
+}
+.secretItem_header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: f.rem(v.$space20);
+  align-items: center;
+  font-weight: 900;
+  line-height: v.$line-height14;
+}
+.secretItem_num {
+  display: flex;
+  flex-direction: column-reverse;
+  row-gap: f.rem(v.$space5);
+  align-items: center;
+  justify-content: center;
+  inline-size: 5.625em;
+  aspect-ratio: 1 / 1;
+  font-family: v.$font-lexend;
+  font-size: f.clamp-vw(md, sm, v.$font-size16, v.$font-size14);
+  line-height: 1;
+  color: #fff;
+  background-color: v.$main-color;
+  border-radius: var(--border-radius-infinity);
+  em {
+    font-size: f.clamp-vw(md, sm, v.$font-size30, v.$font-size24);
+  }
+}
+.secretItemHgroup_en {
+  font-family: v.$font-lexend;
+  font-size: f.clamp-vw(md, sm, v.$font-size18, v.$font-size16);
+  text-transform: uppercase;
+}
+.secretItemHgroup_ja {
+  font-size: f.clamp-vw(md, sm, v.$font-size28, v.$font-size22);
+  color: v.$main-color;
+}
+.secretItem_text {
+  margin-block-start: f.rem(v.$space10);
+}
+.secretItem_pic {
+  position: absolute;
+  inset-block-start: 0;
+  max-inline-size: f.clamp-vw(md, xs, 800px, 300px);
+}
+.secretItem {
+  &:nth-of-type(odd) {
+    .secretItem_body {
+      float: inline-end;
+      margin-inline-start: var(--page-gap);
+    }
+  }
+  &:nth-of-type(even) {
+    .secretItem_body {
+      margin-inline-end: var(--page-gap);
+    }
+    .secretItem_pic {
+      inset-inline-end: 0;
+    }
+  }
+}
+@include m.cq(max, v.$contents-width-md) {
+  .secretItem {
+    &:nth-of-type(odd) {
+      .secretItem_body {
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+      }
+    }
+    &:nth-of-type(even) {
+      .secretItem_body {
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+      }
+    }
+  }
+}

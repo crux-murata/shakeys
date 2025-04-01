@@ -1,0 +1,13 @@
+@use 'sass:math';
+@use 'sass:meta';
+
+// ------------------------------------------------------------
+// 単位を省いて数値のみを出力
+// strip-unit($num);
+// ------------------------------------------------------------
+@function strip-unit($number) {
+  @if meta.type-of($number) == 'number' and not math.is-unitless($number) {
+    @return math.div($number, $number * 0 + 1);
+  }
+  @return $number;
+}

@@ -1,0 +1,34 @@
+@use 'sass:math';
+@use '_variables/_sass/' as v;
+@use '_functions/to-fixed';
+@use '_functions/to-rem';
+
+// ------------------------------------------------------------
+// CSS の clamp関数を出力（コンテナクエリ基準）
+// clamp-cqw(最大幅, 最小幅, 最大値, 最小値, falseで単位をpxで出力);
+// clamp-cqw($maxcqw, $mincqw, $max, $min, $rem: true);
+// ------------------------------------------------------------
+@function clamp-cqw($maxcqw, $mincqw, $max, $min, $rem: true) {
+  // 推奨値の計算用変数
+  $slope: math.div($max - $min, $maxcqw - $mincqw);
+  $slope-cqw: #{to-fixed.decimal-floor($slope * 100, 4)}cqw;
+  $intercept: to-fixed.decimal-floor($min - $mincqw * $slope, 4);
+
+  // 単位を rem で出力
+  @if $rem {
+    // 最大値
+    $max: to-rem.rem($max);
+
+    // 最小値
+    $min: to-rem.rem($min);
+
+    // 推奨値の計算用変数
+    $intercept: to-rem.rem($intercept);
+  }
+
+  // 推奨値
+  $preferred: '#{$intercept} + #{$slope-cqw}';
+
+  // clamp関数を出力
+  @return clamp(#{$min}, #{$preferred}, #{$max});
+}

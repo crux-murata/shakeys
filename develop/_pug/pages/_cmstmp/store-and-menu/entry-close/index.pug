@@ -1,0 +1,104 @@
+extends /_bases/_layout
+//-
+  ---------------------------------------------------------
+  ページ固有の変数を定義
+  ---------------------------------------------------------
+append setVar
+  -
+    pageUrl = '/store-and-menu/entry/'
+    pageUrlArray = getPageInfo(pageUrl).pageUrlArray
+    breadcrumbsArray = createBreadcrumbsArray(pageUrl)
+    currentCssPath = getPageInfo(pageUrl).currentCssPath
+    currentJsPath = getPageInfo(pageUrl).currentJsPath
+    currentImgPath = getPageInfo(pageUrl).currentImgPath
+    bodyAttributes.id = 'p-storeAndMenuEntry'
+    bodyAttributes.class = 'p-storeAndMenu'
+
+//-
+  ---------------------------------------------------------
+  ページ固有のlink要素の読み込み
+  ---------------------------------------------------------
+append headStylesheet
+  link(rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide-core.min.css")
+  link(rel="stylesheet" href=`${currentCssPath}style.css`)
+
+//-
+  ---------------------------------------------------------
+  ページ固有のscript要素の読み込み
+  ---------------------------------------------------------
+append headScript
+  script(src=`${currentJsPath}script.js` defer)
+
+//-
+  ---------------------------------------------------------
+  ここからコンテンツ
+  ---------------------------------------------------------
+block contents
+  main#main
+    div.e-title
+      hgroup.e-title_hgroup
+        h1.e-title_ja ららぽーと名古屋みなとアクルス店
+        p.e-title_en: span Lalaport Nagoyaminatoaquls
+
+    div.heroImage
+      div.heroImage_inner
+        p.heroImage_closed 閉店しました
+        img(src="https://placehold.jp/cccccc/999999/1000x500.jpg?text=01", alt="")
+
+    div.l-container
+      div.l-container_md
+        div.m-editorBody
+          p //// 閉店のお知らせ ////
+          p 皆様の格別なご愛顧をいただいて参りましたが､諸般の事情により下記日程をもちまして閉店致しました｡
+          p ・最終営業日 2025年2月11日（祝）
+          p 皆様のご愛顧に心から感謝申し上げます｡
+
+          h2 見出し2
+
+          h3 見出し3
+
+          h4 見出し4
+
+          h5 見出し5
+
+          h6 見出し6
+
+          p 本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文
+          p 本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文
+
+          p #[strong 太字のテキスト]
+          p #[em 斜体のテキスト]
+          p #[span(style="text-decoration: underline;") 下線のテキスト]
+          p #[s 取り消し線のテキスト]
+
+          ul
+            li 箇条書き
+            li 箇条書き
+            li 箇条書き
+
+          ol
+            li 番号付き箇条書き
+            li 番号付き箇条書き
+            li 番号付き箇条書き
+
+          blockquote
+            p 引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用
+            p 引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用
+
+          hr
+
+          table
+            thead
+              tr
+                th
+                th 列見出し
+                th 列見出し
+            tbody
+              tr
+                th 行見出し
+                td セル
+                td セル
+              tr
+                th 行見出し
+                td セル
+                td セル

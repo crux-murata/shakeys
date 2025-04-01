@@ -1,0 +1,144 @@
+@use 'sass:color';
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+ * 店舗一覧一覧
+ * ------------------------------------------------------------ */
+.m-storeList {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(#{f.clamp-vw(lg, xs, 240px, 150px)}, 100%), 1fr)
+  );
+  gap: f.rem(v.$space50) f.clamp-vw(lg, xs, v.$space35, v.$space15);
+  padding-block: f.rem(v.$space40);
+  padding-inline: f.clamp-vw(md, xs, v.$space40, v.$space10);
+  margin-block-start: f.clamp-vw(md, sm, v.$space60, v.$space40);
+  background-color: #fff;
+  border-radius: v.$radius40;
+}
+.m-storeListItem {
+  a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    padding-block-end: f.rem(v.$space20);
+    font-size: f.rem(v.$font-size14);
+    background: url(/assets/img/common/bg_body.png);
+    background-color: v.$base-background-color;
+    background-size: 200px 200px;
+    border: f.rem(4px) solid transparent;
+    border-radius: f.rem(v.$radius10);
+    @include m.reset-link;
+    @include m.transition(border box-shadow);
+    @include m.mq($retina: true) {
+      background-image: url(/assets/img/common/bg_body@2x.png);
+    }
+    &.is-hover {
+      border-color: v.$main-color;
+      box-shadow: f.rem(4px) f.rem(4px) 0 0 v.$main-color;
+    }
+  }
+}
+.m-storeListItem_header {
+  display: flex;
+  align-items: start;
+}
+.m-storeListItem_area {
+  position: relative;
+  z-index: 1;
+  min-inline-size: f.rem(60px);
+  max-inline-size: 50%;
+  margin: calc(f.rem(v.$space20) * -1) 0 0 calc(f.rem(v.$space10) * -1);
+  font-weight: 900;
+  line-height: v.$line-height14;
+  color: #fff;
+  text-align: center;
+  background-color: v.$sub-color01;
+  border-radius: 0 0 f.rem(v.$radius5) f.rem(v.$radius5);
+  &::before,
+  &::after {
+    position: absolute;
+    inset-block-start: 0;
+    inline-size: f.rem(5px);
+    block-size: f.rem(10px);
+    content: '';
+    background-color: v.$sub-color01;
+    @include m.transition(background-color);
+  }
+  &::before {
+    inset-inline-end: 99.5%;
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+  }
+  &::after {
+    inset-inline-start: 100%;
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+  }
+  > span {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-block-start: f.rem(v.$space15);
+    padding-inline: f.rem(v.$space10);
+    &::before {
+      position: absolute;
+      inset-block-start: 99.8%;
+      inset-inline-start: 0;
+      inline-size: 100%;
+      block-size: f.rem(5px);
+      content: '';
+      background-color: v.$main-color;
+      clip-path: polygon(0 0, 100% 0%, 50% 100%);
+    }
+    &::after {
+      display: block;
+      padding-block: f.rem(v.$space5);
+      padding-inline: f.rem(v.$space10);
+      margin-block-start: f.rem(v.$space5);
+      margin-inline: calc(f.rem(v.$space10) * -1);
+      font-family: v.$font-lexend;
+      text-transform: uppercase;
+      content: 'Area';
+      background-color: v.$main-color;
+    }
+  }
+}
+.m-storeListItem_heading {
+  margin-block: f.rem(v.$space15);
+  margin-inline: f.rem(v.$space20);
+  font-weight: 900;
+  line-height: v.$line-height16;
+}
+.m-storeListItemThumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  margin-block-start: auto;
+  margin-inline: f.clamp-vw(md, xs, v.$space20, v.$space10);
+  overflow: hidden;
+  background-color: #f2f2f2;
+  border-radius: v.$radius20;
+  img {
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+}
+.m-storeListItemThumb_closed {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  font-size: f.rem(v.$font-size18);
+  font-weight: 900;
+  color: #fff;
+  background-color: rgb(0 0 0 / 0.6);
+}

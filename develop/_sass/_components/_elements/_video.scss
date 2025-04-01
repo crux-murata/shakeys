@@ -1,0 +1,38 @@
+@use 'sass:color';
+@use '_functions/' as f;
+
+/* ------------------------------------------------------------
+ * 動画埋め込み
+ * ------------------------------------------------------------ */
+.e-video {
+  position: relative;
+  background-color: #eee;
+  &::before {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: f.rem(50px);
+    block-size: f.rem(50px);
+    margin: auto;
+    content: '';
+    border: f.rem(8px) solid color.adjust(#aeb7c2, $alpha: -0.6);
+    border-block-start-color: #aeb7c2;
+    border-radius: 50%;
+    animation: video-loader 1s linear infinite;
+  }
+  iframe {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+  }
+}
+@keyframes video-loader {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

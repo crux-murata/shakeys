@@ -1,0 +1,23 @@
+include /_globals/_variables
+include /_functions/_get-image-info
+include /_mixins/_image
+
+header.l-header
+  p.l-header_skip: a(href="#main") 本文へ移動
+  div.l-header_inner
+    p.l-header_logo: a(href="/")
+      +img(`${commonImgPath}logo_shakeys_white.svg`, 'シェーキーズ', true)
+    div.l-headerBurger
+      button#js-burgerBtn.l-headerBurger_btn(type="button" aria-controls="js-menu" aria-label="メニューを開く" aria-haspopup="true" aria-expanded="false") Menu
+    div#js-menu.l-headerMenu
+      div.l-headerMenu_inner
+        p.l-headerMenu_logo
+          +img(`${commonImgPath}logo_shakeys_white.svg`, 'シェーキーズ', true)
+        p.l-headerMenu_text American type crispy pizza and fries Viking style!
+        nav.l-headerMenuNav
+          ul.l-headerMenuNavList
+            li.l-headerMenuNavList_item: a(href="/store-and-menu/"): span 店舗・メニュー紹介
+            li.l-headerMenuNavList_item: a(href="/delivery/"): span テイクアウト&amp;デリバリー
+            li.l-headerMenuNavList_item: a(href="/about/"): span シェーキーズのこと
+            li.l-headerMenuNavList_item: a(href="/quality/"): span クオリティ
+            li.l-headerMenuNavList_item: a(href="/history/"): span ヒストリー

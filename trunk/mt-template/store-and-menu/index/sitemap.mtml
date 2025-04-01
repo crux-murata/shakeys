@@ -1,0 +1,53 @@
+<mt:Ignore>
+========================================
+名前 : sitemap.xml
+出力 : sitemap.xml
+========================================
+</mt:Ignore>
+<mt:Unless compress="1">
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+<mt:Ignore> 記事詳細 </mt:Ignore>
+<mt:Entries compress="1">
+    <mt:SetVarBlock name="latest_update_date"><mt:EntryModifiedDate format="%Y-%m-%dT%H:%M:%S%z"><mt:WebsiteTimezone /></mt:SetVarBlock>
+    <url>
+        <loc><mt:EntryPermalink encode_xml="1"$></loc>
+        <lastmod><mt:EntryModifiedDate format="%Y-%m-%dT%H:%M:%S%z"><mt:WebsiteTimezone /></lastmod>
+    </url>
+    <mt:Ignore> 記事アセットの情報を取得、重複するものは除く </mt:Ignore>
+    <mt:EntryAssets type="file" file_ext="pdf">
+        <mt:SetVarBlock name="asset_url"><mt:AssetURL encode_xml="1" /></mt:SetVarBlock>
+        <mt:Unless name="pdf_sitemap" like="$asset_url">
+            <mt:SetVarBlock name="pdf_sitemap" append="1">
+    <url>
+        <loc><mt:AssetURL encode_xml="1" /></loc>
+        <lastmod><mt:AssetDateAdded format="%Y-%m-%dT%H:%M:%S%z"></lastmod>
+    </url>
+            </mt:SetVarBlock>
+        </mt:Unless>
+    </mt:EntryAssets>
+</mt:Entries>
+
+<mt:Ignore> 記事に含まれているPDF </mt:Ignore>
+<mt:Var name="pdf_sitemap" />
+
+<mt:Ignore> カテゴリー一覧 </mt:Ignore>
+<mt:Categories compress="1">
+    <mt:SetVarBlock name="category_label"><mt:CategoryLabel /></mt:SetVarBlock>
+    <mt:Entries category="$category_label" lastn="1">
+        <mt:SetVarBlock name="category_update_date"><mt:EntryModifiedDate format="%Y-%m-%dT%H:%M:%S%z"><mt:WebsiteTimezone /></mt:SetVarBlock>
+    </mt:Entries>
+    <url>
+        <loc><mt:CategoryArchiveLink></loc>
+        <lastmod><mt:Var name="category_update_date" /></lastmod>
+    </url>
+</mt:Categories>
+
+<mt:Ignore> 一覧 </mt:Ignore>
+    <url>
+        <loc><mt:BlogURL /></loc>
+        <lastmod><mt:Var name="latest_update_date" /></lastmod>
+    </url>
+</urlset>
+</mt:Unless>

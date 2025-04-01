@@ -1,0 +1,33 @@
+// ---------------------------------------------------------
+// テキストの左右に水平線
+// @include m.text-divider(線の色, 線の幅, 線の高さ, 線の種類:, 線のマージン);
+// @include m.text-divider($border-color:, $border-width, $border-height:, $border-style:, $border-margin:);
+// ---------------------------------------------------------
+@mixin text-divider(
+  $border-color: null,
+  $border-width: null,
+  $border-height: 1px,
+  $border-style: solid,
+  $border-margin: 0.5em
+) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  &::before,
+  &::after {
+    display: block;
+    content: '';
+    border-block-start: $border-height $border-style $border-color;
+    @if $border-width {
+      inline-size: $border-width;
+    } @else {
+      flex-grow: 1;
+    }
+  }
+  &::before {
+    margin-inline-end: $border-margin;
+  }
+  &::after {
+    margin-inline-start: $border-margin;
+  }
+}

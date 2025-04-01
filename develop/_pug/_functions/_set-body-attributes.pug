@@ -1,0 +1,42 @@
+//-
+  body養素にidとclassを設定する関数
+-
+  const setBodyAttributes = (pageUrlArray) => {
+    const reg = new RegExp(`^${pageUrl}(.+\/|.+\.s?html)$`)
+    const hasChildPages = Object.keys(meta).some((item) => item.match(reg))
+
+    // - 文字列をキャメルケースに変換して返す
+    const toCamelCase = (str) => str.replace(/[-_](.)/g, (_, c) => c.toUpperCase())
+
+    // - body要素のid文字列を返す
+    const setBodyId = () => {
+      if (pageUrlArray.length === 0) {
+        return 'p-home'
+      }
+      const lastElement = pageUrlArray[pageUrlArray.length - 1]
+      const camelCaseStr = toCamelCase(lastElement)
+      return hasChildPages
+        ? `p-${camelCaseStr}Top`
+        : `p-${camelCaseStr.replace(/\.s?html$/, '')}`
+    }
+
+    // - body要素のclass文字列を返す
+    const setBodyClass = () => {
+      const classStr = pageUrlArray
+        .map((item, index) => {
+          const camelCaseStr = toCamelCase(item)
+          if (index < pageUrlArray.length - 1) {
+            return `p-${camelCaseStr}`
+          } else {
+            return hasChildPages ? `p-${camelCaseStr}` : ''
+          }
+        })
+        .join(' ')
+        .trim()
+      return classStr
+    }
+    return {
+      id: setBodyId(),
+      class: setBodyClass()
+    }
+  }

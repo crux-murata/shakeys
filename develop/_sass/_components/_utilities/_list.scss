@@ -1,0 +1,83 @@
+/* ------------------------------------------------------------
+ * リスト
+ * ------------------------------------------------------------ */
+
+/* 順序あり、順序なしリスト共通
+* -------------------------------------------------- */
+.u-list {
+  li {
+    margin-inline-start: 1.5em;
+  }
+}
+
+/* 順序なしリスト
+* -------------------------------------------------- */
+ul.u-list {
+  list-style-type: disc;
+
+  /* 白丸 */
+  &.is-circle {
+    list-style-type: circle;
+  }
+
+  /* 黒四角 */
+  &.is-square {
+    list-style-type: square;
+  }
+}
+
+/* 順序ありリスト
+* -------------------------------------------------- */
+ol.u-list {
+  list-style-type: decimal;
+
+  /* 算用数字（先頭に0） */
+  &.is-decimal-leading-zero {
+    list-style-type: decimal-leading-zero;
+  }
+
+  /* ローマ数字（小文字） */
+  &.is-lower-roman {
+    list-style-type: lower-roman;
+  }
+
+  /* ローマ数字（大文字） */
+  &.is-upper-roman {
+    list-style-type: upper-roman;
+  }
+
+  /* 漢数字 */
+  &.is-cjk-ideographic {
+    list-style-type: cjk-ideographic;
+  }
+
+  /* ひらがな（あいうえお順） */
+  &.is-hiragana {
+    list-style-type: hiragana;
+  }
+
+  /* ひらがな（いろはにほへと順） */
+  &.is-hiragana-iroha {
+    list-style-type: hiragana-iroha;
+  }
+
+  /* カタカナ（アイウエオ順） */
+  &.is-katakana {
+    list-style-type: katakana;
+  }
+
+  /* カタカナ（イロハニホヘト順） */
+  &.is-katakana-iroha {
+    list-style-type: katakana-iroha;
+  }
+
+  /* アルファベット（小文字） */
+  &.is-lower-alpha {
+    list-style-type: lower-alpha;
+  }
+
+  /* アルファベット（大文字） */
+  &.is-upper-alpha {
+    list-style-type: upper-alpha;
+  }
+}

@@ -1,0 +1,64 @@
+@use '_variables/_sass/' as v;
+@use '_functions' as f;
+@use '_mixins' as m;
+@charset "utf-8";
+
+/* ============================================================
+ *
+ * お知らせ詳細
+ *
+ * ============================================================ */
+
+/* ------------------------------------------------------------
+* 記事
+* ------------------------------------------------------------ */
+.entry {
+  margin-block-start: f.clamp-vw(md, sm, v.$space50, v.$space30);
+}
+.entry_inner {
+  padding-block: f.clamp-vw(md, sm, v.$space40, v.$space20);
+  padding-inline: f.clamp-vw(lg, sm, v.$space100, v.$space20);
+  background-color: #fff;
+  border-block: f.rem(10px) solid v.$main-color;
+  border-radius: v.$radius10;
+}
+
+/* 記事ヘッダー
+ * -------------------------------------------------- */
+.entry_title {
+  padding-block-end: f.rem(v.$space10);
+  margin-block-start: f.rem(v.$space10);
+  font-size: f.clamp-vw(lg, sm, v.$font-size24, v.$font-size20);
+  font-weight: 900;
+  line-height: v.$line-height18;
+  border-block-end: f.rem(1px) solid v.$gray-color60;
+}
+
+/* メインビジュアル
+ * -------------------------------------------------- */
+.entry_pic {
+  margin-block-start: f.rem(v.$space40);
+  img {
+    border-radius: v.$radius40;
+  }
+}
+
+/* 本文
+ * -------------------------------------------------- */
+.m-editorBody {
+  margin-block-start: f.rem(v.$space40);
+}
+
+/* 記事フッター
+ * -------------------------------------------------- */
+.entry_footer {
+  margin-block-start: f.rem(v.$space40);
+  text-align: center;
+  .e-snsList {
+    margin-block-start: 0;
+  }
+}
+.entry_share {
+  font-weight: 900;
+  @include m.text-side-diagonal-line;
+}

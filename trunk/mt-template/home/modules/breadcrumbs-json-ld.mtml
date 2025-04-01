@@ -1,0 +1,83 @@
+<mt:Ignore>
+========================================
+名前 : m-breadcrumbs-json-ld
+メモ : json-ldのパンくず用
+========================================
+</mt:Ignore>
+<mt:Unless compress="1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "HOME",
+        "item": "<mt:WebsiteURL />"
+      },
+
+      <mt:Ignore>
+        ブログ一覧トップ
+      </mt:Ignore>
+      <mt:If name="isBlogtop">
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "<mt:BlogName />"
+        }
+        <mt:Ignore>
+          アーカイブを持つページはブログ名を出力
+        </mt:Ignore>
+      <mt:ElseIf name="isNoArchiveDetail" ne="true">
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": "<mt:BlogURL />",
+          "name": "<mt:BlogName />"
+        },
+    </mt:If>
+
+    <mt:Ignore>
+      カテゴリー一覧
+    </mt:Ignore>
+    <mt:If name="category_archive">
+      <mt:SetVar name="category_count" value="2">
+        {
+          "@type": "ListItem",
+          "position": <mt:Var name="category_count" value="1" op="+" />,
+          "name": "<mt:CategoryLabel />"
+        }
+    </mt:If>
+
+    <mt:Ignore>
+      新着情報一覧や特定のカスタムフィールドの一覧等、特殊な一覧ページを作成するときに使用
+    </mt:Ignore>
+    <mt:If name="props_original_title">
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "<mt:Var name="props_original_title" />"
+      }
+    </mt:If>
+
+    <mt:Ignore>
+      詳細
+    </mt:Ignore>
+    <mt:If name="entry_template">
+      <mt:Ignore> アーカイブを持つか持たないかによって、positionが異なるので分岐 </mt:Ignore>
+      <mt:If name="isNoArchiveDetail" eq="true">
+        <mt:SetVar name="position_number" value="2" />
+      <mt:Else>
+        <mt:SetVar name="position_number" value="3" />
+      </mt:If>
+      {
+        "@type": "ListItem",
+        "position": <mt:Var name="position_number" />,
+        "name": "<mt:EntryTitle encode_html="1" />"
+      }
+    </mt:If>
+  ]
+}
+</script>
+</mt:Unless>

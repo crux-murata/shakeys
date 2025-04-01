@@ -1,0 +1,103 @@
+<mt:Ignore>
+========================================
+名前 : 【インクルード】テイクアウト&デリバリー
+出力 : assets/cmsinc/delivery-store-list.html
+========================================
+</mt:Ignore>
+<mt:SubCategories top="1">
+    <mt:SetVar name="shop_list" value="" />
+    <mt:SetVarBlock name="category_label"><mt:CategoryLabel /></mt:SetVarBlock>
+    <mt:SetVar name="show_category_flag" value="" />
+    <mt:Entries compress="1" category="$category_label">
+        <mt:SetVar name="shop_show_flag" value="" />
+        <mt:Ignore> テイクアウトボタン </mt:Ignore>
+        <mt:SetVarBlock name="cf_takeout">
+            <mt:cf_takeout>
+        </mt:SetVarBlock>
+        <mt:Var name="cf_takeout" json_decode="1" setvar="cf_takeout_json" />
+
+        <mt:Ignore> テイクアウトボタンがあれば店舗情報を出す </mt:Ignore>
+        <mt:IfNestVar name="cf_takeout_json.items">
+            <mt:Var name="shop_show_flag" value="true" />
+        </mt:IfNestVar>
+
+        <mt:Ignore> デリバリーフィールド </mt:Ignore>
+        <mt:SetVarBlock name="delivery_flag" strip_linefeeds="1"><mt:cf_delivery_uber /><mt:cf_delivery_demaecan /><mt:cf_delivery_menu /></mt:SetVarBlock>
+
+        <mt:Ignore> 一つでもデリバリーフィールドがあれば店舗情報を出す </mt:Ignore>
+        <mt:If name="delivery_flag">
+            <mt:Var name="shop_show_flag" value="true" />
+        </mt:If>
+        <mt:Ignore> 閉店フラグが入っていたら、デリバリー、テイクアウトがあろうとなかろうと出さない。 </mt:Ignore>
+        <mt:If tag="cf_close">
+            <mt:Var name="shop_show_flag" value="" />
+        </mt:If>
+
+        <mt:Ignore> カテゴリー内に一つでも店舗情報があればカテゴリー名を出す。 </mt:Ignore>
+        <mt:If name="shop_show_flag">
+            <mt:Var name="show_category_flag" value="true" />
+        </mt:If>
+
+        <mt:Ignore> 店舗情報のテンプレート </mt:Ignore>
+        <mt:SetVarBlock name="shop_list" function="push">
+            <mt:If name="shop_show_flag">
+                <section class="store">
+                    <h3 class="store_heading"><mt:EntryTitle encode_html="1" /></h3>
+
+                <mt:Ignore> テイクアウト </mt:Ignore>
+                <mt:IfNestVar name="cf_takeout_json.items">
+                    <section class="storeItem">
+                        <h4 class="storeItem_heading">テイクアウト</h4>
+                        <mt:Foreach name="cf_takeout_json.items" as="item">
+                            <mt:SetVar name="link_url" />
+                            <mt:IfNestVar name="item.data.asset">
+                                <mt:SetVarBlock name="link_url"><mt:NestVar name="item.data.asset.url" /></mt:SetVarBlock>
+                            <mt:Else>
+                                <mt:SetVarBlock name="link_url"><mt:NestVar name="item.data.url" /></mt:SetVarBlock>
+                            </mt:IfNestVar>
+                            <p class="storeItem_btn"><a class="e-btn02" href="<mt:Var name="link_url" encode_html="1">" <mt:IfNestVar name="item.expanded">target="_blank"</mt:IfNestVar>><span><mt:NestVar name="item.data.label" encode_html="1" /></span></a></p>
+                        </mt:Foreach>
+                    </section>
+                </mt:IfNestVar>
+
+                <mt:Ignore> デリバリー </mt:Ignore>
+                <mt:SetVarBlock name="delivery_flag" strip_linefeeds="1"><mt:cf_delivery_uber /><mt:cf_delivery_demaecan /><mt:cf_delivery_menu /></mt:SetVarBlock>
+                    <mt:If name="delivery_flag">
+                    <section class="storeItem">
+                        <h4 class="storeItem_heading">デリバリー</h4>
+                        <ul class="storeItemDeliveryList">
+                            <mt:If tag="cf_delivery_uber">
+                            <li class="storeItemDeliveryList_item"><a href="<mt:cf_delivery_uber encode_html="1" />" target="_blank">
+                                <picture>
+                                <source srcset="/assets/img/common/bnr_delivery_uber-eats.png.avif" width="320" height="140" type="image/avif"><img style="inline-size: min(100%, 20.00rem);" src="/assets/img/common/bnr_delivery_uber-eats.png" alt="ウーバーイーツ" width="320" height="140" loading="lazy">
+                            </picture></a></li>
+                            </mt:If>
+                            <mt:If tag="cf_delivery_demaecan">
+                            <li class="storeItemDeliveryList_item"><a href="<mt:cf_delivery_demaecan encode_html="1" />" target="_blank">
+                                <picture>
+                                <source srcset="/assets/img/common/bnr_delivery_demaecan.png.avif" width="320" height="140" type="image/avif"><img style="inline-size: min(100%, 20.00rem);" src="/assets/img/common/bnr_delivery_demaecan.png" alt="出前館" width="320" height="140" loading="lazy">
+                            </picture></a></li>
+                            </mt:If>
+                            <mt:If tag="cf_delivery_menu">
+                            <li class="storeItemDeliveryList_item"><a href="<mt:cf_delivery_menu encode_html="1" />" target="_blank">
+                                <picture>
+                                <source srcset="/assets/img/common/bnr_delivery_menu.png.avif" width="320" height="140" type="image/avif"><img style="inline-size: min(100%, 20.00rem);" src="/assets/img/common/bnr_delivery_menu.png" alt="メニュー" width="320" height="140" loading="lazy">
+                            </picture></a></li>
+                            </mt:If>
+                        </ul>
+                    </section>
+                    </mt:If>
+                </section>
+            </mt:If>
+        </mt:SetVarBlock>
+    </mt:Entries>
+    <mt:Ignore> ここから表示 </mt:Ignore>
+    <mt:If name="show_category_flag">
+        <section class="area">
+            <h2 class="e-headingStyle01"><mt:CategoryLabel /></h2>
+            <div class="area_inner">
+                <mt:Var name="shop_list" />
+            </div>
+        </section>
+    </mt:If>
+</mt:SubCategories>

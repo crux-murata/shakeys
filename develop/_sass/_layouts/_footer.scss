@@ -1,0 +1,240 @@
+@use '_variables/_sass/' as v;
+@use '_functions' as f;
+@use '_mixins' as m;
+
+/* ------------------------------------------------------------
+ * フッター
+ * ------------------------------------------------------------ */
+.l-footer {
+  position: sticky;
+  inset-block-start: 100vb;
+  z-index: 1;
+  padding-block-end: f.rem(v.$space60);
+  padding-inline: var(--page-gap);
+  margin-block-start: f.rem(v.$space100);
+  color: #fff;
+  background-color: #372217;
+  background-size: 600px 400px;
+  @include m.avif-bg('/assets/img/common/bg_wood');
+}
+@include m.mq(min, sm, true) {
+  .l-footer {
+    @include m.mq($retina: true) {
+      @include m.avif-bg('/assets/img/common/bg_wood@2x');
+    }
+  }
+}
+@include m.mq(max, sm) {
+  .l-footer {
+    @include m.avif-bg('/assets/img/common/bg_wood');
+  }
+}
+
+/* ページトップ
+ * -------------------------------------------------- */
+.l-footer_pageTop {
+  position: fixed;
+  inset-block-end: f.rem(30px);
+  inset-inline-end: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    visibility 0s ease 0.3s;
+  &.is-show {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+  a {
+    position: relative;
+    display: inline-block;
+    min-inline-size: f.clamp-vw(md, xs, 74px, 54px);
+    margin-inline-end: var(--page-gap);
+    line-height: v.$line-height14;
+    text-align: center;
+    background-color: v.$sub-color01;
+    @include m.reset-link(#fff);
+    @include m.transition(color background-color);
+    &::before,
+    &::after {
+      position: absolute;
+      inset-block-start: 0;
+      inline-size: f.rem(5px);
+      block-size: f.rem(10px);
+      content: '';
+      background-color: v.$sub-color01;
+      @include m.transition(background-color);
+    }
+    &::before {
+      inset-inline-end: 100%;
+      clip-path: polygon(100% 0, 0 100%, 100% 100%);
+    }
+    &::after {
+      inset-inline-start: 100%;
+      clip-path: polygon(0 0, 0 100%, 100% 100%);
+    }
+    > span {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding-block-start: v.$space10;
+      &::before {
+        font-size: f.clamp-vw(md, xs, v.$font-size30, v.$font-size24);
+        content: f.ico(up);
+        @include m.iconfont-reset;
+      }
+      &::after {
+        position: absolute;
+        inset-block-start: 100%;
+        inset-inline-start: 0;
+        inline-size: 100%;
+        block-size: f.rem(5px);
+        content: '';
+        background-color: v.$main-color;
+        clip-path: polygon(0 0, 100% 0%, 50% 100%);
+        @include m.transition(background-color);
+      }
+      > span {
+        padding-block: f.rem(v.$space5);
+        font-family: v.$font-lexend;
+        font-size: f.clamp-vw(md, sm, v.$font-size20, v.$font-size16);
+        font-weight: 900;
+        background-color: v.$main-color;
+        @include m.transition(background-color);
+      }
+    }
+    &.is-hover {
+      color: v.$main-color;
+      background-color: #fff;
+      &::before,
+      &::after {
+        background-color: #fff;
+      }
+      > span {
+        &::after {
+          background-color: #fff;
+        }
+        > span {
+          background-color: #fff;
+        }
+      }
+    }
+  }
+}
+
+/* ロゴ
+ * -------------------------------------------------- */
+.l-footer_logo {
+  padding-block: f.rem(v.$space10);
+  text-align: center;
+  border-image-source: linear-gradient(v.$main-color, v.$main-color);
+  border-image-slice: 0 fill;
+  border-image-outset: 0 100vi;
+  img {
+    max-inline-size: f.rem(100px);
+  }
+}
+
+/* リンク
+ * -------------------------------------------------- */
+.l-footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: f.rem(v.$space15);
+  align-items: center;
+  justify-content: center;
+  margin-block-start: f.rem(v.$space30);
+  font-weight: 900;
+  a {
+    text-decoration: none;
+  }
+}
+.l-footerLinksList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.l-footerLinksList_item {
+  a {
+    display: flex;
+    column-gap: f.rem(v.$space5);
+    align-items: center;
+    justify-content: center;
+    padding: f.rem(v.$space15);
+    color: #fff;
+    text-align: center;
+    &::after {
+      content: f.ico(blank);
+      @include m.iconfont-reset;
+    }
+    span {
+      text-decoration: underline transparent;
+      text-underline-offset: 0.25em;
+      @include m.transition(text-decoration);
+    }
+    &.is-hover {
+      span {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+.l-footerLinksBtn {
+  a {
+    display: inline-flex;
+    gap: f.rem(v.$space10);
+    align-items: center;
+    justify-content: center;
+    min-block-size: f.rem(70px);
+    padding-block: f.rem(v.$space10);
+    padding-inline: f.rem(v.$space20);
+    color: v.$base-text-color;
+    background-color: #fff;
+    border-radius: f.rem(v.$radius10);
+    @include m.transition(color background-color);
+    svg {
+      inline-size: f.rem(88px);
+      fill: #d01120;
+      @include m.transition(fill);
+    }
+    span {
+      display: inline-flex;
+      gap: f.rem(v.$space5);
+      align-items: center;
+      &::after {
+        content: f.ico(blank);
+        @include m.iconfont-reset;
+      }
+    }
+    &.is-hover {
+      color: #fff;
+      background-color: #d01120;
+      svg {
+        fill: #fff;
+      }
+    }
+  }
+}
+@include m.mq(max, sm) {
+  .l-footerLinksList {
+    flex-direction: column;
+    inline-size: 100%;
+  }
+  .l-footerLinksBtn {
+    a {
+      flex-direction: column;
+    }
+  }
+}
+
+/* コピーライト
+ * -------------------------------------------------- */
+.l-footer_copy {
+  margin-block-start: f.rem(v.$space30);
+  text-align: center;
+  small {
+    font-size: f.rem(v.$font-size14);
+    font-weight: 500;
+  }
+}

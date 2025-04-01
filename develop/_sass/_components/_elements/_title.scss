@@ -1,0 +1,36 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+ * ページタイトル
+ * ------------------------------------------------------------ */
+.e-title {
+  display: flex;
+  padding-block: f.clamp-vw(md, sm, v.$space60, v.$space30)
+    f.clamp-vw(md, sm, v.$space40, v.$space20);
+  padding-inline: var(--page-gap);
+  margin-block-end: f.rem(v.$space40);
+  font-weight: 900;
+  line-height: v.$line-height14;
+  border-block-end: f.rem(1px) solid v.$gray-color40;
+}
+.e-title_hgroup {
+  display: flex;
+  flex-direction: column;
+  row-gap: f.rem(v.$space5);
+  inline-size: 100%;
+  max-inline-size: f.rem(v.$contents-width-md);
+  margin-inline: auto;
+}
+.e-title_ja {
+  font-size: f.clamp-vw(lg, sm, v.$font-size40, v.$font-size22);
+  color: v.$main-color;
+}
+.e-title_en {
+  font-family: v.$font-lexend;
+  font-size: f.clamp-vw(lg, sm, v.$font-size16, v.$font-size14);
+  span {
+    text-transform: uppercase;
+  }
+}

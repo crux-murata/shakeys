@@ -1,0 +1,21 @@
+@use 'sass:math';
+
+// ---------------------------------------------------------
+// ドット
+// @include m.bg-dot(ドットの色, ドットの大きさ, 背景色);
+// @include m.bg-dot($dot-color:, $dot-size:, $background-color:);
+// ---------------------------------------------------------
+@mixin bg-dot(
+  $dot-color: #000,
+  $dot-size: 40px,
+  $background-color: #fff,
+  $dot-position: math.div($dot-size, 2)
+) {
+  background: $background-color;
+  background-image: radial-gradient($dot-color 24%, transparent 0),
+    radial-gradient($dot-color 24%, transparent 0);
+  background-position:
+    0 0,
+    $dot-position $dot-position;
+  background-size: $dot-size $dot-size;
+}

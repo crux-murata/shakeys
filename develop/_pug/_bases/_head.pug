@@ -1,0 +1,48 @@
+//- meta.json にパスの指定がない時にエラーを出力
+if typeof meta[pageUrl] === "undefined"
+  - console.log(`Cannot find path '${pageUrl}' in meta.json`)
+
+head
+  //#include virtual="/assets/inc/gtm-head.html"
+  meta(charset="utf-8")
+  title #{meta[pageUrl].title}
+  meta(name="description" content=meta[pageUrl].description)
+  meta(property="og:title" content=meta[pageUrl].title)
+  meta(property="og:description" content=meta[pageUrl].description)
+  meta(property="og:url" content=site.url + pageUrl)
+  if meta[pageUrl].ogImage
+    meta(property="og:image" content=site.url + meta[pageUrl].ogImage)
+  else
+    meta(property="og:image" content=site.url + site.ogImage)
+  //#include virtual="/assets/inc/head-meta.html"
+  block meta
+  link(rel="canonical" href=site.url + pageUrl)
+  block headAlternate
+  //#include virtual="/assets/inc/head-link.html"
+  block headStylesheet
+  //#include virtual="/assets/inc/head-script.html"
+  block headScript
+    if breadcrumbsArray && pageUrl != '/404.html'
+      script(type="application/ld+json")
+        |{
+        |  "@context": "https://schema.org",
+        |  "@type": "BreadcrumbList",
+        |  "itemListElement": [
+        - var position = 1
+        each val, index in breadcrumbsArray
+          if typeof meta[val] !== 'undefined'
+            |    {
+            |      "@type": "ListItem",
+            |      "position": #{position},
+            |
+            - position++
+            if index === breadcrumbsArray.length - 1
+              |      "name": "#{meta[val].pageName}"
+              |    }
+            else
+              |      "name": "#{meta[val].pageName}",
+              |      "item": "#{site.url + val}"
+              |    },
+        |
+        |  ]
+        |}

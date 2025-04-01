@@ -1,0 +1,146 @@
+[
+  {
+    "path": "/",
+    "name": "ホーム",
+    "designImageFile": "wireframe.png",
+    "coadingURL": "https://template.w1.a.cr-lab.biz/"
+  },
+  {
+    "path": "",
+    "name": "カテゴリー",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/directory/",
+    "name": "ページタイトル",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/directory/directory/",
+    "name": "ページタイトル",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/directory/directory/directory/",
+    "name": "ページタイトル",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/directory/directory/directory/directory/",
+    "name": "ページタイトル",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "",
+    "name": "カテゴリー",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/directory/",
+    "name": "ページタイトル",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/directory/",
+    "name": "ページタイトル",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/directory/directory/",
+    "name": "ページタイトル",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/directory/directory/",
+    "name": "ページタイトル",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/directory/directory/directory/",
+    "name": "ページタイトル",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/directory/directory/directory/",
+    "name": "ページタイトル",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "",
+    "name": "カテゴリー",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/directory/",
+    "name": "ページタイトル",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/directory/",
+    "name": "ページタイトル",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/directory/directory/",
+    "name": "ページタイトル",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/directory/directory/",
+    "name": "ページタイトル",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/directory/directory/directory/",
+    "name": "ページタイトル",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/directory/directory/directory/",
+    "name": "ページタイトル",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "",
+    "name": "その他",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/sitemap/",
+    "name": "サイトマップ",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/contact/",
+    "name": "お問い合わせ",
+    "designImageFile": "",
+    "coadingURL": ""
+  },
+  {
+    "path": "/privacy/",
+    "name": "プライバシーポリシー",
+    "designImageFile": "",
+    "coadingURL": ""
+  }
+]

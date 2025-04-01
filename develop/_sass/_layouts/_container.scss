@@ -1,0 +1,33 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+ * コンテンツ内、中央寄せの大枠
+ * ------------------------------------------------------------ */
+.l-container {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: calc(f.rem(v.$contents-width-max) + (var(--page-gap) * 2));
+  padding-inline: var(--page-gap);
+  margin-inline: auto;
+}
+.l-container_inner {
+  padding-inline: f.clamp-vw(lg, md, 80px, 0);
+}
+.l-container_lg {
+  max-inline-size: f.rem(v.$contents-width-lg);
+  margin-inline: auto;
+}
+.l-container_md {
+  max-inline-size: f.rem(v.$contents-width-md);
+  margin-inline: auto;
+}
+.l-container_sm {
+  max-inline-size: f.rem(v.$contents-width-sm);
+  margin-inline: auto;
+}
+.l-container_xs {
+  max-inline-size: f.rem(v.$contents-width-xs);
+  margin-inline: auto;
+}

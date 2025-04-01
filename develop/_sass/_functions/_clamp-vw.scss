@@ -1,0 +1,58 @@
+@use 'sass:math';
+@use 'sass:map';
+@use 'sass:meta';
+@use '_variables/_sass/' as v;
+@use '_functions/to-fixed';
+@use '_functions/to-rem';
+
+// ------------------------------------------------------------
+// CSS の clamp関数を出力（ビューポート基準）
+// clamp-vw(最大幅, 最小幅, 最大値, 最小値, falseで単位をpxで出力);
+// clamp-vw($maxvw, $minvw, $max, $min, $rem: true);
+// ------------------------------------------------------------
+@function clamp-vw($maxvw, $minvw, $max, $min, $rem: true) {
+  // 最大値をブレイクポイントの変数 or px値から取得
+  @if map.get(v.$breakpoint-map, $maxvw) {
+    $maxvw: map.get(v.$breakpoint-map, $maxvw);
+  } @else {
+    @if meta.type-of($maxvw) != number {
+      @warn 'TypeError: $maxvw is not a number: #{meta.type-of($maxvw)}';
+    } @else if math.unit($maxvw) != px {
+      @warn 'UnitError: $maxvw is not a px : #{unit($maxvw)}';
+    }
+  }
+
+  // 最小幅をブレイクポイントの変数 or px値から取得
+  @if map.get(v.$breakpoint-map, $minvw) {
+    $minvw: map.get(v.$breakpoint-map, $minvw);
+  } @else {
+    @if meta.type-of($minvw) != number {
+      @warn 'TypeError: $minvw is not a number: #{meta.type-of($minvw)}';
+    } @else if math.unit($minvw) != px {
+      @warn 'UnitError: $minvw is not a px : #{unit($minvw)}';
+    }
+  }
+
+  // 推奨値の計算用変数
+  $slope: math.div($max - $min, $maxvw - $minvw);
+  $slope-vw: #{to-fixed.decimal-floor($slope * 100, 4)}vw;
+  $intercept: to-fixed.decimal-floor($min - $minvw * $slope, 4);
+
+  // 単位を rem で出力
+  @if $rem {
+    // 最大値
+    $max: to-rem.rem($max);
+
+    // 最小値
+    $min: to-rem.rem($min);
+
+    // 推奨値の計算用変数
+    $intercept: to-rem.rem($intercept);
+  }
+
+  // 推奨値
+  $preferred: '#{$intercept} + #{$slope-vw}';
+
+  // clamp関数を出力
+  @return clamp(#{$min}, #{$preferred}, #{$max});
+}

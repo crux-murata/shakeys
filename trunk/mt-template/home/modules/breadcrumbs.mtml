@@ -1,0 +1,46 @@
+<mt:Ignore>
+========================================
+名前 : m-breadcrumbs
+========================================
+</mt:Ignore>
+
+  <nav class="e-breadcrumbs" aria-label="パンくずリスト">
+    <ol class="e-breadcrumbsList">
+      <li><a href="/">HOME</a></li>
+      <mt:Ignore>
+        ブログ一覧トップ
+      </mt:Ignore>
+      <mt:If name="isBlogtop">
+        <li aria-current="page"><mt:BlogName /></li>
+        <mt:Ignore>
+          デフォルトではブログ名とURLのパンくず
+        </mt:Ignore>
+        <mt:Ignore>
+          アーカイブを持つページはブログ名をパンくずとして表示
+        </mt:Ignore>
+      <mt:ElseIf name="isNoArchiveDetail" ne="true">
+        <li><a href="<mt:BlogURL />"><mt:BlogName></a></li>
+      </mt:If>
+
+      <mt:Ignore>
+        カテゴリー一覧
+      </mt:Ignore>
+      <mt:If name="category_archive">
+        <li aria-current="page"><mt:CategoryLabel /></li>
+      </mt:If>
+
+      <mt:Ignore>
+        新着情報一覧や特定のカスタムフィールドの一覧等、特殊な一覧ページを作成するときに使用
+      </mt:Ignore>
+      <mt:If name="props_original_title">
+        <li aria-current="page"><mt:Var name="props_original_title"></li>
+      </mt:If>
+
+      <mt:Ignore>
+        詳細
+      </mt:Ignore>
+      <mt:If name="entry_template">
+        <li aria-current="page"><mt:EntryTitle encode_html="1" /></li>
+      </mt:If>
+    </ol>
+  </nav>

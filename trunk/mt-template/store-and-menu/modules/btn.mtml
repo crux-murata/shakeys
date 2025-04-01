@@ -1,0 +1,27 @@
+<mt:Ignore>
+========================================
+名前 : m-btn
+メモ : 2カラム（大）ボタンと4カラム（小）ボタン
+========================================
+</mt:Ignore>
+<mt:Var name="button_items" json_decode="1" setvar="button_items_json" />
+<mt:IfNestVar name="button_items_json.items">
+  <div class="btnList_container">
+    <ul class="btnList <mt:If name="is_small">is-col04<mt:else>is-col02</mt:If>">
+      <mt:Foreach name="button_items_json.items" as="item">
+        <mt:SetVar name="link_type" value="" />
+        <mt:SetVar name="link_url" value="" />
+        <mt:IfNestVar name="item.handle" eq="fileupload">
+          <mt:SetVarBlock name="link_url"><mt:NestVar encode_html="1" name="item.data.asset.url" /></mt:SetVarBlock>
+        </mt:IfNestVar>
+        <mt:IfNestVar name="item.handle" eq="linktel">
+          <mt:SetVarBlock name="link_url">tel:<mt:NestVar encode_html="1" name="item.data.url" /></mt:SetVarBlock>
+        </mt:IfNestVar>
+        <mt:IfNestVar name="item.handle" eq="linkurl">
+          <mt:SetVarBlock name="link_url"><mt:NestVar encode_html="1" name="item.data.url" /></mt:SetVarBlock>
+        </mt:IfNestVar>
+        <li class="btnList_item"><a class="e-btn02" href="<mt:Var name="link_url">" data-btn-width="fluid" <mt:IfNestVar name="item.data.linktype">target="_blank"</mt:IfNestVar>><span><mt:NestVar encode_html="1" name="item.data.label" /></span></a></li>
+      </mt:Foreach>
+    </ul>
+  </div>
+</mt:IfNestVar>

@@ -1,0 +1,23 @@
+extends /_bases/_layout
+
+//-
+  ---------------------------------------------------------
+  ページ固有のlink要素の読み込み
+  ---------------------------------------------------------
+append headStylesheet
+  link(rel="stylesheet" href=`${currentCssPath}style.css`)
+
+//-
+  ---------------------------------------------------------
+  ここからコンテンツ
+  ---------------------------------------------------------
+block contents
+  main
+    div.l-container
+      div.l-container_md
+        div.box
+          div.box_deco
+            +avif('/assets/img/404/deco_pizza@2x.png')
+          div.box_body
+            h1.box_title #{meta[pageUrl].pageName}
+            p.box_text アクセスしようとしたページは移動または削除された可能性があります。

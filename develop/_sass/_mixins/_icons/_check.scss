@@ -1,0 +1,113 @@
+@use 'sass:math';
+
+// ---------------------------------------------------------
+// チェック
+// アイコンのデフォルトカラーはテキストの色と同じです
+// @include m.ico-check(before or after, top, right, bottom, left, 大きさ, 太さ, 色);
+// @include m.ico-check(before or after, $top:, $right:, $bottom:, $left:, $size:, $border-width:, $color:);
+// ---------------------------------------------------------
+@mixin ico-check(
+  $before-or-after,
+  $top: null,
+  $right: null,
+  $bottom: null,
+  $left: null,
+  $size: 1em,
+  $border-width: 2px,
+  $color: currentColor
+) {
+  position: relative;
+  &::#{$before-or-after} {
+    $sqrt2: 1.4142;
+    $half-size: '(#{$size} / 2)';
+    $short-diag-line: '(#{$half-size} * #{$sqrt2})';
+    $half-short-diag-line: '(#{$short-diag-line} / 2)';
+    $quarter-short-diag-line: '(#{$short-diag-line} / 4)';
+    $border-diag-line: '(#{$border-width} * #{$sqrt2})';
+    $half-border-diag-line: '(#{$border-diag-line} / 2)';
+    $quarter-border-diag-line: '(#{$border-diag-line} / 4)';
+
+    position: absolute;
+    inline-size: $size;
+    block-size: math.div($size, 2);
+    content: '';
+    border-block-end: $border-width solid $color;
+    border-inline-start: $border-width solid $color;
+    rotate: -45deg;
+
+    // ポジションの値
+    @if $top != 50% {
+      inset-block-start: $top;
+    }
+    @if $bottom != 50% {
+      inset-block-end: $bottom;
+    }
+    @if $left != 50% {
+      inset-inline-start: $left;
+    }
+    @if $right != 50% {
+      inset-inline-end: $right;
+    }
+
+    // ポジションの値に50％を含まない
+    @if ($top != 50% and $bottom != 50% and $left != 50% and $right != 50%) {
+      @if ($top and $left) {
+        margin-block-start: calc(
+          #{$half-short-diag-line} + #{$half-border-diag-line}
+        );
+        transform-origin: top left;
+      } @else if ($top and $right) {
+        margin-block-start: calc(
+          (#{$half-short-diag-line} - #{$half-border-diag-line}) * -1
+        );
+        margin-inline-end: calc(#{$half-short-diag-line});
+        transform-origin: top right;
+      } @else if ($bottom and $left) {
+        margin-inline-start: calc(#{$half-short-diag-line});
+        transform-origin: bottom left;
+      } @else if ($bottom and $right) {
+        margin-block-end: calc(#{$short-diag-line});
+        transform-origin: bottom right;
+      }
+    }
+
+    // ポジションの値に50％を含む
+    @if ($top == 50% or $bottom == 50% or $left == 50% or $right == 50%) {
+      transform: translate(-50%, -50%);
+      transform-origin: top left;
+    }
+
+    // 縦横中央揃え
+    @if ($top == 50% or $bottom == 50%) and ($left == 50% or $right == 50%) {
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      margin-block-start: calc(
+        (#{$quarter-short-diag-line} - #{$quarter-border-diag-line}) * -1
+      );
+    }
+
+    // 縦中央揃え
+    @else if $top == 50% or $bottom == 50% {
+      inset-block-start: 50%;
+      margin-block-start: calc(
+        (#{$quarter-short-diag-line} - #{$quarter-border-diag-line}) * -1
+      );
+      @if $left {
+        margin-inline-start: calc(#{$size} / 2);
+      }
+      @if $right {
+        margin-inline-end: calc((#{$size} / 2) * -1);
+      }
+    }
+
+    // 横中央揃え
+    @else if $right == 50% or $left == 50% {
+      inset-inline-start: 50%;
+      @if $top {
+        margin-block-start: calc(
+          (#{$quarter-short-diag-line} + #{$half-border-diag-line})
+        );
+      }
+    }
+  }
+}

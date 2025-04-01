@@ -1,0 +1,84 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+* ボタンリスト
+* ------------------------------------------------------------ */
+.btnList_container {
+  container-type: inline-size;
+}
+.btnList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-block-start: f.rem(v.$space40);
+}
+.btnList_item {
+  .e-btn02 {
+    margin-block-start: 0;
+  }
+}
+
+/* ----- 2カラム ----- */
+.btnList {
+  &.is-col02 {
+    gap: f.rem(v.$space20);
+    justify-content: center;
+    .btnList_item {
+      flex-basis: min(f.rem(500px), 100%);
+    }
+  }
+}
+
+/* ----- 4カラム ----- */
+.btnList {
+  &.is-col04 {
+    gap: f.rem(v.$space20)
+      f.clamp-cqw(v.$contents-width-sm, 901px, v.$space20, v.$space10);
+    .btnList_item {
+      --column-gap: #{f.clamp-cqw(
+          v.$contents-width-sm,
+          901px,
+          v.$space60,
+          v.$space30
+        )};
+
+      flex-basis: calc((100% - var(--column-gap)) / 4);
+    }
+  }
+}
+@include m.cq(max, 900px) {
+  .btnList {
+    &.is-col04 {
+      column-gap: f.clamp-cqw(900px, 601px, v.$space20, v.$space10);
+      .btnList_item {
+        --column-gap: #{f.clamp-cqw(900px, 601px, v.$space40, v.$space20)};
+
+        flex-basis: calc((100% - var(--column-gap)) / 3);
+      }
+    }
+  }
+}
+@include m.cq(max, 600px) {
+  .btnList {
+    &.is-col04 {
+      column-gap: f.clamp-cqw(600px, 401px, v.$space20, v.$space10);
+      .btnList_item {
+        --column-gap: #{f.clamp-cqw(600px, 401px, v.$space10, 7.5px)};
+
+        flex-basis: calc(50% - var(--column-gap));
+      }
+    }
+  }
+}
+@include m.cq(max, 400px) {
+  .btnList {
+    &.is-col04 {
+      column-gap: f.clamp-cqw(600px, 401px, v.$space20, v.$space10);
+      .btnList_item {
+        flex-basis: 100%;
+      }
+    }
+  }
+}

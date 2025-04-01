@@ -1,0 +1,17 @@
+@use 'sass:map';
+@use '_variables/_sass/' as v;
+
+// ------------------------------------------------------------
+// アイコンフォントの文字コードを出力
+// ico($icon-name);
+// ------------------------------------------------------------
+@function ico($icon-name) {
+  // 引数に指定した名前のアイコンがある
+  @if map.has-key(v.$icon-font-map, $icon-name) {
+    @return #{"'\\" + map.get(v.$icon-font-map, $icon-name) + "'"};
+  }
+
+  // 引数に指定した名前のアイコンがない
+  @warn 'iconfont name "#{$icon-name}" not found.';
+  @return null;
+}

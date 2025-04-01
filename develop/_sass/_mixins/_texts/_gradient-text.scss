@@ -1,0 +1,19 @@
+@use 'sass:color';
+
+// ---------------------------------------------------------
+// グラデーションテキスト
+// グラデーションテキストに対応していないブラウザーはベースの色で表示されます
+// @include m.gradient-text(角度●●deg, ベースの色, 色相差の割合);
+// @include m.gradient-text($angle:, $color:, $amount:);
+// ---------------------------------------------------------
+@mixin gradient-text($angle: 45deg, $color: #f82, $amount: 35) {
+  display: inline-block;
+  color: $color;
+  background: linear-gradient(
+    $angle,
+    $color,
+    color.adjust($color, $hue: $amount)
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

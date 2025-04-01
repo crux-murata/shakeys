@@ -1,0 +1,11 @@
+@use 'sass:math';
+@use '_functions/to-fixed';
+
+// ------------------------------------------------------------
+// 数値を比率に変換
+// ratio($target, $base);
+// ------------------------------------------------------------
+@function ratio($target, $base) {
+  $percentage: math.percentage((math.div($target, $base)));
+  @return to-fixed.decimal-floor($percentage, 4);
+}

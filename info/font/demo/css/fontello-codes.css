@@ -1,0 +1,5 @@
+
+.icon-ok:before { content: '\e800'; } /* '' */
+.icon-comment:before { content: '\e801'; } /* '' */
+.icon-attention:before { content: '\e802'; } /* '' */
+.icon-fire:before { content: '\e803'; } /* '' */

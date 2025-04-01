@@ -1,0 +1,46 @@
+// ---------------------------------------------------------
+// アイコンフォントのスタイルをリセット
+// mixinを使用せずにアイコンフォントを使う場合に利用します
+// @include m.iconfont-reset(before or after, サイズ, 色);
+// @include m.iconfont-reset(before or after, $font-size:, $color:);
+// ---------------------------------------------------------
+@mixin iconfont-reset(
+  $before-or-after: null,
+  $font-size: null,
+  $line-height: 1,
+  $color: null
+) {
+  $props: (
+    font-family: icons,
+    font-size: $font-size,
+    font-style: normal,
+    font-weight: normal,
+    font-variant: normal,
+    line-height: $line-height,
+    color: $color,
+    text-decoration: none,
+    text-transform: none,
+    vertical-align: middle,
+    speak: none
+  );
+  @if $before-or-after {
+    @if $before-or-after == before-after {
+      &::before,
+      &::after {
+        @each $key, $val in $props {
+          #{$key}: $val;
+        }
+      }
+    } @else {
+      &::#{$before-or-after} {
+        @each $key, $val in $props {
+          #{$key}: $val;
+        }
+      }
+    }
+  } @else {
+    @each $key, $val in $props {
+      #{$key}: $val;
+    }
+  }
+}

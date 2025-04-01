@@ -1,0 +1,46 @@
+@charset "UTF-8";
+/* ============================================================
+ *
+ * 404ページ
+ *
+ * ============================================================ */
+.hoge {
+  display: flex;
+  align-items: center;
+  block-size: 100%;
+}
+
+.box {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  -moz-column-gap: clamp(1.25rem, -0.2245rem + 4.5454vw, 2.5rem);
+  column-gap: clamp(1.25rem, -0.2245rem + 4.5454vw, 2.5rem);
+  align-items: center;
+  margin-block-start: clamp(2.5rem, 1.0255rem + 4.5454vw, 3.75rem);
+  font-weight: 900;
+  color: #b10008;
+}
+
+.box_deco {
+  inline-size: clamp(12.5rem, 7.3345rem + 15.9242vw, 21.4375rem);
+}
+
+.box_title {
+  font-size: clamp(1.375rem, 1.0137rem + 1.1135vw, 2rem);
+  line-height: 1.4;
+}
+
+.box_text {
+  margin-block-start: 1.25rem;
+  font-size: clamp(1rem, 0.8525rem + 0.4545vw, 1.125rem);
+}
+
+@media (max-width: 32.4375rem) {
+  .box {
+    grid-template-columns: none;
+    row-gap: 1.875rem;
+  }
+  .box_deco {
+    margin-inline: auto;
+  }
+}/*# sourceMappingURL=style.css.map */

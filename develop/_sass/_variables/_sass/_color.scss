@@ -1,0 +1,46 @@
+// キーカラー
+$main-color: #b10008;
+$sub-color01: #231f20;
+$sub-color02: #744c28;
+$sub-color03: #c9712c;
+$sub-color04: #f8f6e7;
+$gray-color10: #f2f2f2;
+$gray-color20: #ededed;
+$gray-color30: #dfdfdf;
+$gray-color40: #c9c9c9;
+$gray-color50: #afafaf;
+$gray-color60: #8d8d8d;
+$gray-color70: #6d6d6d;
+$gray-color80: #555;
+$gray-color90: #383838;
+
+// グラデーション
+$gradient: linear-gradient(180deg, #81010a 0%, #530105 100%);
+$gradient-hover: linear-gradient(180deg, $main-color 0%, #670005 100%);
+
+// 標準テキストカラー
+$base-text-color: #000;
+
+// 標準リンクカラー
+$link-color: $sub-color03;
+$link-color-visited: $main-color;
+$link-color-hover: $sub-color03;
+$link-color-active: $gray-color80;
+
+// フォーカス時のアウトラインカラー
+$outline-color: $main-color;
+
+// テキスト選択時のハイライトカラー
+$selection-text-color: #fff;
+$selection-bg-color: #0ebeff;
+
+// ページ背景色
+$base-background-color: #f1f1f1;
+
+// SNSカラー
+$sns-color-map: (
+  facebook: #1877f2,
+  twitter: #1d9bf0,
+  hatena: #00a4de,
+  line: #06c755
+);

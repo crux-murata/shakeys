@@ -1,0 +1,61 @@
+<mt:Ignore>
+========================================
+名前 : 【インクルード】スライド
+出力 : assets/cmsinc/home-slide.html
+========================================
+</mt:Ignore>
+<mt:Include module="m-config" parent="1" />
+<mt:Unless compress="1">
+<mt:Entries compress="1">
+  <mt:EntriesHeader>
+  <div class="hero">
+    <h1 class="hero_logo">
+      <picture>
+        <source srcset="/assets/img/home/fig_hero_logo.png.avif, /assets/img/home/fig_hero_logo@2x.png.avif 2x" width="125" height="119" type="image/avif"><img style="inline-size: min(100%, 7.81rem);" src="/assets/img/home/fig_hero_logo.png" srcset="/assets/img/home/fig_hero_logo.png, /assets/img/home/fig_hero_logo@2x.png 2x" alt="シェーキーズ" width="125" height="119" loading="lazy">
+      </picture>
+    </h1>
+    <div class="heroSlider splide" id="js-heroSlider">
+      <div class="splide__track">
+        <div class="splide__list">
+  </mt:EntriesHeader>
+    <mt:SetVar name="linkData" />
+    <mt:SetVar name="blank" />
+    <mt:If tag="cf_link_pdf">
+      <mt:cf_link_pdfAsset>
+        <mt:SetVarBlock name="linkData"><mt:AssetURL></mt:SetVarBlock>
+      </mt:cf_link_pdfAsset>
+    <mt:ElseIf tag="cf_link_url">
+      <mt:SetVarBlock name="linkData"><mt:cf_link_url></mt:SetVarBlock>
+    </mt:If>
+        <mt:If name="linkData">
+          <div class="splide__slide">
+            <a href="<mt:Var name="linkData" encode_html="1" />" <mt:If tag="cf_blank">target="_blank"</mt:If>>
+        <mt:Else>
+          <div class="splide__slide">
+        </mt:If>
+          <picture>
+            <mt:cf_sp_imageAsset>
+              <source media="(max-width: 32.44rem)" srcset="<mt:AssetURL remove_host="1" />" width="<mt:AssetProperty property="image_width" />" height="<mt:AssetProperty property="image_height" />">
+            </mt:cf_sp_imageAsset>
+            <mt:cf_pc_imageAsset>
+              <img src="<mt:AssetURL remove_host="1" />" width="<mt:AssetProperty property="image_width" />" height="<mt:AssetProperty property="image_height" />" alt="">
+            </mt:cf_pc_imageAsset>
+          </picture>
+        <mt:If name="linkData">
+            </a>
+          </div>
+        <mt:Else>
+          </div>
+        </mt:If>
+  <mt:EntriesFooter>
+        </div>
+      </div>
+      <div class="splide__controller">
+        <ul class="splide__pagination"></ul>
+        <button class="splide__toggle" type="button"><span class="splide__toggle__play"></span><span class="splide__toggle__pause"></span></button>
+      </div>
+    </div>
+  </div>
+  </mt:EntriesFooter>
+</mt:Entries>
+</mt:Unless>

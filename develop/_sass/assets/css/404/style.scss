@@ -1,0 +1,43 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ============================================================
+ *
+ * 404ページ
+ *
+ * ============================================================ */
+.hoge {
+  display: flex;
+  align-items: center;
+  block-size: 100%;
+}
+.box {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: f.clamp-vw(md, sm, v.$space40, v.$space20);
+  align-items: center;
+  margin-block-start: f.clamp-vw(md, sm, v.$space60, v.$space40);
+  font-weight: 900;
+  color: v.$main-color;
+}
+.box_deco {
+  inline-size: f.clamp-vw(lg, sm, 343px, 200px);
+}
+.box_title {
+  font-size: f.clamp-vw(lg, sm, v.$font-size32, v.$font-size22);
+  line-height: v.$line-height14;
+}
+.box_text {
+  margin-block-start: f.rem(v.$space20);
+  font-size: f.clamp-vw(md, sm, v.$font-size18, v.$font-size16);
+}
+@include m.mq(max, sm) {
+  .box {
+    grid-template-columns: none;
+    row-gap: f.rem(v.$space30);
+  }
+  .box_deco {
+    margin-inline: auto;
+  }
+}

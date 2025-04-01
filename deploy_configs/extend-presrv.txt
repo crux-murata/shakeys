@@ -6,3 +6,12 @@ site_nmjpn = "シェーキーズ"
 [basic_auth]
 usernm = "shakeys"
 passwd = "shakeys4010"
+
+;ソース設置設定
+[deploy_set]
+extend[] = "extend_01"
+
+;ソース設置拡張設定
+[extend_01]
+extype = "DEP_CP"
+copyd1 = "deploy_configs/overwrite/"

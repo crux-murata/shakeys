@@ -1,0 +1,10 @@
+// ---------------------------------------------------------
+// Avif対応用、非対応用、2つの背景画像を出力
+// @include m.avif-bg('/assets/img/filename', 'png');
+// ---------------------------------------------------------
+@mixin avif-bg($path, $extension: 'jpg') {
+  background-image: url(#{$path}.#{$extension}.avif);
+  .is-no-avif & {
+    background-image: url(#{$path}.#{$extension});
+  }
+}

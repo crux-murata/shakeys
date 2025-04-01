@@ -1,0 +1,78 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+ * 大切なお知らせ
+ * ------------------------------------------------------------ */
+.announcement {
+  padding-block: f.clamp-vw(md, sm, v.$space40, v.$space20);
+  padding-inline: f.clamp-vw(md, sm, v.$space60, v.$space20);
+  margin-block-start: f.clamp-vw(md, sm, v.$space40, v.$space30);
+  line-height: v.$line-height16;
+  background-color: #fff;
+  border-radius: v.$radius20;
+}
+.announcement_heading {
+  font-size: f.clamp-vw(md, sm, v.$font-size24, v.$font-size20);
+  font-weight: 900;
+  color: v.$main-color;
+  text-align: center;
+}
+.announcementItem {
+  &:first-of-type {
+    margin-block-start: f.rem(v.$space20);
+  }
+  + .announcementItem {
+    margin-block-start: f.rem(-1px);
+  }
+  a {
+    display: grid;
+    grid-template-columns: 6em 1fr;
+    gap: f.rem(v.$space5);
+    align-items: baseline;
+    padding-block: f.rem(v.$space10);
+    border-block: f.rem(1px) solid v.$gray-color30;
+    @include m.reset-link;
+  }
+}
+.announcementItem_date {
+  font-size: v.$font-size14;
+}
+.announcementItem_heading {
+  display: flex;
+  column-gap: f.rem(v.$space5);
+  align-items: baseline;
+  &::before {
+    font-size: f.rem(v.$font-size20);
+    content: f.ico(link);
+    @include m.iconfont-reset;
+  }
+  span {
+    text-decoration: underline transparent;
+    text-underline-offset: 0.25em;
+    @include m.transition(text-decoration);
+  }
+  &:is(a[target='_blank'] .announcementItem_heading) {
+    &::before {
+      content: f.ico(blank);
+    }
+  }
+  &:is(a[href*='.pdf'] .announcementItem_heading) {
+    &::before {
+      content: f.ico(pdf);
+    }
+  }
+  &:is(a.is-hover .announcementItem_heading) {
+    span {
+      text-decoration: underline;
+    }
+  }
+}
+@include m.mq(max, sm) {
+  .announcementItem {
+    a {
+      grid-template-columns: none;
+    }
+  }
+}

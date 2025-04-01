@@ -1,0 +1,256 @@
+extends /_bases/_layout
+//-
+  ---------------------------------------------------------
+  ページ固有の変数を定義
+  ---------------------------------------------------------
+append setVar
+  -
+    pageUrl = '/'
+    pageUrlArray = getPageInfo(pageUrl).pageUrlArray
+    breadcrumbsArray = null
+    currentCssPath = getPageInfo(pageUrl).currentCssPath
+    currentJsPath = getPageInfo(pageUrl).currentJsPath
+    currentImgPath = getPageInfo(pageUrl).currentImgPath
+    bodyAttributes.id = 'p-home'
+
+//-
+  ---------------------------------------------------------
+  ページ固有のlink要素の読み込み
+  ---------------------------------------------------------
+append headStylesheet
+  link(rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide-core.min.css")
+  link(rel="stylesheet" href=`${currentCssPath}home.css`)
+
+//-
+  ---------------------------------------------------------
+  ページ固有のscript要素の読み込み
+  ---------------------------------------------------------
+append headScript
+  script(src=`${currentJsPath}home.js` defer)
+
+//-
+  ---------------------------------------------------------
+  ここからコンテンツ
+  ---------------------------------------------------------
+block contents
+  main#main
+    div.l-container
+      if isCmsTemplate
+        div.hero
+          h1.hero_logo
+            +avif(`${currentImgPath}fig_hero_logo@2x.png`, 'シェーキーズ')
+          div#js-heroSlider.heroSlider.splide
+            div.splide__track
+              div.splide__list
+                - for (var i = 0; i < 3; i++)
+                  - const imgNum = ('00' + (i + 1)).slice(-2)
+                  div.splide__slide
+                    a(href="dummy")
+                      picture
+                        source(media="(max-width: 32.44rem)" srcset=`https://placehold.jp/cccccc/ffffff/880x880.jpg?text=${imgNum}` width="880" height="880")
+                        img(src=`https://placehold.jp/cccccc/ffffff/1400x800.jpg?text=${imgNum}` alt="")
+                div.splide__slide
+                  picture
+                    source(media="(max-width: 32.44rem)" srcset=`https://placehold.jp/cccccc/ffffff/880x880.jpg?text=リンクなし` width="880" height="880")
+                    img(src=`https://placehold.jp/cccccc/ffffff/1400x800.jpg?text=リンクなし` alt="")
+            div.splide__controller
+              ul.splide__pagination
+              button.splide__toggle(type="button")
+                span.splide__toggle__play
+                span.splide__toggle__pause
+      else
+        //#include virtual="/slide/assets/cmsinc/home-slide.html"
+      if isCmsTemplate
+        div.l-container_xs
+          section.announcement
+            h2.announcement_heading 大切なお知らせ
+            article.announcementItem
+              a(href="/_cmstmp/news/entry/")
+                p.announcementItem_date: time(datetime="2025-10-10") 2025年10月10日
+                h3.announcementItem_heading: span 記事のタイトル記事のタイトル
+            article.announcementItem
+              a(href="/_cmstmp/news/entry/")
+                p.announcementItem_date: time(datetime="2025-02-03") 2025年2月3日
+                h3.announcementItem_heading: span 長い記事のタイトル長い記事のタイトル長い記事のタイトル長い記事のタイトル長い記事のタイトル長い記事のタイトル
+            article.announcementItem
+              a(href="/_cmstmp/news/entry/" target="_blank")
+                p.announcementItem_date: time(datetime="2025-02-03") 2025年2月3日
+                h3.announcementItem_heading: span 外部リンク
+            article.announcementItem
+              a(href="dummy.pdf" target="_blank")
+                p.announcementItem_date: time(datetime="2025-02-03") 2025年2月3日
+                h3.announcementItem_heading: span PDFリンク
+      else
+        //#include virtual="/announcement/assets/cmsinc/home-announcement.html"
+
+    div.catch
+      p.catch_en American type crispy pizza #[br.u-maxSmallHide]and fries Viking style!
+      p.catch_ja アメリカンタイプのクリスピーピザ ・ポテトをバイキング（食べ放題）スタイルで!!
+
+    if isCmsTemplate
+      section.news
+        div.news_deco
+          +avif(`${currentImgPath}deco_news_piza_lg@2x.png`)
+            +avifSource(sm, `${currentImgPath}deco_news_piza_sm.png`)
+        div.l-container
+          div.l-container_inner
+            hgroup.e-hgroup01
+              h2.e-hgroup01_ja お知らせ
+              p.e-hgroup01_en Information
+            div.l-container_md
+              div.m-newsList_container
+                div.m-newsList.is-col02
+                  div.m-newsListItem_container
+                    article.m-newsListItem
+                      a(href="/_cmstmp/news/entry/")
+                        div.m-newsListItemThumb
+                          img(src="https://placehold.jp/300x200.png" alt="")
+                        div.m-newsListItem_body
+                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
+                          h3.m-newsListItem_heading 長い記事のタイトル長い記事のタイトル長い記事のタイトル長い記事のタイトル長い記事のタイトル長い記事のタイトル
+                  div.m-newsListItem_container
+                    article.m-newsListItem
+                      a(href="/_cmstmp/news/entry/")
+                        div.m-newsListItemThumb
+                          img(src="https://placehold.jp/300x1000.png" alt="")
+                        div.m-newsListItem_body
+                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
+                          h3.m-newsListItem_heading 縦長画像
+                  div.m-newsListItem_container
+                    article.m-newsListItem
+                      a(href="/_cmstmp/news/entry/")
+                        div.m-newsListItemThumb
+                          img(src="https://placehold.jp/1000x200.png" alt="")
+                        div.m-newsListItem_body
+                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
+                          h3.m-newsListItem_heading 横長画像
+                  div.m-newsListItem_container
+                    article.m-newsListItem
+                      a(href="/_cmstmp/news/entry/")
+                        div.m-newsListItemThumb
+                          img(src="https://placehold.jp/150x100.png" alt="")
+                        div.m-newsListItem_body
+                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
+                          h3.m-newsListItem_heading 縮小画像
+                  div.m-newsListItem_container
+                    article.m-newsListItem
+                      a(href="/_cmstmp/news/entry/" target="_blank")
+                        div.m-newsListItemThumb
+                          img(src="https://placehold.jp/150x100.png" alt="")
+                        div.m-newsListItem_body
+                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
+                          h3.m-newsListItem_heading 外部リンク
+                  div.m-newsListItem_container
+                    article.m-newsListItem
+                      a(href="dummy.pdf" target="_blank")
+                        div.m-newsListItemThumb
+                          img(src="https://placehold.jp/150x100.png" alt="")
+                        div.m-newsListItem_body
+                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
+                          h3.m-newsListItem_heading PDFリンク
+    else
+      //#include virtual="/news/assets/cmsinc/home-news.html"
+
+    if isCmsTemplate
+      section.store
+        div.store_deco
+          +avif(`${currentImgPath}deco_piza_store_lg@2x.png`)
+            +avifSource(sm, `${currentImgPath}deco_piza_store_sm.png`)
+        div.l-container.is-max
+          div.l-container_inner
+            hgroup.e-hgroup01
+              h2.e-hgroup01_ja 店舗一覧
+              p.e-hgroup01_en Store List
+            div.m-storeList
+              article.m-storeListItem
+                a(href="/_cmstmp/store-and-menu/entry/")
+                  header.m-storeListItem_header
+                    p.m-storeListItem_area: span 長いエリア名長いエリア名
+                    h3.m-storeListItem_heading 店舗名
+                  div.m-storeListItemThumb
+                    img(src="https://placehold.jp/300x300.png" alt="")
+              article.m-storeListItem
+                a(href="/_cmstmp/store-and-menu/entry/")
+                  header.m-storeListItem_header
+                    p.m-storeListItem_area: span 東京
+                    h3.m-storeListItem_heading 長い店舗名長い店舗名長い店舗名長い店舗名長い店舗名長い店舗名長い店舗名長い店舗名
+                  div.m-storeListItemThumb
+                    img(src="https://placehold.jp/300x300.png" alt="")
+              article.m-storeListItem
+                a(href="/_cmstmp/store-and-menu/entry/")
+                  header.m-storeListItem_header
+                    p.m-storeListItem_area: span 東京
+                    h3.m-storeListItem_heading 縦長画像
+                  div.m-storeListItemThumb
+                    img(src="https://placehold.jp/1000x300.png" alt="")
+              article.m-storeListItem
+                a(href="/_cmstmp/store-and-menu/entry/")
+                  header.m-storeListItem_header
+                    p.m-storeListItem_area: span 東京
+                    h3.m-storeListItem_heading 横長画像
+                  div.m-storeListItemThumb
+                    img(src="https://placehold.jp/300x1000.png" alt="")
+              article.m-storeListItem
+                a(href="/_cmstmp/store-and-menu/entry/")
+                  header.m-storeListItem_header
+                    p.m-storeListItem_area: span 東京
+                    h3.m-storeListItem_heading 縮小画像
+                  div.m-storeListItemThumb
+                    img(src="https://placehold.jp/100x100.png" alt="")
+              article.m-storeListItem
+                a(href="/_cmstmp/store-and-menu/entry-close/")
+                  header.m-storeListItem_header
+                    p.m-storeListItem_area: span 東京
+                    h3.m-storeListItem_heading 閉店店舗
+                  div.m-storeListItemThumb
+                    p.m-storeListItemThumb_closed 閉店しました
+                    img(src="https://placehold.jp/300x300.png" alt="")
+              - for (let i = 0; i < 10; i++)
+                article.m-storeListItem
+                  a(href="/_cmstmp/store-and-menu/entry/")
+                    header.m-storeListItem_header
+                      p.m-storeListItem_area: span 東京
+                      h3.m-storeListItem_heading 店舗名
+                    div.m-storeListItemThumb
+                      img(src="https://placehold.jp/300x300.png" alt="")
+    else
+      //#include virtual="/store-and-menu/assets/cmsinc/home-store.html"
+
+    ul.linkList
+      li.linkListItem
+        a(href="/store-and-menu/")
+          div.linkListItem_inner
+            p.linkListItem_en Store and Menu Introduction
+            p.linkListItem_ja.e-btn01(data-btn-width="auto" data-btn-font="large") 店舗・メニュー紹介
+      li.linkListItem
+        a(href="/delivery/")
+          div.linkListItem_inner
+            p.linkListItem_en Takeout &amp; Delivery
+            p.linkListItem_ja.e-btn01(data-btn-width="auto" data-btn-font="large") テイクアウト＆デリバリー
+
+    div.about
+      a(href="/about/")
+        div.about_inner
+          div.about_body
+            p.about_deco
+              +avif(`${currentImgPath}deco_about_ribon@2x.png`)
+            p.about_en ABOUT Shakey’s
+            p.about_ja.e-btn01(data-btn-width="auto" data-btn-font="large") シェーキーズのこと
+
+    div.l-container
+      ul.bnrList
+        li.bnrListItem
+          a(href="/quality/")
+            div.bnrListItem_pic
+              +avif(`${currentImgPath}bnr_quality@2x.png`)
+            p.bnrListItem_text シェーキーズのクオリティ
+        li.bnrListItem
+          a(href="/history/")
+            div.bnrListItem_pic
+              +avif(`${currentImgPath}bnr_history@2x.png`)
+            p.bnrListItem_text シェーキーズのヒストリー
+        li.bnrListItem
+          a(href="https://baito.mynavi.jp/brand/brand-94/" target="_blank")
+            div.bnrListItem_pic
+              +avif(`${currentImgPath}bnr_crew@2x.png`)
+            p.bnrListItem_text 店舗クルーの募集

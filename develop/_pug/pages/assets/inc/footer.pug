@@ -1,0 +1,26 @@
+include /_globals/_variables
+include /_functions/_get-image-info
+include /_mixins/_image
+
+footer.l-footer
+  p#js-btnPageTop.l-footer_pageTop: a(href="#top"): span: span Top
+  div.l-footer_logo
+    +img(`${commonImgPath}logo_shakeys_white.svg`, 'シェーキーズ')
+  div.l-footerLinks
+    ul.l-footerLinksList
+      li.l-footerLinksList_item: a(href="https://baito.mynavi.jp/brand/brand-94/" target="_blank"): span 店舗クルー募集
+      li.l-footerLinksList_item: a(href="https://www.royal-holdings.co.jp/contact/" target="_blank"): span お問い合わせ
+      li.l-footerLinksList_item: a(href="https://www.royal-holdings.co.jp/privacy/" target="_blank"): span プライバシーポリシー
+    p.l-footerLinksBtn: a(href="https://royalfoodservice.co.jp/" target="_blank")
+      svg(x="0px" y="0px" viewBox="0 0 283.5 70.9" role="img" aria-labelledby="logo")
+        title#logo ロイヤルフードサービス ロゴ
+        g
+          path(d="M2.6,3l-1,3.1h3.2c0,0,3.3,0.2,4.8,2.2s1.8,2.8,1.8,7.9v40.4c0,0,0.7,3.8-2.3,5.7c-3,1.8-4.8,1.3-4.8,1.3H2.1l0.8,2.8h30.2l0.7-2.8h-2.7c0,0-6.7-0.2-6.5-7.2V6.3h7.7c0,0,5.4,0,7.4,1.2s5,4,5,9.1s-4.6,16.5-15.6,17.5L28.4,34l19.8,30.3c0,0,0.7,2.7,7.2,2.7c6.6,0,23.2,0.4,26.1,0.4s20.8,0,28.4-3.6c7.6-3.6,19.1-10.5,19.5-28.5c0.4-18.1-13.5-28.9-25.5-27.4c0,0,10.3,8.5,10,26.4c-0.2,17.9-5.6,31-26.5,30.4c0,0-13.8,0.6-19.2-2.2c-5.3-2.8-11-4.6-26.6-27.9c0,0,17.3-2,18.4-17.7c1.1-15.7-19.9-14-20.8-14L2.6,3L2.6,3z")
+          path(d="M278.9,43.2C273.5,58.1,263,64.3,255,64.3c-7.2,0-7-7.7-7-7.7V13.8c0-8.7,9.7-7.4,9.7-7.4l-0.8-3.5H226l-0.7,3.5h2.2c7.7,0.2,7.4,7.4,7.4,7.4s0,38.3,0,41.9c0,3.7,0,7.9-4.7,8c-4.7,0.2-6-5.7-6-5.7L203.3,3h-8l-20.2,49.6c0,0-3,11.5-10.2,11.5s-7.2-8.2-7.2-8.2V40.2c0,0,6.5-11.2,12.2-20.7s11.7-13.7,11.7-13.7L180.4,3h-21.2l-1,3.2l4,0.5c8.5,1.3,5.4,10,5.4,10l-9.9,17.7L142.2,3.5c0,0-23.7-1.2-29.4-1.2c-5.7,0-20.4,1.2-20.4,1.2c-27,3.2-28.6,28.9-28.6,28.9C63.8,64.2,89.5,62,89.5,62C79.1,53.8,79,34.6,79,34.6c1.1-32,21-29.3,26.1-29.5c5-0.2,14-0.5,20.1,2.2c6,2.7,10.4,11.2,10.4,11.2l9.5,16.5v21.3c0,7.9-6.4,7.3-6.4,7.3h-3.3l0.7,2.8h52.5l1.2-2.5c-15.2,0.4-10.4-11.1-10.4-11.1l3.1-7.9h22.6L208,53c4.5,12.5-8.5,10.9-8.5,10.9l0.8,2.7h76.4l5.2-21.9L278.9,43.2z M183.8,41.5l10.4-26.9l9.7,26.9H183.8z")
+      span ロイヤルフードサービス株式会社
+  ul.e-snsList
+    li.e-snsList_item: a(href="https://x.com/shakeysphoto" target="_blank")
+      +img(`${commonImgPath}ico_sns_x.png`, 'X', true)
+    li.e-snsList_item: a(href="https://www.instagram.com/shakeys.jp/" target="_blank")
+      +img(`${commonImgPath}ico_sns_instagram.png`, 'Instagram', true)
+  p.l-footer_copy: small © Royal Food Service  CO.,LTD. All rights reserved.

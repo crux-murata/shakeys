@@ -1,0 +1,7 @@
+<mt:Ignore>
+linkTypeのタグがnone|self|blankの時はHTMLを生成させない処理。
+詳細ページを作成する際に、アーカイブパスとして使用。
+</mt:Ignore>
+<mt:Unless tag="cf_linktype" like="/^(none|self|blank)$/">
+  <mt:EntryID>.html
+</mt:Unless>

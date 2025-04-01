@@ -1,0 +1,50 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+* タブ
+* ------------------------------------------------------------ */
+.tab {
+  margin-block-start: f.clamp-vw(lg, sm, v.$space100, v.$space40);
+}
+.tablist {
+  border-block-end: f.rem(6px) solid v.$main-color;
+}
+.tablist_inner {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: f.clamp-vw(md, sm, v.$space20, v.$space10);
+  max-inline-size: calc(f.rem(v.$contents-width-sm) + (var(--page-gap) * 2));
+  padding-inline: var(--page-gap);
+  margin-inline: auto;
+}
+.tablist_btn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  min-block-size: f.rem(60px);
+  padding: f.rem(v.$space10);
+  font-size: f.clamp-vw(md, sm, v.$font-size18, v.$font-size16);
+  font-weight: 900;
+  color: v.$main-color;
+  text-align: center;
+  background-color: #fff;
+  border-block-start: f.rem(6px) solid v.$main-color;
+  border-inline: f.rem(6px) solid v.$main-color;
+  border-radius: v.$radius20 v.$radius20 0 0;
+  @include m.transition(color background-color);
+  span {
+    font-size: f.clamp-vw(md, sm, v.$font-size24, v.$font-size18);
+  }
+  &:is([aria-selected='true'], .is-hover) {
+    color: #fff;
+    background-color: v.$main-color;
+  }
+}
+.tabpanel {
+  &.is-hide {
+    display: none;
+  }
+}

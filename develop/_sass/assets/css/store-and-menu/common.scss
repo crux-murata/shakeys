@@ -1,0 +1,56 @@
+@use '_variables/_sass/' as v;
+@use '_functions' as f;
+@use '_mixins' as m;
+@charset "utf-8";
+
+/* ============================================================
+ *
+ * 店舗・メニュー紹介共通スタイル
+ *
+ * ============================================================ */
+
+/* ------------------------------------------------------------
+* エリアナビ
+* ------------------------------------------------------------ */
+.areaNavList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+  gap: f.clamp-vw(md, sm, v.$space20, v.$space10);
+  margin-block-start: f.clamp-vw(md, sm, v.$space60, v.$space40);
+}
+.areaNavList_item {
+  a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: f.rem(v.$space5);
+    align-items: center;
+    justify-content: center;
+    block-size: 100%;
+    min-block-size: f.clamp-vw(md, sm, v.$space60, v.$space50);
+    padding-block: f.rem(v.$space10);
+    padding-inline: f.rem(v.$space20);
+    font-size: f.clamp-vw(md, sm, v.$font-size20, v.$font-size18);
+    font-weight: 900;
+    line-height: v.$line-height14;
+    color: v.$main-color;
+    text-align: center;
+    background-color: #fff;
+    border: f.rem(4px) solid v.$main-color;
+    border-radius: var(--border-radius-infinity);
+    @include m.reset-link(v.$main-color);
+    @include m.transition(background-color);
+    &::after {
+      content: f.ico(next);
+      @include m.iconfont-reset;
+    }
+    &:is(.is-hover, .is-current) {
+      color: #fff;
+      background-color: v.$main-color;
+    }
+  }
+}
+@include m.mq(max, sm) {
+  .areaNavList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

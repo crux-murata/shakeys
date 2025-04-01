@@ -1,0 +1,32 @@
+<mt:Ignore>
+========================================
+名前 : 【インクルード】トップページ店舗一覧
+出力 : assets/cmsinc/home-store.html
+========================================
+</mt:Ignore>
+<section class="store">
+  <div class="store_deco">
+    <picture>
+      <source media="(max-width: 32.44rem)" srcset="/assets/img/home/deco_piza_store_sm.png.avif" width="209" height="242" type="image/avif">
+      <source media="(max-width: 32.44rem)" srcset="/assets/img/home/deco_piza_store_sm.png" width="209" height="242">
+      <source srcset="/assets/img/home/deco_piza_store_lg.png.avif, /assets/img/home/deco_piza_store_lg@2x.png.avif 2x" width="479" height="362" type="image/avif"><img style="inline-size: min(100%, 29.94rem);" src="/assets/img/home/deco_piza_store_lg.png" srcset="/assets/img/home/deco_piza_store_lg.png, /assets/img/home/deco_piza_store_lg@2x.png 2x" alt="" width="479" height="362" decoding="async" loading="lazy">
+    </picture>
+  </div>
+  <div class="l-container is-max">
+    <div class="l-container_inner">
+      <hgroup class="e-hgroup01">
+        <h2 class="e-hgroup01_ja">店舗一覧</h2>
+        <p class="e-hgroup01_en">Store List</p>
+      </hgroup>
+      <div class="m-storeList">
+        <mt:SubCategories top="1">
+          <mt:SetVarBlock name="category_label"><mt:CategoryLabel /></mt:SetVarBlock>
+            <mt:Entries compress="1" category="$category_label">
+              <mt:Include module="m-store-and-menu" is_home="true">
+            </mt:Entries>
+          <mt:SubCatsRecurse />
+        </mt:SubCategories>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,54 @@
+/* ------------------------------------------------------------
+ * インデント
+ * ------------------------------------------------------------ */
+.u-indent {
+  margin-inline-start: 1em;
+  text-indent: -1em;
+  &_1_5 {
+    margin-inline-start: 1.5em;
+    text-indent: -1.5em;
+  }
+  &_2 {
+    margin-inline-start: 2em;
+    text-indent: -2em;
+  }
+  &_2_5 {
+    margin-inline-start: 2.5em;
+    text-indent: -2.5em;
+  }
+  &_3 {
+    margin-inline-start: 3em;
+    text-indent: -3em;
+  }
+}
+ol.u-indent,
+ul.u-indent {
+  margin-inline-start: 0 !important;
+  text-indent: 0 !important;
+  li {
+    margin-inline-start: 1em;
+    text-indent: -1em;
+  }
+  &_1_5 {
+    margin-inline-start: 1.5em;
+    text-indent: -1.5em;
+  }
+  &_2 {
+    li {
+      margin-inline-start: 2em;
+      text-indent: -2em;
+    }
+  }
+  &_2_5 {
+    li {
+      margin-inline-start: 2.5em;
+      text-indent: -2.5em;
+    }
+  }
+  &_3 {
+    li {
+      margin-inline-start: 3em;
+      text-indent: -3em;
+    }
+  }
+}

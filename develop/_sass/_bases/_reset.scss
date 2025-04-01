@@ -1,0 +1,139 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+ * リセット
+ * ------------------------------------------------------------ */
+// View Transition APIの有効化
+@view-transition {
+  navigation: auto;
+}
+* {
+  padding: 0;
+  margin: 0;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:target {
+  scroll-margin-block-start: var(--header-height);
+}
+
+// OSの設定で視差効果がオフの場合はアニメーションさせない
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    background-attachment: initial !important;
+    transition-delay: 0s !important;
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-delay: -1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+:where(html) {
+  scroll-behavior: smooth;
+}
+:where(body) {
+  min-block-size: 100vb;
+  min-block-size: 100dvb;
+  font-family: v.$font-family-sans-serif;
+  font-weight: 500;
+  line-height: v.$line-height16;
+  color: v.$base-text-color;
+  word-break: normal; /* 単語の分割はデフォルトに依存 */
+  overflow-wrap: anywhere; /* 収まらない場合に折り返す */
+  background: url(/assets/img/common/bg_body.png);
+  background-color: v.$base-background-color;
+  background-size: 200px 200px;
+  line-break: strict; /* 禁則処理を厳格に適用 */
+  text-size-adjust: 100%; /* 文字サイズの自動調整を無効化 */
+  scroll-behavior: smooth;
+  @include m.mq($retina: true) {
+    background-image: url(/assets/img/common/bg_body@2x.png);
+  }
+}
+:where(h1, h2, h3, h4, h5, h6) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+:where(em) {
+  font-style: normal;
+}
+:where(ul, ol) {
+  list-style: none;
+}
+:where(table) {
+  font-size: 100%;
+  border-spacing: 0;
+  border-collapse: collapse;
+  border: none;
+}
+:where(img) {
+  max-inline-size: 100%;
+  block-size: auto;
+  vertical-align: top;
+  border: 0;
+}
+:where(a) {
+  color: v.$link-color;
+  -webkit-tap-highlight-color: rgb(0 0 0 / 0);
+  &:visited {
+    color: v.$link-color-visited;
+  }
+  &:hover {
+    color: v.$link-color-hover;
+    text-decoration: none;
+  }
+  &:active {
+    color: v.$link-color-active;
+  }
+}
+:where(input, button, textarea, select) {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+:where(
+  input:not([type='checkbox'], [type='radio'], [type='date'], [type='time']),
+  select,
+  textarea
+) {
+  appearance: none;
+}
+:where(button) {
+  padding: 0;
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+  &:not(:disabled) {
+    cursor: pointer;
+  }
+}
+:where(a, button, input, select, textarea, summary, [role='tabpanel']) {
+  outline: 0 transparent;
+  &:focus-visible {
+    outline: var(--outline-width) solid v.$outline-color;
+    outline-offset: var(--outline-width);
+  }
+}
+:where(label) {
+  cursor: pointer;
+}
+:where(summary) {
+  cursor: pointer;
+  list-style: none;
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+::selection {
+  color: v.$selection-text-color;
+  background-color: v.$selection-bg-color;
+}

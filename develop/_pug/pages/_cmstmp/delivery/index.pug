@@ -1,0 +1,79 @@
+extends /_bases/_layout
+//-
+  ---------------------------------------------------------
+  ページ固有の変数を定義
+  ---------------------------------------------------------
+append setVar
+  -
+    pageUrl = '/delivery/'
+    pageUrlArray = getPageInfo(pageUrl).pageUrlArray
+    breadcrumbsArray = createBreadcrumbsArray(pageUrl)
+    currentCssPath = getPageInfo(pageUrl).currentCssPath
+    currentJsPath = getPageInfo(pageUrl).currentJsPath
+    currentImgPath = getPageInfo(pageUrl).currentImgPath
+    bodyAttributes.id = 'delivery'
+
+//-
+  ---------------------------------------------------------
+  ページ固有のlink要素の読み込み
+  ---------------------------------------------------------
+append headStylesheet
+  link(rel="stylesheet" href=`${currentCssPath}style.css`)
+
+//-
+  ---------------------------------------------------------
+  ここからコンテンツ
+  ---------------------------------------------------------
+block contents
+  main#main
+    div.e-title
+      hgroup.e-title_hgroup
+        h1.e-title_ja #{meta[pageUrl].pageName}
+        p.e-title_en: span Takeout &amp; Delivery
+
+    div.l-container
+      div.l-container_md
+        p.lead 店頭での【テイクアウト（全店対応）】はもちろん、ご自宅までお届けのデリバリー(外部業者)にも対応しています。#[br]各店舗により各サービスへの対応、取扱商品や価格が異なる場合がございます。#[br]ご注文は下記リンクまたは各店舗ページからお進みください。
+
+        -
+          const areaList = [
+            {
+              area: '東京',
+              storeList: ['聖蹟桜ヶ丘店', '新宿セノビル店', '池袋東口店', '吉祥寺店']
+            },
+            {
+              area: '関東',
+              storeList: ['イオンモール座間店', '横浜西口店', 'ららぽーとTOKYO-BAY店', 'FKD宇都宮インターパーク店', 'よみうりランド店']
+            },
+            {
+              area: '東北',
+              storeList: ['アネックスカワトク店']
+            },
+            {
+              area: '東海',
+              storeList: ['マークイズ静岡店']
+            },
+            {
+              area: '沖縄',
+              storeList: ['プラザハウス店', '壺川店', 'イオン南風原店']
+            }
+          ]
+        each area in areaList
+          section.area
+            h2.e-headingStyle01 #{area.area}
+            div.area_inner
+              each store in area.storeList
+                section.store
+                  h3.store_heading #{store}
+                  section.storeItem
+                    h4.storeItem_heading テイクアウト
+                    p.storeItem_btn: a.e-btn02(href="dummy.pdf" target="_blank"): span テイクアウトメニューを見る
+                  section.storeItem
+                    h4.storeItem_heading デリバリー
+                    ul.storeItemDeliveryList
+                      li.storeItemDeliveryList_item: a(href="dummy" target="_blank")
+                        +avif(`${commonImgPath}bnr_delivery_uber-eats.png`, 'ウーバーイーツ')
+                      li.storeItemDeliveryList_item: a(href="dummy" target="_blank")
+                        +avif(`${commonImgPath}bnr_delivery_demaecan.png`, '出前館')
+                      li.storeItemDeliveryList_item: a(href="dummy" target="_blank")
+                        +avif(`${commonImgPath}bnr_delivery_menu.png`, 'メニュー')

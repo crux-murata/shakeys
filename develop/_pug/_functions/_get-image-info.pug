@@ -1,0 +1,23 @@
+//-
+  パスから画像の情報を返す関数
+-
+  const getImageInfo = (src) => {
+    const hasDensity = /@[0-9]x\.(png|jpg|gif|svg)$/.test(src)
+    const imagePath = hasDensity ? src.replace(/(@[0-9]x)(\.[^.]+)$/, '$2') : src
+    const imageExtension = src.match(/^.*\.(png|jpg|gif|svg)$/)[1]
+    const imageWidth = imageSize(imagePath).width
+    const imageHeight = imageSize(imagePath).height
+    const excludeExtensionPath = hasDensity ? src.match(/(^.*)@[0-9]x\.(png|jpg|gif|svg)$/)[1] : src.match(/(^.*)\.(png|jpg|gif|svg)$/)[1]
+    const avifPath = `${excludeExtensionPath}.${imageExtension}.avif`
+    const webpPath = `${excludeExtensionPath}.${imageExtension}.webp`
+    return {
+      hasDensity,
+      imagePath,
+      imageExtension,
+      imageWidth,
+      imageHeight,
+      excludeExtensionPath,
+      avifPath,
+      webpPath
+    }
+  }

@@ -1,0 +1,73 @@
+<mt:Ignore>
+========================================
+名前 : 【インクルード】トップページお知らせ
+メモ : 「cf_top_showflag」にチェックがある最新6件の記事
+出力 : assets/cmsinc/home-news.html
+========================================
+</mt:Ignore>
+<mt:Include module="m-config" parent="1" />
+<mt:Unless compress="1">
+
+<mt:Ignore> 表示部分 </mt:Ignore>
+<mt:Entries compress="1" field:cf_top_showflag="1">
+  <mt:EntriesHeader>
+  <section class="news">
+    <div class="news_deco">
+      <picture>
+        <source
+          media="(max-width: 32.44rem)"
+          srcset="/assets/img/home/deco_news_piza_sm.png.avif"
+          width="230"
+          height="253"
+          type="image/avif"
+        />
+        <source
+          media="(max-width: 32.44rem)"
+          srcset="/assets/img/home/deco_news_piza_sm.png"
+          width="230"
+          height="253"
+        />
+        <source
+          srcset="
+            /assets/img/home/deco_news_piza_lg.png.avif,
+            /assets/img/home/deco_news_piza_lg@2x.png.avif 2x
+          "
+          width="467"
+          height="352"
+          type="image/avif"
+        />
+        <img
+          style="inline-size: min(100%, 29.19rem)"
+          src="/assets/img/home/deco_news_piza_lg.png"
+          srcset="
+            /assets/img/home/deco_news_piza_lg.png,
+            /assets/img/home/deco_news_piza_lg@2x.png 2x
+          "
+          alt=""
+          width="467"
+          height="352"
+          loading="lazy"
+        />
+      </picture>
+    </div>
+    <div class="l-container">
+      <div class="l-container_inner">
+        <hgroup class="e-hgroup01">
+          <h2 class="e-hgroup01_ja">お知らせ</h2>
+          <p class="e-hgroup01_en">Information</p>
+        </hgroup>
+        <div class="l-container_md">
+          <div class="m-newsList_container">
+            <div class="m-newsList is-col02">
+  </mt:EntriesHeader>
+  <mt:Include module="m-news" is_home="true">
+  <mt:EntriesFooter>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </mt:EntriesFooter>
+</mt:Entries>
+</mt:Unless>

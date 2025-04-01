@@ -1,0 +1,106 @@
+extends /_bases/_layout
+//-
+  ---------------------------------------------------------
+  ページ固有の変数を定義
+  ---------------------------------------------------------
+append setVar
+  -
+    pageUrl = '/news/entry/'
+    pageUrlArray = getPageInfo(pageUrl).pageUrlArray
+    breadcrumbsArray = null
+    currentCssPath = getPageInfo(pageUrl).currentCssPath
+    currentJsPath = getPageInfo(pageUrl).currentJsPath
+    currentImgPath = getPageInfo(pageUrl).currentImgPath
+    bodyAttributes.id = 'newsEntry'
+    bodyAttributes.class = 'news'
+
+//-
+  ---------------------------------------------------------
+  ページ固有のlink要素の読み込み
+  ---------------------------------------------------------
+append headStylesheet
+  link(rel="stylesheet" href=`${currentCssPath}style.css`)
+
+//-
+  ---------------------------------------------------------
+  ここからコンテンツ
+  ---------------------------------------------------------
+block contents
+  nav.e-breadcrumbs(aria-label="パンくずリスト")
+    ol.e-breadcrumbsList
+      li: a(href="/"): span Home
+      li(aria-current="page") 記事タイトル
+  main#main
+    div.l-container
+      div.l-container_sm
+        article.entry
+          div.entry_inner
+            header.entry_header
+              p.entry_date: time(datetime="2025-02-03") 2025年2月3日
+              h1.entry_title タイトルタイトルタイトルタイトルタイトルタイトルタイトルタイトルタイトルタイトル
+
+            div.entry_pic
+              img(src="https://placehold.jp/cccccc/999999/800x600.jpg", alt="")
+
+            div.m-editorBody
+              h2 見出し2
+
+              h3 見出し3
+
+              h4 見出し4
+
+              h5 見出し5
+
+              h6 見出し6
+
+              p 本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文
+              p 本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文
+
+              p #[strong 太字のテキスト]
+              p #[em 斜体のテキスト]
+              p #[span(style="text-decoration: underline;") 下線のテキスト]
+              p #[s 取り消し線のテキスト]
+
+              ul
+                li 箇条書き
+                li 箇条書き
+                li 箇条書き
+
+              ol
+                li 番号付き箇条書き
+                li 番号付き箇条書き
+                li 番号付き箇条書き
+
+              blockquote
+                p 引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用
+                p 引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用
+
+              hr
+
+              table
+                thead
+                  tr
+                    th
+                    th 列見出し
+                    th 列見出し
+                tbody
+                  tr
+                    th 行見出し
+                    td セル
+                    td セル
+                  tr
+                    th 行見出し
+                    td セル
+                    td セル
+
+              p: a.e-btn02(href="dummy"): span リンク
+              p: a.e-btn02(href="dummy" target="_blank"): span 外部リンク
+              p: a.e-btn02(href="dummy.pdf" target="_blank"): span PDFリンク
+
+          footer.entry_footer
+            p.entry_share この記事をシェアする
+            ul.e-snsList
+              li.e-snsList_item: a(href="https://x.com/share?text={シェアするテキスト}&amp;url={記事のURL}" target="_blank")
+                +img(`${commonImgPath}ico_sns_x.png`, 'X', true)
+              li.e-snsList_item: a(href="https://line.me/R/share?text={シェアするテキスト}%0A{記事のURL}" target="_blank")
+                +img(`${commonImgPath}ico_sns_line.png`, 'Line', true)

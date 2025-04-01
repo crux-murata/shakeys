@@ -1,0 +1,125 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+ * ヒーローイメージ
+ * ------------------------------------------------------------ */
+.hero {
+  position: relative;
+  margin-block-start: f.clamp-vw(md, xs, 30px, 15px);
+}
+.hero_logo {
+  position: relative;
+  z-index: 1;
+  inline-size: f.clamp-vw(lg, sm, 100px, 60px);
+  margin-inline: auto;
+}
+.heroSlider {
+  inline-size: 100%;
+  margin-block-start: calc(f.clamp-vw(lg, sm, 50px, 30px) * -1);
+  margin-inline: auto;
+  .splide__track {
+    overflow: hidden;
+    border-radius: f.clamp-vw(lg, sm, 90px, 40px);
+  }
+  .splide__slide {
+    img {
+      inline-size: 100%;
+    }
+    a {
+      position: relative;
+      display: block;
+      &::before {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        content: '';
+        background-color: rgb(0 0 0 / 0.2);
+        @include m.transition(opacity);
+      }
+      &.is-hover {
+        &::before {
+          opacity: 0;
+        }
+      }
+    }
+  }
+  &:has(:not(.splide__slide:nth-of-type(2))) {
+    .splide__controller {
+      display: none;
+    }
+  }
+  &:has(.splide__slide:nth-of-type(2)) {
+    .splide__controller {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-block-start: f.rem(v.$space10);
+    }
+  }
+  .splide__pagination {
+    display: flex;
+    li {
+      position: relative;
+      z-index: 1;
+      inline-size: f.clamp-vw(md, xs, 50px, 40px);
+      block-size: f.clamp-vw(md, xs, 50px, 40px);
+      transform: rotate(-90deg);
+      button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: 100%;
+        block-size: 100%;
+        &::before {
+          inline-size: f.rem(16px);
+          block-size: f.rem(16px);
+          content: '';
+          background-color: v.$sub-color03;
+          border-radius: 50%;
+          @include m.transition(background-color);
+        }
+        &:is(.is-hover, .is-active) {
+          &::before {
+            background-color: v.$main-color;
+          }
+        }
+      }
+    }
+  }
+  .splide__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: f.clamp-vw(md, xs, 50px, 40px);
+    block-size: f.clamp-vw(md, xs, 50px, 40px);
+    color: v.$sub-color03;
+    span {
+      &::before {
+        font-size: f.rem(v.$font-size30);
+        @include m.iconfont-reset;
+        @include m.transition(color);
+      }
+      &.splide__toggle__play {
+        &::before {
+          content: f.ico(play);
+        }
+      }
+      &.splide__toggle__pause {
+        &::before {
+          content: f.ico(stop);
+        }
+      }
+    }
+    &.is-hover {
+      span {
+        &::before {
+          color: v.$main-color;
+        }
+      }
+    }
+  }
+}

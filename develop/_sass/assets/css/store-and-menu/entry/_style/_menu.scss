@@ -1,0 +1,347 @@
+@use 'sass:map';
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+* メニュー
+* ------------------------------------------------------------ */
+
+/* ----- 見出し ----- */
+.menu {
+  > .e-hgroup01 {
+    margin-block-start: f.clamp-vw(md, sm, v.$space60, v.$space40);
+  }
+}
+
+/* ----- バイキング ----- */
+.menuVikingHeader {
+  position: relative;
+  margin-block-start: f.clamp-vw(md, sm, v.$space60, v.$space40);
+  text-align: center;
+  &::before,
+  &::after {
+    position: absolute;
+    inset-block-start: 0;
+    z-index: -1;
+    inline-size: f.clamp-vw(lg, md, 500px, 360px);
+    aspect-ratio: 25 / 22;
+    content: '';
+    background-size: 100% auto;
+  }
+  &::before {
+    inset-inline-start: 0;
+    translate: -40% 0;
+    @include m.avif-bg('/assets/img/common/deco_piza_01', 'png');
+  }
+  &::after {
+    inset-inline-end: 0;
+    translate: 40% 0;
+    @include m.avif-bg('/assets/img/common/deco_piza_02', 'png');
+  }
+}
+@include m.mq(min, sm, true) {
+  .menuVikingHeader {
+    &::before {
+      @include m.avif-bg('/assets/img/common/deco_piza_01@2x', 'png');
+    }
+    &::after {
+      @include m.avif-bg('/assets/img/common/deco_piza_02@2x', 'png');
+    }
+  }
+}
+.menuVikingHeader_heading {
+  inline-size: fit-content;
+  padding: f.rem(v.$space20);
+  margin-inline: auto;
+  font-size: f.clamp-vw(lg, sm, v.$font-size34, v.$font-size22);
+  font-weight: 900;
+  line-height: v.$line-height16;
+  color: v.$main-color;
+  border-block: f.rem(4px) dashed;
+}
+.menuVikingHeader_text {
+  margin-block-start: f.rem(v.$space10);
+  font-size: f.clamp-vw(lg, sm, v.$font-size24, v.$font-size18);
+  font-weight: 900;
+  line-height: v.$line-height18;
+}
+@include m.mq(max, md) {
+  .menuVikingHeader {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    &::before,
+    &::after {
+      position: static;
+      grid-row: 2 / 3;
+      inline-size: 100%;
+      translate: 0;
+    }
+    &::before {
+      grid-column: 1 / 2;
+    }
+    &::after {
+      grid-column: 2 / 3;
+    }
+  }
+  .menuVikingHeader_inner {
+    grid-row: 1 / 2;
+    grid-column: 1 / 3;
+  }
+}
+@include m.mq(max, sm) {
+  :is(.menuIntroHeader_text, .menuIntroHeader_note) {
+    text-align: start;
+  }
+}
+
+/* ----- バイキングリスト ----- */
+.vikingList {
+  display: grid;
+  row-gap: f.rem(v.$space40);
+  max-inline-size: f.rem(1000px);
+  margin-block-start: f.rem(v.$space40);
+  margin-inline: auto;
+}
+.vikingListItem_inner {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  font-weight: 900;
+  background-color: #fff;
+  border-radius: v.$radius20;
+}
+.vikingListItem_header {
+  padding-block: f.rem(v.$space40);
+  padding-inline: f.clamp-vw(md, xs, v.$space40, v.$space20);
+  line-height: v.$line-height12;
+  color: #fff;
+  text-align: center;
+  background-color: v.$sub-color03;
+  border-radius: v.$radius20;
+}
+.vikingListItem_hgroup {
+  padding: f.rem(v.$space10);
+  border-block: f.rem(4px) solid;
+}
+.vikingListItem_en {
+  font-family: v.$font-lexend;
+  font-size: f.clamp-vw(md, sm, v.$font-size46, v.$font-size34);
+  color: v.$sub-color03;
+  text-shadow:
+    f.rem(1px) f.rem(1px) 0 #fff,
+    f.rem(-1px) f.rem(1px) 0 #fff,
+    f.rem(-1px) f.rem(-1px) 0 #fff,
+    f.rem(1px) f.rem(-1px) 0 #fff;
+}
+.vikingListItem_ja {
+  font-size: f.clamp-vw(md, sm, v.$font-size34, v.$font-size26);
+}
+.vikingListItemHours {
+  display: grid;
+  row-gap: f.rem(v.$space5);
+  margin-block-start: f.rem(v.$space20);
+}
+.vikingListItemHours_day {
+  font-size: f.clamp-vw(md, sm, v.$font-size26, v.$font-size20);
+}
+.vikingListItemHours_time {
+  font-size: f.rem(v.$font-size20);
+  em {
+    font-family: v.$font-lexend;
+    font-size: f.rem(v.$font-size28);
+  }
+}
+.vikingListItemHours_note {
+  font-weight: 500;
+}
+.vikingListItem_limit {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-block: f.rem(v.$space10);
+  padding-inline: f.rem(v.$space20);
+  margin-block-start: f.rem(v.$space20);
+  font-size: f.clamp-vw(md, sm, v.$font-size26, v.$font-size20);
+  color: v.$sub-color03;
+  background-color: #fff;
+  border-radius: v.$radius10;
+  em {
+    font-family: v.$font-lexend;
+    font-size: f.clamp-vw(md, sm, v.$font-size34, v.$font-size28);
+  }
+}
+.vikingListItem_body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: f.rem(v.$space40);
+  padding-inline: f.rem(v.$space20);
+  color: v.$sub-color03;
+}
+.vikingListItemPrices_item {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: f.rem(v.$space10);
+  align-items: center;
+  + .vikingListItemPrices_item {
+    margin-block-start: f.rem(v.$space20);
+  }
+}
+.vikingListItemPrices_term {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: f.rem(130px);
+  min-block-size: f.rem(50px);
+  padding: f.rem(v.$space10);
+  font-size: f.clamp-vw(md, sm, v.$font-size20, v.$font-size16);
+  text-align: center;
+  background-color: v.$gray-color10;
+}
+.vikingListItemPrices_desc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: f.rem(v.$font-size26);
+  line-height: 1;
+  em {
+    font-family: v.$font-lexend;
+    font-size: f.clamp-vw(md, sm, v.$font-size50, v.$font-size32);
+  }
+  span {
+    font-size: f.clamp-vw(md, sm, v.$font-size16, v.$font-size14);
+    font-weight: 500;
+  }
+}
+.vikingListItemMenu {
+  margin-block-start: f.rem(v.$space30);
+}
+@include m.mq(max, md) {
+  .vikingList {
+    max-inline-size: f.rem(600px);
+    margin-block-start: -20vi;
+    margin-inline: auto;
+  }
+  .vikingListItem_inner {
+    grid-template-columns: none;
+  }
+}
+@include m.mq(max, sm) {
+  .vikingListItemPrices_item {
+    flex-direction: column;
+    row-gap: f.rem(v.$space10);
+  }
+}
+.vikingListItemNotes {
+  margin-block-start: f.rem(v.$space20);
+}
+
+$viking-colors: (
+  dinner: v.$sub-color02,
+  holiday: v.$main-color
+);
+@each $type, $color in $viking-colors {
+  .vikingListItem {
+    &.is-#{$type} {
+      .vikingListItem_header {
+        background-color: $color;
+      }
+      :is(.vikingListItem_en, .vikingListItem_limit, .vikingListItem_body) {
+        color: $color;
+      }
+    }
+  }
+}
+
+/* ----- 代表的なメニュー----- */
+.mainMenuList_container {
+  container-type: inline-size;
+}
+.mainMenuList {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: f.rem(v.$space20);
+}
+.mainMenuListItem {
+  display: grid;
+  overflow: hidden;
+  font-weight: 900;
+  line-height: v.$line-height16;
+  text-align: center;
+  background-color: v.$main-color;
+  border-radius: v.$radius20;
+  &:first-child {
+    grid-row: 1 / 3;
+    grid-column: 1 / 3;
+    align-self: self-start;
+  }
+}
+.mainMenuListItem_inner {
+  padding-block: f.rem(v.$space20);
+  padding-inline: f.rem(v.$space20);
+}
+.mainMenuListItem_catch {
+  padding-block: f.rem(v.$space10);
+  padding-inline: f.rem(v.$space20);
+  font-size: f.clamp-vw(md, sm, v.$font-size16, v.$font-size14);
+  color: v.$main-color;
+  background-color: #fff;
+  border-radius: var(--border-radius-infinity);
+}
+.mainMenuListItem_heading {
+  margin-block-start: f.rem(v.$space10);
+  font-size: f.clamp-vw(md, sm, v.$font-size20, v.$font-size18);
+  color: #fff;
+}
+.mainMenuListItem_pic {
+  align-self: self-end;
+  img {
+    inline-size: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+}
+@include m.cq(max, 800px) {
+  .mainMenuList {
+    grid-template-columns: repeat(2, 1fr);
+    max-inline-size: f.rem(600px);
+    margin-inline: auto;
+  }
+  .mainMenuListItem {
+    &:first-child {
+      grid-row: 1 / 1;
+      grid-column: 1 / 1;
+    }
+  }
+}
+@include m.cq(max, 350px) {
+  .mainMenuList {
+    grid-template-columns: none;
+  }
+}
+
+/* ------------------------------------------------------------
+* デリバリーサービスで注文する
+* ------------------------------------------------------------ */
+.deliveryList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: f.rem(v.$space20);
+  justify-content: center;
+  margin-block-start: f.rem(v.$space20);
+}
+.deliveryList_item {
+  a {
+    display: block;
+  }
+}
+@include m.mq(max, md) {
+  .deliveryList {
+    max-inline-size: f.rem(660px);
+    margin-inline: auto;
+  }
+  .deliveryList_item {
+    flex-basis: calc(50% - f.rem(v.$space10));
+  }
+}

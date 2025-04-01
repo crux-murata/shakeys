@@ -1,0 +1,27 @@
+// ---------------------------------------------------------
+// 要素を非表示にする
+// スクリーンリーダーを除いて非表示
+// @include m.visually-hidden;
+// スクリーンリーダーを除いて非表示だが、（キーボードのみのユーザーによる）フォーカス時には表示
+// @include m.visually-hidden-focusable;
+// ---------------------------------------------------------
+
+// スクリーンリーダーを除いて非表示
+@mixin visually-hidden() {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+// スクリーンリーダーを除いて非表示だが、（キーボードのみのユーザーによる）フォーカス時には表示
+@mixin visually-hidden-focusable() {
+  &:not(:focus, :focus-within) {
+    @include visually-hidden;
+  }
+}

@@ -1,0 +1,259 @@
+// ---------------------------------------------------------
+// 矢印（>）
+// アイコンのデフォルトカラーはテキストの色と同じです
+// @include m.ico-arrow(before or after, up or right or down or left, top, right, bottom, left, 大きさ, 線の幅, 色);
+// @include m.ico-arrow(before or after, $top:, $right:, $bottom:, $left:, $size:, $border-width:, $color:, $direction:deg);
+// ---------------------------------------------------------
+@mixin ico-arrow(
+  $before-or-after,
+  $direction: right,
+  $top: null,
+  $right: null,
+  $bottom: null,
+  $left: null,
+  $size: 1em,
+  $border-width: 1px,
+  $color: currentColor
+) {
+  position: relative;
+  &::#{$before-or-after} {
+    $sqrt2: 1.4142;
+    $diag-line: '(#{$size} * #{$sqrt2})';
+    $half-diag-line: '(#{$diag-line} / 2)';
+    $quarter-diag-line: '(#{$diag-line} / 4)';
+    $border-diag-line: '(#{$border-width} * #{$sqrt2})';
+    $half-border-diag-line: '(#{$border-diag-line} / 2)';
+    $quarter-border-diag-line: '(#{$border-diag-line} / 4)';
+    $adjust-position-01: '(#{$size} - #{$half-diag-line})';
+    $adjust-position-02: '(#{$size} - #{$half-border-diag-line})';
+
+    position: absolute;
+    display: block;
+    inline-size: $size;
+    block-size: $size;
+    content: '';
+    background-color: #ccc;
+    rotate: 45deg;
+
+    // 矢印の向き
+    @if $direction == up {
+      border-block-start: solid $border-width $color;
+      border-inline-start: solid $border-width $color;
+    }
+    @if $direction == down {
+      border-block-end: solid $border-width $color;
+      border-inline-end: solid $border-width $color;
+    }
+    @if $direction == left {
+      border-block-end: solid $border-width $color;
+      border-inline-start: solid $border-width $color;
+    }
+    @if $direction == right {
+      border-block-start: solid $border-width $color;
+      border-inline-end: solid $border-width $color;
+    }
+
+    // ポジションの値
+    @if $top != 50% {
+      inset-block-start: $top;
+    }
+    @if $bottom != 50% {
+      inset-block-end: $bottom;
+    }
+    @if $left != 50% {
+      inset-inline-start: $left;
+    }
+    @if $right != 50% {
+      inset-inline-end: $right;
+    }
+
+    // ポジションの値に50％を含まない
+    @if ($top != 50% and $bottom != 50% and $left != 50% and $right != 50%) {
+      // 上と左
+      @if ($top and $left) {
+        transform-origin: top left;
+        @if $direction == up {
+          margin-inline-start: calc(#{$half-diag-line});
+        }
+        @if $direction == down {
+          margin-block-start: calc(
+            (#{$half-diag-line} - #{$half-border-diag-line}) * -1
+          );
+          margin-inline-start: calc(#{$half-diag-line});
+        }
+        @if $direction == left {
+          margin-inline-start: calc(#{$half-diag-line});
+        }
+        @if $direction == right {
+          margin-inline-start: calc(#{$half-border-diag-line});
+        }
+      }
+
+      // 上と右
+      @else if ($top and $right) {
+        transform-origin: top right;
+        @if $direction == up {
+          margin-block-start: calc(#{$half-diag-line});
+        }
+        @if $direction == down {
+          margin-block-start: calc(#{$half-border-diag-line});
+        }
+        @if $direction == left {
+          margin-block-start: calc(#{$half-diag-line});
+          margin-inline-end: calc(
+            (#{$half-diag-line} - #{$half-border-diag-line}) * -1
+          );
+        }
+        @if $direction == right {
+          margin-block-start: calc(#{$half-diag-line});
+        }
+      }
+
+      // 下と左
+      @else if ($bottom and $left) {
+        transform-origin: bottom left;
+        @if $direction == up {
+          margin-block-end: calc(#{$half-border-diag-line});
+        }
+        @if $direction == down {
+          margin-block-end: calc(#{$half-diag-line});
+        }
+        @if $direction == left {
+          margin-block-end: calc(#{$half-diag-line});
+        }
+        @if $direction == right {
+          margin-block-end: calc(#{$half-diag-line});
+          margin-inline-start: calc(
+            (#{$half-diag-line} - #{$half-border-diag-line}) * -1
+          );
+        }
+      }
+
+      // 下と右
+      @else if ($bottom and $right) {
+        transform-origin: bottom right;
+        @if $direction == up {
+          margin-block-end: calc(
+            (#{$half-diag-line} - #{$half-border-diag-line}) * -1
+          );
+          margin-inline-end: calc(#{$half-diag-line});
+        }
+        @if $direction == down {
+          margin-inline-end: calc(#{$half-diag-line});
+        }
+        @if $direction == left {
+          margin-inline-end: calc(#{$half-border-diag-line});
+        }
+        @if $direction == right {
+          margin-inline-end: calc(#{$half-diag-line});
+        }
+      }
+    }
+
+    // ポジションの値に50％を含む
+    @if ($top == 50% or $bottom == 50% or $left == 50% or $right == 50%) {
+      transform: translate(-50%, -50%);
+      transform-origin: top left;
+    }
+
+    // 縦横中央揃え
+    @if ($top == 50% or $bottom == 50%) and ($left == 50% or $right == 50%) {
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      @if $direction == up {
+        margin-block-start: calc(
+          #{$quarter-diag-line} - #{$quarter-border-diag-line}
+        );
+      }
+      @if $direction == down {
+        margin-block-start: calc(
+          (#{$quarter-diag-line} - #{$quarter-border-diag-line}) * -1
+        );
+      }
+      @if $direction == left {
+        margin-inline-start: calc(
+          #{$quarter-diag-line} - #{$quarter-border-diag-line}
+        );
+      }
+      @if $direction == right {
+        margin-inline-start: calc(
+          (#{$quarter-diag-line} - #{$quarter-border-diag-line}) * -1
+        );
+      }
+    }
+
+    // 縦中央揃え
+    @else if ($top == 50% or $bottom == 50%) and ($right != 50% or $left != 50%)
+    {
+      inset-block-start: 50%;
+      @if $direction == up {
+        margin-block-start: calc(
+          #{$quarter-diag-line} - #{$quarter-border-diag-line}
+        );
+        @if $left {
+          margin-inline-start: calc(#{$half-diag-line});
+        }
+        @if $right {
+          margin-inline-end: calc(#{$adjust-position-01} * -1);
+        }
+      }
+      @if $direction == down {
+        margin-block-start: calc(
+          (#{$quarter-diag-line} - #{$quarter-border-diag-line}) * -1
+        );
+        @if $left {
+          margin-inline-start: calc(#{$half-diag-line});
+        }
+        @if $right {
+          margin-inline-end: calc(#{$adjust-position-01} * -1);
+        }
+      }
+      @if $direction == left {
+        @if $left {
+          margin-inline-start: calc(#{$half-diag-line});
+        }
+        @if $right {
+          margin-inline-end: calc(#{$adjust-position-02} * -1);
+        }
+      }
+      @if $direction == right {
+        @if $left {
+          margin-inline-start: calc(#{$half-border-diag-line});
+        }
+        @if $right {
+          margin-inline-end: calc(#{$half-diag-line} + #{$size} * -1);
+        }
+      }
+    }
+
+    // 横中央揃え
+    @else if ($top != 50% or $bottom != 50%) and ($left == 50% or $right == 50%)
+    {
+      inset-inline-start: 50%;
+      @if $direction == up {
+        @if $top {
+          margin-block-start: calc(#{$half-diag-line});
+        }
+        @if $bottom {
+          margin-block-end: calc(#{$adjust-position-02} * -1);
+        }
+      }
+      @if $direction == down {
+        @if $top {
+          margin-block-start: calc(#{$half-border-diag-line});
+        }
+        @if $bottom {
+          margin-block-end: calc(#{$adjust-position-01} * -1);
+        }
+      }
+      @if $direction == left or $direction == right {
+        @if $top {
+          margin-block-start: calc(#{$half-diag-line});
+        }
+        @if $bottom {
+          margin-block-end: calc(#{$adjust-position-01} * -1);
+        }
+      }
+    }
+  }
+}

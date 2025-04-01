@@ -1,0 +1,10 @@
+nav.e-breadcrumbs(aria-label="パンくずリスト")
+  ol.e-breadcrumbsList
+    each val, index in breadcrumbsArray
+      if typeof meta[val] !== 'undefined'
+        if index !== breadcrumbsArray.length - 1
+          li
+            a(href=`${val}`)
+              span #{meta[val].pageName}
+        else
+          li(aria-current="page") #{meta[val].pageName}

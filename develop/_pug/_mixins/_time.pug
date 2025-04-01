@@ -1,0 +1,23 @@
+//- time要素を出力するmixin
+  引数：
+    datetime：datetime属性に設定する日付（yyyy-mm-dd）
+    includeDayOfWeek：曜日の出力設定
+  Pug：
+    +time("2023-10-02")
+    +time("2023-10-02", false)
+  HTML：
+    <time datetime="2023-10-02">2023年10月2日（月）</time>
+    <time datetime="2023-10-02">2023年10月2日</time>
+mixin time (datetime, includeDayOfWeek = true)
+  -
+    const date = new Date(datetime);
+    const year = date.getFullYear();
+    const month = date.getMonth() + 1; // 月は0から始まるため+1する
+    const day = date.getDate();
+    let dayOfWeek = '';
+    if (includeDayOfWeek) {
+      const daysOfWeekList = ['日', '月', '火', '水', '木', '金', '土'];
+      dayOfWeek = `（${daysOfWeekList[date.getDay()]}）`;
+    }
+    const formattedDate = `${year}年${month}月${day}日${dayOfWeek}`;
+  time(datetime=`${datetime}`) #{formattedDate}

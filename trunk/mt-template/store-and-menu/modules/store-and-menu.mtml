@@ -1,0 +1,38 @@
+<mt:Ignore>
+========================================
+名前 : m-store-and-menu
+メモ : アイキャッチ画像があれば使用、無ければデフォルト画像を使用
+========================================
+</mt:Ignore>
+<mt:Include module="m-config" parent="1" />
+
+<mt:SetVarBlock name="thumbnail_url"><mt:Var name="common_no_image_store" /></mt:SetVarBlock>
+<article class="m-storeListItem">
+  <a href="<mt:EntryPermalink />">
+    <header class="m-storeListItem_header">
+      <p class="m-storeListItem_area"><span><mt:EntryPrimaryCategory><mt:CategoryLabel></mt:EntryPrimaryCategory></span></p>
+    <mt:If name="is_home">
+      <h3 class="m-storeListItem_heading"><mt:EntryTitle encode_html="1"/></h3>
+    <mt:Else>
+      <h2 class="m-storeListItem_heading"><mt:EntryTitle encode_html="1"/></h2>
+    </mt:If>
+    </header>
+
+    <mt:Ignore> アイキャッチ画像を取得 </mt:Ignore>
+    <mt:If tag="cf_shop_img">
+      <mt:cf_shop_imgAsset>
+        <mt:SetVarBlock name="thumbnail_url"><mt:AssetThumbnailURL width="300" height="300" remove_host="1" /></mt:SetVarBlock>
+      </mt:cf_shop_imgAsset>
+    </mt:If>
+    <mt:Ignore> 閉店店舗 </mt:Ignore>
+    <mt:If tag="cf_close">
+      <div class="m-storeListItemThumb">
+        <p class="m-storeListItemThumb_closed">閉店しました</p><img src="<mt:Var name="thumbnail_url" />" width="300" height="300" alt="">
+      </div>
+      <mt:Else>
+
+    <mt:Ignore> 開店店舗 </mt:Ignore>
+      <div class="m-storeListItemThumb"><img src="<mt:Var name="thumbnail_url" />" width="300" height="300" alt=""></div>
+    </mt:If>
+  </a>
+</article>

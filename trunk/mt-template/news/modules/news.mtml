@@ -1,0 +1,59 @@
+<mt:Ignore>
+========================================
+名前 : m-news
+メモ : 通常のお知らせ、大切なお知らせの2種類で使用するモジュールテンプレート
+========================================
+</mt:Ignore>
+
+<mt:SetVar name="linkData" />
+<mt:SetVar name="blank" />
+
+<mt:If tag="cf_linkpdf">
+  <mt:cf_linkpdfAsset>
+    <mt:SetVarBlock name="linkData"><mt:AssetURL></mt:SetVarBlock>
+  </mt:cf_linkpdfAsset>
+<mt:ElseIf tag="cf_linkurl">
+  <mt:SetVarBlock name="linkData"><mt:cf_linkurl></mt:SetVarBlock>
+</mt:If>
+
+<mt:If tag="cf_linktype">
+  <mt:If tag="cf_linktype" eq="blank">
+    <mt:SetVarBlock name="blank">target="_blank"</mt:SetVarBlock>
+  <mt:ElseIf tag="cf_linktype" eq="detail">
+    <mt:SetVarBlock name="linkData"><mt:EntryPermalink></mt:SetVarBlock>
+  </mt:If>
+</mt:If>
+
+<div class="m-newsListItem_container">
+  <article class="m-newsListItem">
+  <mt:If tag="cf_linktype" eq="none">
+    <div class="m-newsListItem_inner">
+  <mt:Else>
+    <a href="<mt:Var name="linkData" encode_html="1" />" <mt:Var name="blank"/>>
+  </mt:If>
+      <div class="m-newsListItemThumb">
+    <mt:If tag="cf_news_image">
+      <mt:cf_news_imageAsset>
+        <img src="<mt:AssetThumbnailURL width="300" height="200" remove_host="1" />" width="300" height="200" alt="">
+      </mt:cf_news_imageAsset>
+    <mt:Else>
+        <img src="<mt:Var name="common_no_image_news" />" width="600" height="400" alt="">
+    </mt:If>
+      </div>
+      <div class="m-newsListItem_body">
+        <p class="m-newsListItem_date">
+          <time datetime="<mt:EntryDate format="%Y-%m-%d"/>"><mt:EntryDate format="%Y年%b月%e日" strip=""/></time>
+        </p>
+      <mt:If name="is_home">
+        <h3 class="m-newsListItem_heading"><mt:EntryTitle encode_html="1"/></h3>
+      <mt:Else>
+        <h2 class="m-newsListItem_heading"><mt:EntryTitle encode_html="1"/></h2>
+      </mt:If>
+      </div>
+  <mt:If tag="cf_linktype" eq="none">
+    </div>
+  <mt:Else>
+    </a>
+  </mt:If>
+  </article>
+</div>

@@ -1,0 +1,25 @@
+extends /_bases/_layout
+
+//-
+  ---------------------------------------------------------
+  ページ固有のlink要素の読み込み
+  ---------------------------------------------------------
+append headStylesheet
+  link(rel="stylesheet" href=`${currentCssPath}style.css`)
+
+//-
+  ---------------------------------------------------------
+  ここからコンテンツ
+  ---------------------------------------------------------
+block contents
+  main#main
+    div.e-title
+      hgroup.e-title_hgroup
+        h1.e-title_ja #{meta[pageUrl].pageName}
+        p.e-title_en: span Takeout &amp; Delivery
+
+    div.l-container
+      div.l-container_md
+        p.lead 店頭での【テイクアウト（全店対応）】はもちろん、ご自宅までお届けのデリバリー(外部業者)にも対応しています。#[br]各店舗により各サービスへの対応、取扱商品や価格が異なる場合がございます。#[br]ご注文は下記リンクまたは各店舗ページからお進みください。
+
+        //#include virtual="/store-and-menu/assets/cmsinc/delivery-store-list.html"

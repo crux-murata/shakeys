@@ -1,0 +1,42 @@
+<mt:Ignore>
+========================================
+名前 : m-pagenation
+========================================
+</mt:Ignore>
+<mt:if name="props_count" gt="$props_perpage">
+<mt:Pagination show_always="0">
+  <mt:PaginationHeader>
+    <nav class="e-pagination">
+      <ul class="e-paginationList">
+      <mt:IfPaginationFirst>
+        <li class="is-first"><a href="<mt:PaginationFirst />" aria-label="最初のページへ"></a></li>
+      <mt:Else>
+        <li class="is-first"></li>
+      </mt:IfPaginationFirst>
+      <mt:IfPaginationPrev>
+        <li class="is-prev"><a href="<mt:PaginationPrev />" aria-label="前のページへ"></a></li>
+      <mt:Else>
+        <li class="is-prev"></li>
+      </mt:IfPaginationPrev>
+  </mt:PaginationHeader>
+  <mt:IfPaginationCurrent>
+    <li class="is-current" data-last-page="<mt:PageMaxCount />"><span><mt:PaginationLink element="number" /></span></li>
+  <mt:Else>
+    <li><a href="<mt:PaginationLink />"><mt:PaginationLink element="number" /></a></li>
+  </mt:IfPaginationCurrent>
+  <mt:PaginationFooter>
+    <mt:IfPaginationNext>
+      <li class="is-next"><a href="<mt:PaginationNext />" aria-label="次のページへ"></a></li>
+    <mt:Else>
+      <li class="is-next"></li>
+    </mt:IfPaginationNext>
+    <mt:IfPaginationLast>
+      <li class="is-last"><a href="<mt:PaginationLast />" aria-label="最後のページへ"></a></li>
+    <mt:Else>
+      <li class="is-last"></li>
+    </mt:IfPaginationLast>
+    </ul>
+  </nav>
+  </mt:PaginationFooter>
+</mt:Pagination>
+</mt:if>

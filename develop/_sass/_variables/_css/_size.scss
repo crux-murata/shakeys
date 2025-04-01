@@ -1,0 +1,8 @@
+@use '_functions' as f;
+:root {
+  --header-height: #{f.clamp-vw(md, sm, 100px, 60px)};
+  --page-gap: #{f.rem(20px)};
+  --outline-width: #{f.rem(4px)};
+  --border-radius-infinity: 100vmax;
+  --leading-trim: calc((1em - 1lh) / 2);
+}

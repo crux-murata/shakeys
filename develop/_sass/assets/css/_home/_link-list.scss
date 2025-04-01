@@ -1,0 +1,101 @@
+@use '_variables/_sass/' as v;
+@use '_functions/' as f;
+@use '_mixins/' as m;
+
+/* ------------------------------------------------------------
+ * リンクリスト
+ * ------------------------------------------------------------ */
+$page-list: alcohol, party, delivery;
+.linkList {
+  display: grid;
+  gap: f.rem(2px);
+  max-inline-size: f.rem(v.$contents-width-max);
+  margin-block-start: f.clamp-vw(lg, md, v.$space60, v.$space40);
+  margin-inline: auto;
+}
+.linkListItem {
+  a {
+    position: relative;
+    display: flex;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-block-size: f.clamp-vw(lg, md, 300px, 200px);
+    padding-block: f.rem(v.$space10);
+    padding-inline: var(--page-gap);
+    font-weight: 900;
+    line-height: v.$line-height14;
+    text-align: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    @include m.reset-link(#fff);
+    &::before {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      content: '';
+      background-color: rgb(0 0 0 / 0.2);
+      @include m.transition(opacity);
+    }
+    &[href='/store-and-menu/'] {
+      @include m.avif-bg('/assets/img/home/bg_link-list_store-and-menu_lg');
+    }
+    &[href='/delivery/'] {
+      @include m.avif-bg('/assets/img/home/bg_link-list_delivery_lg');
+    }
+    &.is-hover {
+      &::before {
+        opacity: 0;
+      }
+    }
+  }
+  .linkListItem_inner {
+    position: relative;
+  }
+  .linkListItem_en {
+    font-family: v.$font-lexend;
+    font-size: f.clamp-vw(md, sm, v.$font-size20, v.$font-size16);
+    text-transform: uppercase;
+  }
+  .linkListItem_ja {
+    &.e-btn01 {
+      margin-block-start: f.rem(v.$space10);
+    }
+  }
+}
+@include m.mq(min, md, true) {
+  .linkListItem {
+    a {
+      &[href='/store-and-menu/'] {
+        @include m.avif-bg(
+          '/assets/img/home/bg_link-list_store-and-menu_lg@2x'
+        );
+      }
+      &[href='/delivery/'] {
+        @include m.avif-bg('/assets/img/home/bg_link-list_delivery_lg@2x');
+      }
+    }
+  }
+}
+@include m.mq(max, md) {
+  .linkListItem {
+    &:not(:first-child) {
+      flex-basis: calc(50% - f.rem(2px));
+    }
+  }
+}
+@include m.mq(max, 630px) {
+  .linkListItem {
+    a {
+      &[href='/store-and-menu/'] {
+        @include m.avif-bg('/assets/img/home/bg_link-list_store-and-menu_sm');
+      }
+      &[href='/delivery/'] {
+        @include m.avif-bg('/assets/img/home/bg_link-list_delivery_sm');
+      }
+    }
+  }
+}

@@ -1,0 +1,372 @@
+<mt:Ignore>
+========================================
+名前 : 記事詳細
+出力 : category/出力ファイル名.html
+========================================
+</mt:Ignore>
+<mt:Include module="m-config" parent="1" />
+
+<mt:Ignore> 記事データを取得 </mt:Ignore>
+
+<mt:Ignore> トップスライド </mt:Ignore>
+<mt:SetVarBlock name="cf_slide">
+  <mt:cf_slide>
+</mt:SetVarBlock>
+<mt:Var name="cf_slide" json_decode="1" setvar="cf_slide_json" />
+
+<mt:Ignore> 店舗情報詳細 </mt:Ignore>
+<mt:SetVarBlock name="cf_shop_info">
+  <mt:cf_shop_info>
+</mt:SetVarBlock>
+<mt:Var name="cf_shop_info" json_decode="1" setvar="cf_shop_info_json" />
+
+<mt:Ignore> ボタンリスト（大） </mt:Ignore>
+<mt:SetVarBlock name="cf_large_button">
+  <mt:cf_large_button>
+</mt:SetVarBlock>
+
+<mt:Ignore> ボタンリスト（小） </mt:Ignore>
+<mt:SetVarBlock name="cf_small_button">
+  <mt:cf_small_button>
+</mt:SetVarBlock>
+
+<mt:Ignore> バイキングメニュー </mt:Ignore>
+<mt:SetVarBlock name="cf_viking">
+  <mt:cf_viking>
+</mt:SetVarBlock>
+<mt:Var name="cf_viking" json_decode="1" setvar="cf_viking_json" />
+
+<mt:Ignore> 【メニュー内】大ボタン </mt:Ignore>
+<mt:SetVarBlock name="cf_large_menu_button">
+  <mt:cf_large_menu_button>
+</mt:SetVarBlock>
+
+<mt:Ignore> 【メニュー内】小ボタン </mt:Ignore>
+<mt:SetVarBlock name="cf_small_menu_button">
+  <mt:cf_small_menu_button>
+</mt:SetVarBlock>
+
+<mt:Ignore> メニュー </mt:Ignore>
+<mt:SetVarBlock name="cf_menu">
+  <mt:cf_menu>
+</mt:SetVarBlock>
+<mt:Var name="cf_menu" json_decode="1" setvar="cf_menu_json" />
+
+<mt:Ignore> テイクアウト </mt:Ignore>
+<mt:SetVarBlock name="cf_takeout">
+  <mt:cf_takeout>
+</mt:SetVarBlock>
+<mt:Var name="cf_takeout" json_decode="1" setvar="cf_takeout_json" />
+
+<mt:Ignore> meta設定 </mt:Ignore>
+<mt:SetVarBlock name="page_description" trim="1">
+  <mt:If tag="EntryExcerpt">
+    <mt:EntryExcerpt words="100" strip_linefeeds="1" encode_html="1" />
+  <mt:Else>
+    シェーキーズ「<mt:EntryTitle encode_html="1" />」の店舗情報、メニューのご紹介。
+  </mt:If>
+</mt:SetVarBlock>
+<mt:SetVarBlock name="page_description_trim"><mt:Var name="page_description" strip_linefeeds="1" regex_replace="/[\ \t\r\n]+/mg",""></mt:SetVarBlock>
+<mt:SetVars>
+common_title=<mt:EntryTitle encode_html="1" /> <mt:Var name="common_separator" /> <mt:Var name="common_title" />
+common_description=<mt:Var name="page_description_trim" />
+common_page_css=https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide-core.min.css,/assets/css/store-and-menu/entry/style.css
+common_page_javascript=/assets/js/store-and-menu/entry/script.js
+common_body_css_id=p-storeAndMenuEntry
+common_body_css_class=p-storeAndMenu
+<mt:If tag="cf_shop_img">
+  <mt:cf_shop_imgAsset>
+    common_ogimage=<mt:AssetURL />
+  </mt:cf_shop_imgAsset>
+</mt:If>
+</mt:SetVars>
+
+<mt:Ignore> 表示部分 </mt:Ignore>
+<mt:Unless compress="1">
+<mt:Include module="m-head" parent="1" />
+<mt:Include module="m-breadcrumbs" parent="1" />
+<main id="main">
+  <div class="e-title">
+    <hgroup class="e-title_hgroup">
+      <h1 class="e-title_ja"><mt:EntryTitle encode_html="1" /></h1>
+      <mt:If tag="cf_english_title">
+        <p class="e-title_en"><span><mt:cf_english_title encode_html="1" /></span></p>
+      </mt:If>
+    </hgroup>
+  </div>
+
+<mt:Ignore> 閉店店舗 </mt:Ignore>
+<mt:If tag="cf_close">
+  <mt:Foreach name="cf_slide_json.items" as="item">
+    <mt:If name="__first__">
+  <div class="heroImage">
+    <div class="heroImage_inner">
+      <p class="heroImage_closed">閉店しました</p><img src="<mt:NestVar encode_html="1" name="item.data.url" />" alt="">
+    </div>
+  </div>
+    </mt:If>
+  </mt:Foreach>
+  <mt:If tag="cf_close_text">
+  <div class="l-container">
+    <div class="l-container_md">
+      <div class="m-editorBody">
+        <mt:cf_close_text />
+      </div>
+    </div>
+  </div>
+  </mt:If>
+<mt:Else>
+  <mt:Ignore> 開店店舗 </mt:Ignore>
+
+<mt:Ignore> トップスライド </mt:Ignore>
+<mt:IfNestVar name="cf_slide_json.items">
+  <div class="heroSlider splide" id="js-heroSlider">
+    <div class="splide__track">
+      <div class="splide__list">
+        <mt:Foreach name="cf_slide_json.items" as="item">
+          <div class="splide__slide"><img src="<mt:NestVar encode_html="1" name="item.data.url" />" alt=""></div>
+        </mt:Foreach>
+      </div>
+    </div>
+    <div class="splide__controller">
+      <ul class="splide__pagination"></ul>
+      <button class="splide__toggle" type="button"><span class="splide__toggle__play"></span><span class="splide__toggle__pause"></span></button>
+    </div>
+  </div>
+</mt:IfNestVar>
+  <div class="js-tabContents tab">
+    <div class="tablist" role="tablist">
+      <div class="tablist_inner">
+        <button class="tablist_btn" id="tabStore" type="button" role="tab" aria-selected="true" aria-controls="tabpanelStore"><span>店舗情報</span>を見る</button>
+        <button class="tablist_btn" id="tabMenu" type="button" role="tab" aria-selected="false" aria-controls="tabpanelMenu" tabindex="-1"><span>メニュー</span>を見る</button>
+      </div>
+    </div>
+    <div class="l-container">
+      <div class="l-container_md">
+        <div class="tabpanel" id="tabpanelStore" role="tabpanel" tabindex="0" aria-labelledby="tabStore">
+          <section class="store">
+            <hgroup class="e-hgroup01">
+              <h2 class="e-hgroup01_ja">店舗情報</h2>
+              <p class="e-hgroup01_en">Store Information</p>
+            </hgroup>
+
+          <mt:Ignore> 店舗情報詳細 </mt:Ignore>
+          <mt:IfNestVar name="cf_shop_info_json.items">
+            <dl class="storeInfoList">
+              <mt:Foreach name="cf_shop_info_json.items" as="item">
+                <div class="storeInfoList_item">
+                  <dt class="storeInfoList_term"><span><mt:NestVar encode_html="1" name="item.data.heading" /></span></dt>
+                  <dd class="storeInfoList_desc"><mt:NestVar name="item.data.body" /></dd>
+                </div>
+              </mt:Foreach>
+            </dl>
+            <mt:Ignore> ボタンリスト（大） </mt:Ignore>
+            <mt:Include module="m-btn" button_items="$cf_large_button">
+            <mt:Ignore> ボタンリスト（小） </mt:Ignore>
+            <mt:Include module="m-btn" button_items="$cf_small_button" is_small="1">
+          </mt:IfNestVar>
+
+
+          <mt:Ignore> 来店予約URL </mt:Ignore>
+          <mt:If tag="cf_reservation">
+            <div class="storeReservation">
+              <a href="<mt:cf_reservation encode_html="1" />" target="_blank">
+                <div class="storeReservation_inner">
+                  <p class="storeReservation_ja"><mt:EntryTitle encode_html="1" /></p>
+                  <mt:If tag="cf_english_title">
+                    <p class="storeReservation_en"><mt:cf_english_title encode_html="1" /></p>
+                  </mt:If>
+                  <p class="storeReservation_label e-btn01" data-btn-width="auto" data-btn-font="large">WEB来店予約</p>
+                </div>
+              </a>
+            </div>
+          </mt:If>
+          </section>
+
+          <mt:Ignore> 店舗お知らせ一覧（お知らせ子サイトのカテゴリー名と店舗名が一緒の時に表示される。） </mt:Ignore>
+          <mt:SetVarBlock name="shop_title"><mt:EntryTitle /></mt:SetVarBlock>
+          <mt:SetVarBlock name="shop_title_regex" regex_replace="/^[\ \t\r\n]+/mg",""><mt:Var name="shop_title" strip_linefeeds="1" regex_replace="/[\ \t\r\n]+/mg",""></mt:SetVarBlock>
+          <mt:SetVarBlock name="shop_base_name"><mt:EntryBaseName /></mt:SetVarBlock>
+          <mt:Entries category="$shop_title_regex" blog_ids="$common_news_id" lastn="1">
+            <!--#include virtual="/news/assets/cmsinc/store/<mt:Var name="shop_base_name" />/news.html"-->
+          </mt:Entries>
+
+        <mt:If tag="cf_shop_free">
+          <div class="freeArea">
+            <div class="m-editorBody">
+              <mt:cf_shop_free />
+            </div>
+          </div>
+        </mt:If>
+      </div>
+      <div class="tabpanel is-hide" id="tabpanelMenu" role="tabpanel" tabindex="0" aria-labelledby="tabMenu">
+        <section class="menu">
+          <hgroup class="e-hgroup01">
+            <h2 class="e-hgroup01_ja">メニュー</h2>
+            <p class="e-hgroup01_en">Menu</p>
+          </hgroup>
+          <section class="menuViking">
+            <header class="menuVikingHeader">
+              <div class="menuVikingHeader_inner">
+                <h3 class="menuVikingHeader_heading">いつでも食べ飲み放題の店内バイキング</h3>
+                <p class="menuVikingHeader_text">ピザやパスタ、フライドポテト、ソフトドリンクなど<br class="u-maxSmallHide">食べ飲み放題のバイキング形式です。</p>
+                <p class="menuVikingHeader_note">平日でのランチ、ディナー、休日によって料金が異なります。</p>
+              </div>
+            </header>
+
+          <mt:Ignore> バイキングメニュー </mt:Ignore>
+          <mt:IfNestVar name="cf_viking_json.items">
+            <div class="vikingList">
+            <mt:Foreach name="cf_viking_json.items" as="item">
+              <section class="vikingListItem is-<mt:NestVar encode_html="1" name="item.data.heading_en" lower_case="1" regex_replace="/\s.*$/","">">
+                <div class="vikingListItem_inner">
+                  <header class="vikingListItem_header">
+                    <hgroup class="vikingListItem_hgroup">
+                      <mt:IfNestVar name="item.data.heading_en"><p class="vikingListItem_en"><mt:NestVar encode_html="1" name="item.data.heading_en"></p></mt:IfNestVar>
+                      <mt:IfNestVar name="item.data.heading_ja"><h4 class="vikingListItem_ja"><mt:NestVar encode_html="1" name="item.data.heading_ja"></h4></mt:IfNestVar>
+                    </hgroup>
+
+                  <mt:Ignore> 営業時間 </mt:Ignore>
+                  <mt:Foreach name="item.data.time_table" as="time_table">
+                    <div class="vikingListItemHours">
+                      <mt:IfNestVar name="time_table.datetype">
+                        <p class="vikingListItemHours_day"><mt:NestVar encode_html="1" name="time_table.datetype"></p>
+                      </mt:IfNestVar>
+                      <mt:IfNestVar name="time_table.start_time">
+                        <p class="vikingListItemHours_time"><em><mt:NestVar encode_html="1" name="time_table.start_time"></em>～<em><mt:NestVar encode_html="1" name="time_table.end_time"></em></p>
+                      </mt:IfNestVar>
+                      <mt:IfNestVar name="time_table.reception_time">
+                        <p class="vikingListItemHours_note"><mt:NestVar encode_html="1" name="time_table.reception_time"></p>
+                      </mt:IfNestVar>
+                    </div>
+                  </mt:Foreach>
+                    <mt:Ignore> ○○分制 </mt:Ignore>
+                    <mt:IfNestVar name="item.data.timelimit">
+                      <p class="vikingListItem_limit"><em><mt:NestVar encode_html="1" name="item.data.timelimit"></em>分制</p>
+                    </mt:IfNestVar>
+                  </header>
+                  <div class="vikingListItem_body">
+                    <dl class="vikingListItemPrices">
+                    <mt:Ignore> 年齢ラベル、料金 </mt:Ignore>
+                    <mt:Foreach name="item.data.age_price_table" as="age_price_table">
+                      <div class="vikingListItemPrices_item">
+                        <dt class="vikingListItemPrices_term"><mt:NestVar encode_html="1" name="age_price_table.age"></dt>
+                        <dd class="vikingListItemPrices_desc">¥<em><mt:NestVar encode_html="1" name="age_price_table.price"></em><span>（税込）</span></dd>
+                      </div>
+                    </mt:Foreach>
+                    </dl>
+                  <mt:IfNestVar name="item.data.menu_caption">
+                    <div class="vikingListItemMenu">
+                      <mt:NestVar name="item.data.menu_caption">
+                    </div>
+                  </mt:IfNestVar>
+                  </div>
+                </div>
+                <mt:IfNestVar name="item.data.caution">
+                <div class="vikingListItemNote">
+                  <div class="m-editorBody">
+                    <mt:NestVar name="item.data.caution">
+                  </div>
+                </div>
+                </mt:IfNestVar>
+              </section>
+            </mt:Foreach>
+          </div>
+        </mt:IfNestVar>
+
+            <mt:Ignore> 【メニュー内】大ボタン </mt:Ignore>
+            <mt:Include module="m-btn" button_items="$cf_large_menu_button">
+
+            <mt:Ignore> 【メニュー内】小ボタン </mt:Ignore>
+            <mt:Include module="m-btn" button_items="$cf_small_menu_button" is_small="1">
+          </section>
+
+        <mt:Ignore> メニュー </mt:Ignore>
+        <mt:IfNestVar name="cf_menu_json.items">
+          <section class="mainMenu">
+            <h3 class="e-headingStyle01">代表的なメニュー</h3>
+            <div class="mainMenuList_container">
+              <div class="mainMenuList">
+                <mt:Foreach name="cf_menu_json.items" as="item">
+                  <section class="mainMenuListItem">
+                    <div class="mainMenuListItem_inner">
+                      <p class="mainMenuListItem_catch"><mt:NestVar encode_html="1" name="item.data.catch" /></p>
+                      <h4 class="mainMenuListItem_heading"><mt:NestVar encode_html="1" name="item.data.name" /></h4>
+                    </div>
+                    <mt:SetVarBlock name="thumb_id"><mt:NestVar encode_html="1" name="item.data.image.id" /></mt:SetVarBlock>
+                    <mt:EntryAssets type="image">
+                      <mt:If tag="AssetID" eq="$thumb_id">
+                        <div class="mainMenuListItem_pic"><img src="<mt:AssetThumbnailURL width="600" height="600" square="1">" width="600" height="600" alt=""></div>
+                      </mt:If>
+                    </mt:EntryAssets>
+                  </section>
+                </mt:Foreach>
+              </div>
+            </div>
+          </section>
+        </mt:IfNestVar>
+        </section>
+
+        <mt:Ignore> テイクアウト </mt:Ignore>
+      <mt:IfNestVar name="cf_takeout_json.items">
+        <section class="takeout">
+          <hgroup class="e-hgroup01">
+            <h2 class="e-hgroup01_ja">テイクアウトで注文する</h2>
+            <p class="e-hgroup01_en">Takeout</p>
+          </hgroup>
+          <p>店頭での【テイクアウト】は全店対応しています。各店舗により各サービスへの対応、取扱商品や価格が異なる場合がございます。</p>
+        <mt:Include module="m-btn" button_items="$cf_takeout" >
+        </section>
+      </mt:IfNestVar>
+
+      <mt:Ignore> デリバリー </mt:Ignore>
+      <mt:SetVarBlock name="delivery_flag" strip_linefeeds="1"><mt:cf_delivery_uber /><mt:cf_delivery_demaecan /><mt:cf_delivery_menu /></mt:SetVarBlock>
+      <mt:If name="delivery_flag">
+        <section class="delivery">
+          <hgroup class="e-hgroup01">
+            <h2 class="e-hgroup01_ja">デリバリーサービスで注文する</h2>
+            <p class="e-hgroup01_en">Delivery Service</p>
+          </hgroup>
+          <p>ご自宅までお届けのデリバリー(外部業者)にも対応しています。各店舗により各サービスへの対応、取扱商品や価格が異なる場合がございます。<br>ご注文は下記リンクからお進みください。</p>
+          <ul class="deliveryList">
+            <mt:If tag="cf_delivery_uber">
+              <li class="deliveryList_item">
+                <a href="<mt:cf_delivery_uber encode_html="1" />" target="_blank">
+                  <picture>
+                    <source srcset="/assets/img/common/bnr_delivery_uber-eats.png.avif, /assets/img/common/bnr_delivery_uber-eats@2x.png.avif 2x" width="320" height="140" type="image/avif">
+                    <img style="inline-size: min(100%, 20.00rem);" src="/assets/img/common/bnr_delivery_uber-eats.png" srcset="/assets/img/common/bnr_delivery_uber-eats.png, /assets/img/common/bnr_delivery_uber-eats@2x.png 2x" alt="ウーバーイーツ" width="320" height="140" loading="lazy">
+                  </picture>
+                </a>
+              </li>
+            </mt:If>
+            <mt:If tag="cf_delivery_demaecan">
+              <li class="deliveryList_item">
+                <a href="<mt:cf_delivery_demaecan encode_html="1" />" target="_blank">
+                  <picture>
+                    <source srcset="/assets/img/common/bnr_delivery_demaecan.png.avif, /assets/img/common/bnr_delivery_demaecan@2x.png.avif 2x" width="320" height="140" type="image/avif">
+                    <img style="inline-size: min(100%, 20.00rem);" src="/assets/img/common/bnr_delivery_demaecan.png" srcset="/assets/img/common/bnr_delivery_demaecan.png, /assets/img/common/bnr_delivery_demaecan@2x.png 2x" alt="出前館" width="320" height="140" loading="lazy">
+                  </picture>
+                </a>
+              </li>
+            </mt:If>
+            <mt:If tag="cf_delivery_menu">
+              <li class="deliveryList_item">
+                <a href="<mt:cf_delivery_menu encode_html="1" />" target="_blank">
+                  <picture>
+                    <source srcset="/assets/img/common/bnr_delivery_menu.png.avif, /assets/img/common/bnr_delivery_menu@2x.png.avif 2x" width="320" height="140" type="image/avif">
+                    <img style="inline-size: min(100%, 20.00rem);" src="/assets/img/common/bnr_delivery_menu.png" srcset="/assets/img/common/bnr_delivery_menu.png, /assets/img/common/bnr_delivery_menu@2x.png 2x" alt="メニュー" width="320" height="140" loading="lazy">
+                  </picture>
+                </a>
+              </li>
+            </mt:If>
+          </ul>
+        </section>
+      </mt:If>
+      </div>
+    </div>
+  </div>
+</div>
+  </mt:If>
+</main>
+<mt:Include module="m-footer" parent="1" />
+</mt:Unless>

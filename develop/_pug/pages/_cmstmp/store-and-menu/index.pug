@@ -1,0 +1,97 @@
+extends /_bases/_layout
+//-
+  ---------------------------------------------------------
+  ページ固有の変数を定義
+  ---------------------------------------------------------
+append setVar
+  -
+    pageUrl = '/store-and-menu/'
+    pageUrlArray = getPageInfo(pageUrl).pageUrlArray
+    breadcrumbsArray = createBreadcrumbsArray(pageUrl)
+    currentCssPath = getPageInfo(pageUrl).currentCssPath
+    currentJsPath = getPageInfo(pageUrl).currentJsPath
+    currentImgPath = getPageInfo(pageUrl).currentImgPath
+    bodyAttributes.id = 'p-storeAndMenuTop'
+    bodyAttributes.class = 'p-storeAndMenu'
+
+//-
+  ---------------------------------------------------------
+  ページ固有のlink要素の読み込み
+  ---------------------------------------------------------
+append headStylesheet
+  link(rel="stylesheet" href=`/assets/css/store-and-menu/common.css`)
+
+//-
+  ---------------------------------------------------------
+  ここからコンテンツ
+  ---------------------------------------------------------
+block contents
+  main#main
+    div.e-title
+      hgroup.e-title_hgroup
+        h1.e-title_ja #{meta[pageUrl].pageName}
+        p.e-title_en: span Store and menu introduction
+
+    div.l-container
+      div.l-container_md
+        p.lead それぞれの店舗によりバイキングメニュー、料金が異なります。
+
+        nav.areaNav
+          ul.areaNavList
+            - const areaList = ['東京', '関東', '東北', '東海', '沖縄']
+            li.areaNavList_item: a(href="/_cmstmp/store-and-menu/") すべて
+            each area in areaList
+              li.areaNavList_item: a(href="/_cmstmp/store-and-menu/category/") #{area}
+
+        div.m-storeList
+          article.m-storeListItem
+            a(href="/_cmstmp/store-and-menu/entry/")
+              header.m-storeListItem_header
+                p.m-storeListItem_area: span 長いエリア名長いエリア名
+                h2.m-storeListItem_heading 店舗名
+              div.m-storeListItemThumb
+                img(src="https://placehold.jp/300x300.png" alt="")
+          article.m-storeListItem
+            a(href="/_cmstmp/store-and-menu/entry/")
+              header.m-storeListItem_header
+                p.m-storeListItem_area: span 東京
+                h2.m-storeListItem_heading 長い店舗名長い店舗名長い店舗名長い店舗名長い店舗名長い店舗名長い店舗名長い店舗名
+              div.m-storeListItemThumb
+                img(src="https://placehold.jp/300x300.png" alt="")
+          article.m-storeListItem
+            a(href="/_cmstmp/store-and-menu/entry/")
+              header.m-storeListItem_header
+                p.m-storeListItem_area: span 東京
+                h2.m-storeListItem_heading 縦長画像
+              div.m-storeListItemThumb
+                img(src="https://placehold.jp/1000x300.png" alt="")
+          article.m-storeListItem
+            a(href="/_cmstmp/store-and-menu/entry/")
+              header.m-storeListItem_header
+                p.m-storeListItem_area: span 東京
+                h2.m-storeListItem_heading 横長画像
+              div.m-storeListItemThumb
+                img(src="https://placehold.jp/300x1000.png" alt="")
+          article.m-storeListItem
+            a(href="/_cmstmp/store-and-menu/entry-close/")
+              header.m-storeListItem_header
+                p.m-storeListItem_area: span 東京
+                h2.m-storeListItem_heading 閉店店舗
+              div.m-storeListItemThumb
+                p.m-storeListItemThumb_closed 閉店しました
+                img(src="https://placehold.jp/300x300.png" alt="")
+          article.m-storeListItem
+            a(href="/_cmstmp/store-and-menu/entry-close/")
+              header.m-storeListItem_header
+                p.m-storeListItem_area: span 東京
+                h2.m-storeListItem_heading サムネイル画像なし
+              div.m-storeListItemThumb
+                +avif(`${commonImgPath}pic_no-image_store.png`)
+          - for (let i = 0; i < 10; i++)
+            article.m-storeListItem
+              a(href="/_cmstmp/store-and-menu/entry/")
+                header.m-storeListItem_header
+                  p.m-storeListItem_area: span 東京
+                  h2.m-storeListItem_heading 店舗名
+                div.m-storeListItemThumb
+                  img(src="https://placehold.jp/300x300.png" alt="")

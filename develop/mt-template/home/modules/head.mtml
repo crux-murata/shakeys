@@ -1,0 +1,52 @@
+<mt:Ignore>
+========================================
+名前 : m-head
+========================================
+</mt:Ignore>
+
+<!DOCTYPE html>
+<html lang="ja">
+  <head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#">
+    <!--#include virtual="/assets/inc/gtm-head.html"-->
+    <meta charset="utf-8">
+    <title><mt:Var name="common_title" /></title>
+    <meta name="description" content="<mt:Var name="common_description" />">
+    <meta property="og:title" content="<mt:Var name="common_title" />">
+    <meta property="og:description" content="<mt:Var name="common_description" />">
+    <meta property="og:url" content="<mt:Var name="common_url" />">
+    <meta property="og:image" content="<mt:Var name="common_ogimage" />">
+    <!--#include virtual="/assets/inc/head-meta.html"-->
+    <link rel="canonical" href="<mt:Var name="common_url" />">
+    <!--#include virtual="/assets/inc/head-link.html"-->
+    <!--#include virtual="/assets/inc/head-script.html"-->
+    <mt:Include module="m-breadcrumbs-json-ld" blog_id="$common_shakeys_id" />
+    <mt:Ignore> ページ固有のCSSの読み込み </mt:Ignore>
+    <mt:If name="common_page_css" ne="null">
+      <mt:SetVarBlock name="common_page_css_count"><mt:Var name="common_page_css" regex_replace="/[^,]/g","" count_characters="1"></mt:SetVarBlock>
+      <mt:For var="i" from="0" to="$common_page_css_count">
+        <mt:SetVarBlock name="common_page_css_array" function="push"><mt:Var name="common_page_css" regex_replace="/^([^,]+).*/","$1"></mt:SetVarBlock>
+        <mt:SetVarBlock name="common_page_css"><mt:Var name="common_page_css" regex_replace="/^[^,]+,/",""></mt:SetVarBlock>
+      </mt:For>
+      <mt:Loop name="common_page_css_array">
+          <link rel="stylesheet" href="<mt:Var name="__value__">">
+      </mt:Loop>
+    </mt:If>
+
+    <mt:Ignore> ページ固有のJavaScriptの読み込み </mt:Ignore>
+    <mt:If name="common_page_javascript" ne="null">
+      <mt:SetVarBlock name="common_page_javascript_count"><mt:Var name="common_page_javascript" regex_replace="/[^,]/g","" count_characters="1"></mt:SetVarBlock>
+      <mt:For var="i" from="0" to="$common_page_javascript_count">
+        <mt:SetVarBlock name="common_page_javascript_array" function="push"><mt:Var name="common_page_javascript" regex_replace="/^([^,]+).*/","$1"></mt:SetVarBlock>
+        <mt:SetVarBlock name="common_page_javascript"><mt:Var name="common_page_javascript" regex_replace="/^[^,]+,/",""></mt:SetVarBlock>
+      </mt:For>
+      <mt:Loop name="common_page_javascript_array">
+          <script src="<mt:Var name="__value__">" defer></script>
+      </mt:Loop>
+    </mt:If>
+
+  </head>
+
+<body class="<mt:Var name="common_body_css_class" />" id="<mt:Var name="common_body_css_id" />">
+    <!--#include virtual="/assets/inc/gtm-body.html"-->
+    <!--#include virtual="/assets/inc/header.html"-->
+  <div class="l-contents">

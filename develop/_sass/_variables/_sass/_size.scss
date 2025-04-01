@@ -1,0 +1,51 @@
+// コンテンツ枠の横幅
+$contents-width-max: 2000px;
+$contents-width-lg: 1400px;
+$contents-width-md: 1200px;
+$contents-width-sm: 1000px;
+$contents-width-xs: 800px;
+
+// スクロールバーの横幅
+$scrollbar-width: 17px;
+
+// ブレイクポイント
+// 変更した場合は以下ファイルに記述されているブレイクポイントも修正する
+// /_js/_modules/_media-query.js
+// /_pug/_inc/_layouts.pug
+$breakpoint-map: (
+  lg: $contents-width-lg + $scrollbar-width,
+  md: 959px,
+  sm: 519px,
+  xs: 320px
+);
+
+// 固定要素を解除する高さ
+$unfix-height: 480px;
+
+// スペース
+$space5: 5px;
+$space10: 10px;
+$space15: 15px;
+$space20: 20px;
+$space25: 25px;
+$space30: 30px;
+$space35: 35px;
+$space40: 40px;
+$space50: 50px;
+$space60: 60px;
+$space70: 70px;
+$space80: 80px;
+$space90: 90px;
+$space100: 100px;
+$space110: 110px;
+$space120: 120px;
+$space140: 140px;
+$space160: 160px;
+$space180: 180px;
+
+// 角丸
+$radius5: 5px;
+$radius10: 10px;
+$radius20: 20px;
+$radius20: 20px;
+$radius40: 40px;

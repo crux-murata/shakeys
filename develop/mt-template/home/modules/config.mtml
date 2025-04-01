@@ -1,0 +1,68 @@
+<mt:Ignore>
+========================================
+名前 : m-config
+メモ : サイト内共通変数管理
+========================================
+</mt:Ignore>
+
+<mt:Ignore>
+  サイト内共通変数定義
+</mt:Ignore>
+<mt:SetVars>
+common_title=シェーキーズ
+common_separator=|
+common_description=バイキング（食べ放題）スタイルでアメリカンタイプのクリスピーピザ、デザートピザ、フライドポテト、パスタ、ドリンクが楽しめるShakey's（シェーキーズ）。
+common_url=<mt:CanonicalURL /><mt:IfPageBefore>index_<mt:PageCount>.html</mt:IfPageBefore>
+common_ogimage=https://www.shakeys.jp/assets/img/common/og-image.png
+common_format_date=%Y年%b月%e日
+common_no_image_news=/assets/img/common/pic_no-image_news.png
+common_no_image_store=/assets/img/common/pic_no-image_store.png
+common_pagenation_count=5
+common_body_css_id=null
+common_body_css_class=null
+common_page_css=null
+common_page_javascript=null
+</mt:SetVars>
+
+<mt:Ignore>
+  ブログIDをブログ名から取得
+</mt:Ignore>
+<mt:SetVar name="common_shakeys_id" />
+<mt:SetVar name="common_news_id" />
+<mt:SetVar name="common_shop-menu_id" />
+<mt:SetVar name="common_announcement_id" />
+<mt:SetVar name="common_slide_id" />
+
+<mt:Blogs blog_ids="all">
+  <mt:If tag="BlogName" eq="シェーキーズ">
+    <mt:SetVarBlock name="common_shakeys_id"><mt:BlogID /></mt:SetVarBlock>
+  </mt:If>
+  <mt:If tag="BlogName" eq="お知らせ">
+    <mt:SetVarBlock name="common_news_id"><mt:BlogID /></mt:SetVarBlock>
+  </mt:If>
+  <mt:If tag="BlogName" eq="店舗・メニュー紹介">
+    <mt:SetVarBlock name="common_shop-menu_id"><mt:BlogID /></mt:SetVarBlock>
+  </mt:If>
+  <mt:If tag="BlogName" eq="大切なお知らせ">
+    <mt:SetVarBlock name="common_announcement_id"><mt:BlogID /></mt:SetVarBlock>
+  </mt:If>
+  <mt:If tag="BlogName" eq="スライド">
+    <mt:SetVarBlock name="common_slide_id"><mt:BlogID /></mt:SetVarBlock>
+  </mt:If>
+</mt:Blogs>
+
+<mt:Ignore>
+  詳細ページのSNS共有ボタン
+</mt:Ignore>
+
+<mt:SetVarTemplate name="common_share_sns">
+  <ul class="e-snsList <mt:Var name="props_class" />">
+    <li class="e-snsList_item"><a href="https://x.com/share?url=<mt:EntryPermalink />&text=<mt:EntryTitle encode_html="1" />" target="_blank" rel="nofollow" aria-label="Twitter"><img src="/assets/img/common/ico_sns_x.png" alt="X" width="100" height="100" loading="lazy"></a></li>
+    <li class="e-snsList_item"><a href="https://social-plugins.line.me/lineit/share?url=<mt:EntryPermalink />&text=<mt:EntryTitle encode_html="1" />" target="_blank" rel="nofollow" aria-label="Line"><img src="/assets/img/common/ico_sns_line.png" alt="Line" width="100" height="100" loading="lazy"></a></li>
+  </ul>
+</mt:SetVarTemplate>
+
+<mt:Ignore>
+  一覧ページの●ページ目を表示するロジック。※改行を入れるとエラーが出るので改行は入れない
+</mt:Ignore>
+<mt:SetVarTemplate name="common_meta_pagenation_count"><mt:IfPageBefore> <mt:PageCount />ページ目</mt:IfPageBefore></mt:SetVarTemplate>

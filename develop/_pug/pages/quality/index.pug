@@ -1,0 +1,130 @@
+extends /_bases/_layout
+
+//-
+  ---------------------------------------------------------
+  ページ固有のlink要素の読み込み
+  ---------------------------------------------------------
+append headStylesheet
+  link(rel="stylesheet" href=`${currentCssPath}style.css`)
+
+//-
+  ---------------------------------------------------------
+  ページ固有のmixin
+  ---------------------------------------------------------
+mixin section(item, index)
+  - const imageNum = ('00' + (index + 1)).slice(-2)
+  div.section_container
+    section.section
+      div.section_body
+        p.section_point Point
+        hgroup.sectionHgroup
+          p.sectionHgroup_en #{item.en}
+          h3.sectionHgroup_ja #{item.ja}
+        p.section_text #{item.text}
+        if item.note
+          p.section_note #{item.note}
+      div.section_pic
+        +avif(`${currentImgPath}pic_${item.category}_${imageNum}.jpg`)
+
+//-
+  ---------------------------------------------------------
+  ここからコンテンツ
+  ---------------------------------------------------------
+block contents
+  main#main
+    div.e-title
+      hgroup.e-title_hgroup
+        h1.e-title_ja #{meta[pageUrl].pageName}
+        p.e-title_en: span Quality
+
+    div.l-container
+      div.l-container_md
+        section.intro
+          h2.intro_heading シェーキーズの安全・安心
+          p.intro_text シェーキーズでは、お客様に安全な食事を安心してお召し上がりいただくために#[br]さまざまな取り組みを行っております。
+
+        nav.pageNav(aria-label="ページ内ナビゲーション")
+          ul.pageNavList
+            li.pageNavList_item: a(href="#passion") おいしさへのこだわり
+            li.pageNavList_item: a(href="#ingredient") 厳選素材
+
+        section#passion
+          hgroup.e-hgroup01.is-deco
+            h2.e-hgroup01_ja おいしさへのこだわり
+            p.e-hgroup01_en Commitment to deliciousness
+          -
+            const passionList = [
+              {
+                category: 'passion',
+                en: 'Acquisition of cooking skills',
+                ja: '調理技術の習得',
+                text: '商品の品質を維持するために 定期的に、店舗スタッフを集め調理方法・手順の確認調理技術の集合教育を行っています。'
+              },
+              {
+                category: 'passion',
+                en: 'Pizza dough made from scratch',
+                ja: '粉からつくり上げるピザ生地',
+                text: 'シェーキーズのすべての店舗で、粉の状態からピザ生地を作っています。捏ね上げ（ミキシング）から発酵、生地に延ばす作業（ローリング）まですべて店内で行います。サクッとしたクリスピーなピザ生地を作り出すためには欠かせない作業です。'
+              },
+              {
+                category: 'passion',
+                en: 'Rolling operation',
+                ja: 'ローリング作業',
+                text: '生地のおいしさを決めるローリング作業｡大きなシーターを使って、ピザ生地の元(ドウ)を厚さ数ミリまで薄く伸ばしていきます｡刻々と変化する生地の状態と力加減のバランスが難しい職人技です。'
+              },
+              {
+                category: 'passion',
+                en: 'Utilisation of a central kitchen',
+                ja: 'セントラルキッチンの活用',
+                text: '一部の食材はROYALの優れた技術を生かしたセントラルキッチンで調理しています。高度な衛生管理・集中調理による品質の安定化などシェーキーズの安全・安心に大きく貢献しています。'
+              },
+              {
+                category: 'passion',
+                en: 'Preparation work in the store',
+                ja: '店舗での仕込み作業',
+                text: '他にも「オリジナルピザソース」「ゴーダチーズ」「フライドポテト」など、素材の状態から店舗で仕込み作業を行っています。手間は掛かりますが、食材の美味しさを引き出すための大切な工程です。'
+              },
+              {
+                category: 'passion',
+                en: 'Our Commitment to French Fries',
+                ja: 'フライドポテトのこだわり',
+                text: 'シェーキーズオリジナルのフライドポテトの秘密は､厚さ9mmにスライスされたじゃがいもにスパイシーなシーズニングをまぶし､圧力フライヤーで揚げること。真似のできないオンリーワンの美味しさです｡'
+              },
+            ]
+          each item, index in passionList
+            +section(item, index)
+
+        section#ingredient
+          hgroup.e-hgroup01
+            h2.e-hgroup01_ja 厳選素材
+            p.e-hgroup01_en Selected ingredients
+          -
+            const ingredientList = [
+              {
+                category: 'ingredient',
+                en: 'The Commitment to Flour (Wheat Flour)',
+                ja: '小麦粉( フラワー) のこだわり',
+                text: 'フラワーの原料となる小麦は､大自然に育まれ､小麦本来の芳醇な香りを感じるものを、厳選しています｡製粉する際も､歯切れの良いサクッとした食感になるようにこだわってブレンドされています｡'
+              },
+              {
+                category: 'ingredient',
+                en: 'The fermentation process of Dou',
+                ja: 'ドウの発酵過程',
+                text: 'ピザ生地の元になる「ドウ」は、発酵後に約1日かけて熟成させます。発酵には正確な温度管理が必要で、氷を使って加える水の温度を調整し、捏ね上げ時の温度を一定に保っています。発酵には4時間、冷蔵庫内での熟成に18時間を要します。'
+              },
+              {
+                category: 'ingredient',
+                en: 'The Passion for Cheese',
+                ja: 'チーズのこだわり',
+                text: '味と風味を決定づけるゴーダチーズは、オランダ産のナチュラルゴーダチーズ。チーズ本来の風味を損なわないように、約15kgもあるブロック状の固まりを店舗でシュレッドしています。',
+                note: '※チーズ価格高騰のため､一部店舗では「植物性シュレッド」を混合しています｡'
+              },
+              {
+                category: 'ingredient',
+                en: 'Passion for Pasta',
+                ja: 'パスタのこだわり',
+                text: '本物の歯ごたえとおいしさを提供するために、イタリアまたはカナダ産のデュラムセモリナ粉を100%使用し、イタリアで製麺しています。'
+              },
+            ]
+          each item, index in ingredientList
+            +section(item, index)

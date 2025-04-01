@@ -1,0 +1,47 @@
+@use 'sass:color';
+
+// ---------------------------------------------------------
+// 斜めストライプ
+// @include m.bg-stripe-diagonal(角度●●deg or both, 線の色, 線の太さ, 背景色, 線の透明度);
+// @include m.bg-stripe-diagonal($angle:deg or both, $stripe-color:, $size:,   $background-color:, $opacity:);
+// ---------------------------------------------------------
+@mixin bg-stripe-diagonal(
+  $angle: 45deg,
+  $stripe-color: #e5f8fe,
+  $size: 20px,
+  $background-color: #fff,
+  $opacity: 1
+) {
+  @if $angle == both {
+    background-color: $background-color;
+    background-image: linear-gradient(
+        -45deg,
+        color.adjust($stripe-color, $alpha: (1 - $opacity) * -1) 25%,
+        transparent 25%,
+        transparent 50%,
+        color.adjust($stripe-color, $alpha: (1 - $opacity) * -1) 50%,
+        color.adjust($stripe-color, $alpha: (1 - $opacity) * -1) 75%,
+        transparent 75%,
+        transparent 100%
+      ),
+      linear-gradient(
+        45deg,
+        color.adjust($stripe-color, $alpha: (1 - $opacity) * -1) 25%,
+        transparent 25%,
+        transparent 50%,
+        color.adjust($stripe-color, $alpha: (1 - $opacity) * -1) 50%,
+        color.adjust($stripe-color, $alpha: (1 - $opacity) * -1) 75%,
+        transparent 75%,
+        transparent 100%
+      );
+    background-size: $size * 3 $size * 3;
+  } @else {
+    background-image: repeating-linear-gradient(
+      $angle,
+      color.adjust($stripe-color, $alpha: (1 - $opacity) * -1),
+      color.adjust($stripe-color, $alpha: (1 - $opacity) * -1) $size,
+      $background-color 0,
+      $background-color $size * 2
+    );
+  }
+}

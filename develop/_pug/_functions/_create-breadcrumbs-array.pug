@@ -1,0 +1,21 @@
+//-
+  ディレクトリ構造を配列化して返却する関数
+
+-
+  function createBreadcrumbsArray(pageUrl) {
+    if (pageUrl === '/') return
+    const breadcrumbsArray = ['/']
+    const dirArray = pageUrl.slice(1).replace(/(.*)\/$/, '$1').split('/')
+    for (let i = 0; i < dirArray.length; i++) {
+      let str = '/'
+      for (let j = 0; j < i + 1; j++) {
+        if (/\.s?html$/.test(dirArray[j])) {
+          str += dirArray[j];
+        } else {
+          str += dirArray[j] + '/';
+        }
+      }
+      breadcrumbsArray.push(str)
+    }
+    return breadcrumbsArray
+  }

@@ -1,0 +1,47 @@
+@use 'sass:math';
+@use 'sass:meta';
+
+// ------------------------------------------------------------
+// 指定した少数点以下の桁数で数値を出力
+// 小数点以下を四捨五入
+// decimal-round(処理したい数値, 桁数);
+// 小数点以下を切り上げる
+// decimal-ceil(処理したい数値, 桁数);
+// 小数点以下を切り捨てる
+// decimal-floor(処理したい数値, 桁数);
+// ------------------------------------------------------------
+@function decimal-round($num, $digits: 0, $mode: round) {
+  $n: 1;
+  @if meta.type-of($num) != number {
+    @warn '#{ $num } is not a number.';
+    @return $num;
+  }
+  @if meta.type-of($digits) != number {
+    @warn '#{ $digits } is not a number.';
+    @return $num;
+  } @else if not math.is-unitless($digits) {
+    @warn '#{ $digits } has a unit.';
+    @return $num;
+  }
+  @if $digits > 0 {
+    @for $i from 1 through $digits {
+      $n: $n * 10;
+    }
+  }
+  @if $mode == round {
+    @return math.div(math.round($num * $n), $n);
+  } @else if $mode == ceil {
+    @return math.div(math.ceil($num * $n), $n);
+  } @else if $mode == floor {
+    @return math.div(math.floor($num * $n), $n);
+  } @else {
+    @warn '#{ $mode } is undefined keyword.';
+    @return $num;
+  }
+}
+@function decimal-ceil($num, $digits: 0) {
+  @return decimal-round($num, $digits, ceil);
+}
+@function decimal-floor($num, $digits: 0) {
+  @return decimal-round($num, $digits, floor);
+}

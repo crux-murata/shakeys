@@ -1,0 +1,407 @@
+extends /_bases/_layout
+//-
+  ---------------------------------------------------------
+  ページ固有の変数を定義
+  ---------------------------------------------------------
+append setVar
+  -
+    pageUrl = '/store-and-menu/entry/'
+    pageUrlArray = getPageInfo(pageUrl).pageUrlArray
+    breadcrumbsArray = createBreadcrumbsArray(pageUrl)
+    currentCssPath = getPageInfo(pageUrl).currentCssPath
+    currentJsPath = getPageInfo(pageUrl).currentJsPath
+    currentImgPath = getPageInfo(pageUrl).currentImgPath
+    bodyAttributes.id = 'p-storeAndMenuEntry'
+    bodyAttributes.class = 'p-storeAndMenu'
+
+//-
+  ---------------------------------------------------------
+  ページ固有のlink要素の読み込み
+  ---------------------------------------------------------
+append headStylesheet
+  link(rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide-core.min.css")
+  link(rel="stylesheet" href=`${currentCssPath}style.css`)
+
+//-
+  ---------------------------------------------------------
+  ページ固有のscript要素の読み込み
+  ---------------------------------------------------------
+append headScript
+  script(src=`${currentJsPath}script.js` defer)
+
+//-
+  ---------------------------------------------------------
+  ここからコンテンツ
+  ---------------------------------------------------------
+block contents
+  main#main
+    div.e-title
+      hgroup.e-title_hgroup
+        h1.e-title_ja ららぽーと名古屋みなとアクルス店
+        p.e-title_en: span Lalaport Nagoyaminatoaquls
+
+    div#js-heroSlider.heroSlider.splide
+      div.splide__track
+        div.splide__list
+          - for (let i = 0; i < 5; i++)
+            - const imageNum = ('00' + (i + 1)).slice(-2)
+            div.splide__slide: img(src=`https://placehold.jp/cccccc/999999/1000x500.jpg?text=${imageNum}` alt="")
+      div.splide__controller
+        ul.splide__pagination
+        button.splide__toggle(type="button")
+          span.splide__toggle__play
+          span.splide__toggle__pause
+
+    div.js-tabContents.tab
+      div.tablist(role="tablist")
+        div.tablist_inner
+          button.tablist_btn#tabStore(type="button" role="tab" aria-selected="true" aria-controls="tabpanelStore") #[span 店舗情報]を見る
+          button.tablist_btn#tabMenu(type="button" role="tab" aria-selected="false" aria-controls="tabpanelMenu" tabindex="-1") #[span メニュー]を見る
+
+
+
+      div.l-container
+        div.l-container_md
+          div#tabpanelStore.tabpanel(role="tabpanel" tabindex="0" aria-labelledby="tabStore")
+            section.store
+              hgroup.e-hgroup01
+                h2.e-hgroup01_ja 店舗情報
+                p.e-hgroup01_en Store Information
+              dl.storeInfoList
+                div.storeInfoList_item
+                  dt.storeInfoList_term: span 住所
+                  dd.storeInfoList_desc 〒455-0018 愛知県名古屋市港区港明2-3-2　ららぽーと名古屋みなとアクルス 1階13700
+                div.storeInfoList_item
+                  dt.storeInfoList_term: span 電話番号
+                  dd.storeInfoList_desc #[a(href="tel:052-304-7714") 052-304-7714]
+                div.storeInfoList_item
+                  dt.storeInfoList_term: span 営業時間
+                  dd.storeInfoList_desc 【平日】11：00-21：00（バイキングの受付終了 20:00 ）#[br]【土日祝】11：00-22：00（バイキングの受付終了 21:00 ）
+                div.storeInfoList_item
+                  dt.storeInfoList_term: span 座席数
+                  dd.storeInfoList_desc 88席（テラス16席）
+                div.storeInfoList_item
+                  dt.storeInfoList_term: span 備考
+                  dd.storeInfoList_desc
+                    p フリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワード
+                    p フリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワードフリーワード
+
+              div.btnList_container
+                ul.btnList.is-col02
+                  li.btnList_item: a.e-btn02(href="dummy" data-btn-width="fluid"): span 汎用ボタン
+                  li.btnList_item: a.e-btn02(href="dummy" data-btn-width="fluid"): span 汎用ボタン
+
+              div.btnList_container
+                ul.btnList.is-col04
+                  li.btnList_item: a.e-btn02(href="dummy" data-btn-width="fluid"): span 汎用ボタン
+                  li.btnList_item: a.e-btn02(href="dummy" target="_blank" data-btn-width="fluid"): span 外部リンク
+                  li.btnList_item: a.e-btn02(href="dummy.pdf" target="_blank" data-btn-width="fluid"): span PDFリンク
+                  li.btnList_item: a.e-btn02(href="tel:" data-btn-width="fluid"): span 電話リンク
+                  li.btnList_item: a.e-btn02(href="dummy" data-btn-width="fluid"): span 汎用ボタン
+                  li.btnList_item: a.e-btn02(href="dummy" data-btn-width="fluid"): span 汎用ボタン
+                  li.btnList_item: a.e-btn02(href="dummy" data-btn-width="fluid"): span 汎用ボタン
+                  li.btnList_item: a.e-btn02(href="dummy" data-btn-width="fluid"): span 汎用ボタン
+
+              div.storeReservation
+                a(href="dummy")
+                  div.storeReservation_inner
+                    p.storeReservation_ja ららぽーと名古屋みなとアクルス店
+                    p.storeReservation_en Lalaport Nagoyaminatoaquls
+                    p.storeReservation_label.e-btn01(data-btn-width="auto" data-btn-font="large") WEB来店予約
+
+            section.news
+              hgroup.e-hgroup01
+                h2.e-hgroup01_ja お知らせ
+                p.e-hgroup01_en Information
+              div.m-newsList_container
+                div.m-newsList.is-col04
+                  div.m-newsListItem_container
+                    article.m-newsListItem
+                      a(href="/_cmstmp/news/entry/")
+                        div.m-newsListItemThumb
+                          img(src="https://placehold.jp/300x200.png" alt="")
+                        div.m-newsListItem_body
+                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
+                          h3.m-newsListItem_heading 長い記事のタイトル長い記事のタイトル長い記事のタイトル長い記事のタイトル長い記事のタイトル長い記事のタイトル
+                  div.m-newsListItem_container
+                    article.m-newsListItem
+                      a(href="/_cmstmp/news/entry/")
+                        div.m-newsListItemThumb
+                          img(src="https://placehold.jp/300x1000.png" alt="")
+                        div.m-newsListItem_body
+                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
+                          h3.m-newsListItem_heading 縦長画像
+                  div.m-newsListItem_container
+                    article.m-newsListItem
+                      a(href="/_cmstmp/news/entry/")
+                        div.m-newsListItemThumb
+                          img(src="https://placehold.jp/1000x200.png" alt="")
+                        div.m-newsListItem_body
+                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
+                          h3.m-newsListItem_heading 横長画像
+                  div.m-newsListItem_container
+                    article.m-newsListItem
+                      a(href="/_cmstmp/news/entry/")
+                        div.m-newsListItemThumb
+                          img(src="https://placehold.jp/150x100.png" alt="")
+                        div.m-newsListItem_body
+                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
+                          h3.m-newsListItem_heading 縮小画像
+
+            div.freeArea
+              div.m-editorBody
+                h2 見出し2
+
+                h3 見出し3
+
+                h4 見出し4
+
+                h5 見出し5
+
+                h6 見出し6
+
+                p 本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文
+                p 本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文
+
+                p #[strong 太字のテキスト]
+                p #[em 斜体のテキスト]
+                p #[span(style="text-decoration: underline;") 下線のテキスト]
+                p #[s 取り消し線のテキスト]
+
+                ul
+                  li 箇条書き
+                  li 箇条書き
+                  li 箇条書き
+
+                ol
+                  li 番号付き箇条書き
+                  li 番号付き箇条書き
+                  li 番号付き箇条書き
+
+                blockquote
+                  p 引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用
+                  p 引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用
+
+                hr
+
+                table
+                  thead
+                    tr
+                      th
+                      th 列見出し
+                      th 列見出し
+                  tbody
+                    tr
+                      th 行見出し
+                      td セル
+                      td セル
+                    tr
+                      th 行見出し
+                      td セル
+                      td セル
+
+          div#tabpanelMenu.tabpanel.is-hide(role="tabpanel" tabindex="0" aria-labelledby="tabMenu")
+            section.menu
+              hgroup.e-hgroup01
+                h2.e-hgroup01_ja メニュー
+                p.e-hgroup01_en Menu
+              section.menuViking
+                header.menuVikingHeader
+                  div.menuVikingHeader_inner
+                    h3.menuVikingHeader_heading いつでも食べ飲み放題の店内バイキング
+                    p.menuVikingHeader_text ピザやパスタ、フライドポテト、ソフトドリンクなど#[br.u-maxSmallHide]食べ飲み放題のバイキング形式です。
+                    p.menuVikingHeader_note 平日でのランチ、ディナー、休日によって料金が異なります。
+
+                div.vikingList
+                  section.vikingListItem.is-lunch
+                    div.vikingListItem_inner
+                      header.vikingListItem_header
+                        hgroup.vikingListItem_hgroup
+                          p.vikingListItem_en Lunch Viking
+                          h4.vikingListItem_ja ランチバイキング
+                        div.vikingListItemHours
+                          p.vikingListItemHours_day 平日
+                          p.vikingListItemHours_time #[em 11:00]〜#[em 15:00]
+                        p.vikingListItem_limit #[em 90]分制
+                      div.vikingListItem_body
+                        dl.vikingListItemPrices
+                          div.vikingListItemPrices_item
+                            dt.vikingListItemPrices_term 大人
+                            dd.vikingListItemPrices_desc ¥#[em 1,680]#[span （税込）]
+                          div.vikingListItemPrices_item
+                            dt.vikingListItemPrices_term 中高大
+                            dd.vikingListItemPrices_desc ¥#[em 1,480]#[span （税込）]
+                          div.vikingListItemPrices_item
+                            dt.vikingListItemPrices_term 4才～小学生
+                            dd.vikingListItemPrices_desc ¥#[em 980]#[span （税込）]
+                        div.vikingListItemMenu
+                          p ピザ/パスタ/フライドポテト/カレー/サイドメニュー/サラダバー/スープ/ドリンクバーがすべて食べ放題、飲み放題です。
+                    div.vikingListItemNote
+                      div.m-editorBody
+                        p ※中高大の料金は、大学生、大学院生、短大生、専門学生、中学生が対象です。#[br]※「入店される方ご本人の学生証」をご掲示頂く場合があります。
+
+                  section.vikingListItem.is-dinner
+                    div.vikingListItem_inner
+                      header.vikingListItem_header
+                        hgroup.vikingListItem_hgroup
+                          p.vikingListItem_en Dinner Viking
+                          h4.vikingListItem_ja ディナーバイキング
+                        div.vikingListItemHours
+                          p.vikingListItemHours_day 月～木曜日
+                          p.vikingListItemHours_time #[em 15:00]〜#[em 21:30]
+                          p.vikingListItemHours_note （受付終了 21:00）
+                        div.vikingListItemHours
+                          p.vikingListItemHours_day 金､祝前日
+                          p.vikingListItemHours_time #[em 15:00]〜#[em 22:30]
+                          p.vikingListItemHours_note （受付終了 22:00）
+                        p.vikingListItem_limit #[em 120]分制
+                      div.vikingListItem_body
+                        dl.vikingListItemPrices
+                          div.vikingListItemPrices_item
+                            dt.vikingListItemPrices_term 大人
+                            dd.vikingListItemPrices_desc ¥#[em 2,150]#[span （税込）]
+                          div.vikingListItemPrices_item
+                            dt.vikingListItemPrices_term 中高大
+                            dd.vikingListItemPrices_desc ¥#[em 1,950]#[span （税込）]
+                          div.vikingListItemPrices_item
+                            dt.vikingListItemPrices_term 4才～小学生
+                            dd.vikingListItemPrices_desc ¥#[em 1,250]#[span （税込）]
+                        div.vikingListItemMenu
+                          p ピザ/パスタ/フライドポテト/カレー/サイドメニュー/サラダバー/スープ/ドリンクバーがすべて食べ放題、飲み放題です。
+                    div.vikingListItemNote
+                      div.m-editorBody
+                        p ※中高大の料金は、大学生、大学院生、短大生、専門学生、中学生が対象です。#[br]※「入店される方ご本人の学生証」をご掲示頂く場合があります。
+
+                  section.vikingListItem.is-holiday
+                    div.vikingListItem_inner
+                      header.vikingListItem_header
+                        hgroup.vikingListItem_hgroup
+                          p.vikingListItem_en Holiday Viking
+                          h4.vikingListItem_ja ホリデーバイキング
+                        div.vikingListItemHours
+                          p.vikingListItemHours_day 日､祝日
+                          p.vikingListItemHours_time #[em 11:00]〜#[em 21:30]
+                          p.vikingListItemHours_note （受付終了 21:00）
+                        div.vikingListItemHours
+                          p.vikingListItemHours_day 土
+                          p.vikingListItemHours_time #[em 11:00]〜#[em 22:30]
+                          p.vikingListItemHours_note （受付終了 22:00）
+                        p.vikingListItem_limit #[em 120]分制
+                      div.vikingListItem_body
+                        dl.vikingListItemPrices
+                          div.vikingListItemPrices_item
+                            dt.vikingListItemPrices_term 大人
+                            dd.vikingListItemPrices_desc ¥#[em 2,250]#[span （税込）]
+                          div.vikingListItemPrices_item
+                            dt.vikingListItemPrices_term 中高大
+                            dd.vikingListItemPrices_desc ¥#[em 2,000]#[span （税込）]
+                          div.vikingListItemPrices_item
+                            dt.vikingListItemPrices_term 4才～小学生
+                            dd.vikingListItemPrices_desc ¥#[em 1,250]#[span （税込）]
+                        div.vikingListItemMenu
+                          p ピザ/パスタ/フライドポテト/カレー/サイドメニュー/サラダバー/スープ/ドリンクバーがすべて食べ放題、飲み放題です。
+                    div.vikingListItemNote
+                      div.m-editorBody
+                        p ※中高大の料金は、大学生、大学院生、短大生、専門学生、中学生が対象です。#[br]※「入店される方ご本人の学生証」をご掲示頂く場合があります。
+
+                div.btnList_container
+                  ul.btnList.is-col02
+                    li.btnList_item: a.e-btn02(href="dummy" data-btn-width="fluid"): span 汎用ボタン
+                    li.btnList_item: a.e-btn02(href="dummy" data-btn-width="fluid"): span 汎用ボタン
+
+                div.btnList_container
+                  ul.btnList.is-col04
+                    li.btnList_item: a.e-btn02(href="dummy" data-btn-width="fluid"): span 汎用ボタン
+                    li.btnList_item: a.e-btn02(href="dummy" target="_blank" data-btn-width="fluid"): span 外部リンク
+                    li.btnList_item: a.e-btn02(href="dummy.pdf" target="_blank" data-btn-width="fluid"): span PDFリンク
+                    li.btnList_item: a.e-btn02(href="tel:" data-btn-width="fluid"): span 電話リンク
+                    li.btnList_item: a.e-btn02(href="dummy" data-btn-width="fluid"): span 汎用ボタン
+                    li.btnList_item: a.e-btn02(href="dummy" data-btn-width="fluid"): span 汎用ボタン
+                    li.btnList_item: a.e-btn02(href="dummy" data-btn-width="fluid"): span 汎用ボタン
+                    li.btnList_item: a.e-btn02(href="dummy" data-btn-width="fluid"): span 汎用ボタン
+
+              section.mainMenu
+                h3.e-headingStyle01 代表的なメニュー
+                div.mainMenuList_container
+                  div.mainMenuList
+                    section.mainMenuListItem
+                      div.mainMenuListItem_inner
+                        p.mainMenuListItem_catch パリッと食感のクリスピー生地パリッと食感のクリスピー生地パリッと食感のクリスピー生地パリッと食感のクリスピー生地
+                        h4.mainMenuListItem_heading 定番から限定まで約18種のピザ！
+                      div.mainMenuListItem_pic: img(src="https://placehold.jp/600x600.jpg" alt="")
+                    section.mainMenuListItem
+                      div.mainMenuListItem_inner
+                        p.mainMenuListItem_catch 数種類のパスタをご用意!!
+                        h4.mainMenuListItem_heading パスタ
+                      div.mainMenuListItem_pic: img(src="https://placehold.jp/600x600.jpg" alt="")
+                    section.mainMenuListItem
+                      div.mainMenuListItem_inner
+                        p.mainMenuListItem_catch 甘めの味付け
+                        h4.mainMenuListItem_heading カレーライス
+                      div.mainMenuListItem_pic: img(src="https://placehold.jp/600x600.jpg" alt="")
+                    section.mainMenuListItem
+                      div.mainMenuListItem_inner
+                        p.mainMenuListItem_catch オンリーワンのおいしさ!!
+                        h4.mainMenuListItem_heading フライドポテト
+                      div.mainMenuListItem_pic: img(src="https://placehold.jp/600x600.jpg" alt="")
+                    section.mainMenuListItem
+                      div.mainMenuListItem_inner
+                        p.mainMenuListItem_catch アツアツで具だくさん
+                        h4.mainMenuListItem_heading スープ
+                      div.mainMenuListItem_pic: img(src="https://placehold.jp/600x600.jpg" alt="")
+                    section.mainMenuListItem
+                      div.mainMenuListItem_inner
+                        p.mainMenuListItem_catch ウィンナーミートボール
+                        h4.mainMenuListItem_heading サイドメニュー
+                      div.mainMenuListItem_pic: img(src="https://placehold.jp/600x600.jpg" alt="")
+                    section.mainMenuListItem
+                      div.mainMenuListItem_inner
+                        p.mainMenuListItem_catch フレッシュでバラエティ
+                        h4.mainMenuListItem_heading サラダバー
+                      div.mainMenuListItem_pic: img(src="https://placehold.jp/600x600.jpg" alt="")
+                    section.mainMenuListItem
+                      div.mainMenuListItem_inner
+                        p.mainMenuListItem_catch 豊富なソフトドリンク
+                        h4.mainMenuListItem_heading ドリンク
+                      div.mainMenuListItem_pic: img(src="https://placehold.jp/600x600.jpg" alt="")
+                    section.mainMenuListItem
+                      div.mainMenuListItem_inner
+                        p.mainMenuListItem_catch 豊富なソフトドリンク
+                        h4.mainMenuListItem_heading ドリンク
+                      div.mainMenuListItem_pic: img(src="https://placehold.jp/600x600.jpg" alt="")
+
+            section.takeout
+              hgroup.e-hgroup01
+                h2.e-hgroup01_ja テイクアウトで注文する
+                p.e-hgroup01_en Takeout
+              p 店頭での【テイクアウト】は全店対応しています。各店舗により各サービスへの対応、取扱商品や価格が異なる場合がございます。
+              div.btnList_container
+                ul.btnList.is-col02
+                  li.btnList_item: a.e-btn02(href="dummy.pdf" data-btn-width="fluid"): span テイクアウトメニューを見る
+                  li.btnList_item: a.e-btn02(href="dummy.pdf" data-btn-width="fluid"): span テイクアウトメニューを見る
+
+            section.delivery
+              hgroup.e-hgroup01
+                h2.e-hgroup01_ja デリバリーサービスで注文する
+                p.e-hgroup01_en Delivery Service
+              p ご自宅までお届けのデリバリー(外部業者)にも対応しています。各店舗により各サービスへの対応、取扱商品や価格が異なる場合がございます。#[br]ご注文は下記リンクからお進みください。
+              ul.deliveryList
+                -
+                  const deliveryList = [
+                    {
+                      filename: 'uber-eats',
+                      alt: 'ウーバーイーツ',
+                    },
+                    {
+                      filename: 'demaecan',
+                      alt: '出前館',
+                    },
+                    {
+                      filename: 'menu',
+                      alt: 'メニュー',
+                    },
+                  ]
+                each service in deliveryList
+                  li.deliveryList_item
+                    a(href="dummy" target="_blank")
+                      +avif(`${commonImgPath}bnr_delivery_${service.filename}@2x.png`, service.alt)

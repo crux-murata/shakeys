@@ -1,0 +1,32 @@
+<mt:Ignore>
+========================================
+名前 : sitemap.xml
+出力 : sitemap.xml
+========================================
+</mt:Ignore>
+<mt:Unless compress="1">
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<mt:Entries compress="1">
+    <mt:If tag="cf_linktype" eq="detail">
+        <url>
+            <loc><mt:EntryPermalink encode_xml="1" ></loc>
+            <lastmod><mt:EntryModifiedDate format="%Y-%m-%dT%H:%M:%S%z"><mt:WebsiteTimezone /></lastmod>
+        </url>
+    </mt:If>
+    <mt:Ignore> 記事アセットの情報を取得、重複するものは除く </mt:Ignore>
+    <mt:EntryAssets type="file" file_ext="pdf">
+        <mt:SetVarBlock name="asset_url"><mt:AssetURL encode_xml="1" /></mt:SetVarBlock>
+        <mt:Unless name="pdf_sitemap" like="$asset_url">
+            <mt:SetVarBlock name="pdf_sitemap" append="1">
+        <url>
+            <loc><mt:AssetURL encode_xml="1" /></loc>
+            <lastmod><mt:AssetDateAdded format="%Y-%m-%dT%H:%M:%S%z"></lastmod>
+        </url>
+            </mt:SetVarBlock>
+        </mt:Unless>
+    </mt:EntryAssets>
+</mt:Entries>
+<mt:Var name="pdf_sitemap" />
+</urlset>
+</mt:Unless>
