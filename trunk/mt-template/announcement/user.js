@@ -1,1 +1,1 @@
-jQuery,mtapp.duplicateContent(),"edit-entry"===mtappVars.screen_id&&mtapp.fieldSort({sort:"title,customfield_cf_blank,customfield_cf_linkurl,customfield_cf_linkpdf"});
+jQuery,mtapp.duplicate(),"edit-entry"===mtappVars.screen_id&&mtapp.fieldSort({sort:"title,customfield_cf_blank,customfield_cf_linkurl,customfield_cf_linkpdf"});
