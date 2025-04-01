@@ -3,7 +3,7 @@
   /*
    * 複製を有効化
    */
-  mtapp.duplicateContent();
+  mtapp.duplicate();
 
   if (mtappVars.screen_id === 'edit-entry') {
     /*
