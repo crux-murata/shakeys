@@ -33,7 +33,7 @@ common_page_javascript=null
 <mt:SetVar name="common_announcement_id" />
 <mt:SetVar name="common_slide_id" />
 
-<mt:Blogs blog_ids="all">
+<mt:Blogs blog_ids="children" include_with_website="1">
   <mt:If tag="BlogName" eq="シェーキーズ">
     <mt:SetVarBlock name="common_shakeys_id"><mt:BlogID /></mt:SetVarBlock>
   </mt:If>
