@@ -144,60 +144,78 @@ common_body_css_class=p-storeAndMenu
     <div class="l-container">
       <div class="l-container_md">
         <div class="tabpanel" id="tabpanelStore" role="tabpanel" tabindex="0" aria-labelledby="tabStore">
+
+          <section class="news">
+            <hgroup class="e-hgroup01">
+              <h2 class="e-hgroup01_ja">お知らせ</h2>
+              <p class="e-hgroup01_en">Information</p>
+            </hgroup>
+            <mt:If tag="cf_shop_free">
+              <div class="freeArea">
+                <div class="m-editorBody">
+                  <mt:cf_shop_free />
+                </div>
+              </div>
+            </mt:If>
+
+            <mt:Ignore> 店舗お知らせ一覧（お知らせ子サイトのカテゴリー名と店舗名が一緒の時に表示される。） </mt:Ignore>
+            <mt:SetVarBlock name="shop_title_regex"><mt:EntryTitle strip_linefeeds="1" regex_replace="/^[\ \t\r\n]+/mg","" trim="1" /></mt:SetVarBlock>
+            <mt:Categories blog_ids="$common_news_id">
+              <mt:SetVarBlock name="category_label_news"><mt:CategoryLabel strip_linefeeds="1" regex_replace="/^[\ \t\r\n]+/mg","" trim="1" /></mt:SetVarBlock>
+              <mt:If name="category_label_news" eq="$shop_title_regex">
+                <mt:SetVarBlock name="matched_news_category"><mt:CategoryLabel></mt:SetVarBlock>
+              </mt:If>
+            </mt:Categories>
+            <mt:If name="matched_news_category">
+              <mt:Entries category="$matched_news_category" blog_ids="$common_news_id" lastn="1">
+                <mt:SetVar name="has_include_news" value="true">
+              </mt:Entries>
+            </mt:If>
+            <mt:If name="has_include_news">
+              <!--#include virtual="/news/assets/cmsinc/store/<mt:EntryBaseName />/news.html"-->
+            </mt:If>
+
+            <mt:Ignore> 来店予約URL </mt:Ignore>
+            <mt:If tag="cf_reservation">
+              <div class="newsReservation">
+                <a href="<mt:cf_reservation encode_html="1" />" target="_blank">
+                  <div class="newsReservation_inner">
+                    <p class="newsReservation_ja"><mt:EntryTitle encode_html="1" /></p>
+                    <mt:If tag="cf_english_title">
+                      <p class="newsReservation_en"><mt:cf_english_title encode_html="1" /></p>
+                    </mt:If>
+                    <p class="newsReservation_label e-btn01" data-btn-width="auto" data-btn-font="large">WEB来店予約</p>
+                  </div>
+                </a>
+              </div>
+            </mt:If>
+
+          </section>
+
           <section class="store">
             <hgroup class="e-hgroup01">
               <h2 class="e-hgroup01_ja">店舗情報</h2>
               <p class="e-hgroup01_en">Store Information</p>
             </hgroup>
 
-          <mt:Ignore> 店舗情報詳細 </mt:Ignore>
-          <mt:IfNestVar name="cf_shop_info_json.items">
-            <dl class="storeInfoList">
-              <mt:Foreach name="cf_shop_info_json.items" as="item">
-                <div class="storeInfoList_item">
-                  <dt class="storeInfoList_term"><span><mt:NestVar encode_html="1" name="item.data.heading" /></span></dt>
-                  <dd class="storeInfoList_desc"><mt:NestVar name="item.data.body" /></dd>
-                </div>
-              </mt:Foreach>
-            </dl>
-            <mt:Ignore> ボタンリスト（大） </mt:Ignore>
-            <mt:Include module="m-btn" button_items="$cf_large_button">
-            <mt:Ignore> ボタンリスト（小） </mt:Ignore>
-            <mt:Include module="m-btn" button_items="$cf_small_button" is_small="1">
-          </mt:IfNestVar>
+            <mt:Ignore> 店舗情報詳細 </mt:Ignore>
+            <mt:IfNestVar name="cf_shop_info_json.items">
+              <dl class="storeInfoList">
+                <mt:Foreach name="cf_shop_info_json.items" as="item">
+                  <div class="storeInfoList_item">
+                    <dt class="storeInfoList_term"><span><mt:NestVar encode_html="1" name="item.data.heading" /></span></dt>
+                    <dd class="storeInfoList_desc"><mt:NestVar name="item.data.body" /></dd>
+                  </div>
+                </mt:Foreach>
+              </dl>
+              <mt:Ignore> ボタンリスト（大） </mt:Ignore>
+              <mt:Include module="m-btn" button_items="$cf_large_button">
+              <mt:Ignore> ボタンリスト（小） </mt:Ignore>
+              <mt:Include module="m-btn" button_items="$cf_small_button" is_small="1">
+            </mt:IfNestVar>
 
-
-          <mt:Ignore> 来店予約URL </mt:Ignore>
-          <mt:If tag="cf_reservation">
-            <div class="storeReservation">
-              <a href="<mt:cf_reservation encode_html="1" />" target="_blank">
-                <div class="storeReservation_inner">
-                  <p class="storeReservation_ja"><mt:EntryTitle encode_html="1" /></p>
-                  <mt:If tag="cf_english_title">
-                    <p class="storeReservation_en"><mt:cf_english_title encode_html="1" /></p>
-                  </mt:If>
-                  <p class="storeReservation_label e-btn01" data-btn-width="auto" data-btn-font="large">WEB来店予約</p>
-                </div>
-              </a>
-            </div>
-          </mt:If>
           </section>
 
-          <mt:Ignore> 店舗お知らせ一覧（お知らせ子サイトのカテゴリー名と店舗名が一緒の時に表示される。） </mt:Ignore>
-          <mt:SetVarBlock name="shop_title"><mt:EntryTitle /></mt:SetVarBlock>
-          <mt:SetVarBlock name="shop_title_regex" regex_replace="/^[\ \t\r\n]+/mg",""><mt:Var name="shop_title" strip_linefeeds="1" regex_replace="/[\ \t\r\n]+/mg",""></mt:SetVarBlock>
-          <mt:SetVarBlock name="shop_base_name"><mt:EntryBaseName /></mt:SetVarBlock>
-          <mt:Entries category="$shop_title_regex" blog_ids="$common_news_id" lastn="1">
-            <!--#include virtual="/news/assets/cmsinc/store/<mt:Var name="shop_base_name" />/news.html"-->
-          </mt:Entries>
-
-        <mt:If tag="cf_shop_free">
-          <div class="freeArea">
-            <div class="m-editorBody">
-              <mt:cf_shop_free />
-            </div>
-          </div>
-        </mt:If>
       </div>
       <div class="tabpanel is-hide" id="tabpanelMenu" role="tabpanel" tabindex="0" aria-labelledby="tabMenu">
         <section class="menu">
@@ -205,6 +223,12 @@ common_body_css_class=p-storeAndMenu
             <h2 class="e-hgroup01_ja">メニュー</h2>
             <p class="e-hgroup01_en">Menu</p>
           </hgroup>
+
+          <mt:Ignore> メニュー用注釈テキスト </mt:Ignore>
+          <mt:If tag="cf_menu_caution">
+            <div class="m-editorBody"><mt:cf_menu_caution /></div>
+          </mt:If>
+
           <section class="menuViking">
             <header class="menuVikingHeader">
               <div class="menuVikingHeader_inner">
