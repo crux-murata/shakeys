@@ -576,13 +576,117 @@
   }
 }
 /* ------------------------------------------------------------
-* 店舗情報
+* ニュース
 * ------------------------------------------------------------ */
 /* ----- 見出し ----- */
-.store > .e-hgroup01 {
+.news > .e-hgroup01 {
   margin-block-start: clamp(2.5rem, 1.0255rem + 4.5454vw, 3.75rem);
 }
 
+/* ----- WEB来店予約 ----- */
+.newsReservation {
+  margin-block-start: clamp(2.5rem, 1.7775rem + 2.2271vw, 3.75rem);
+}
+.newsReservation a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  font-weight: 900;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(178deg, #b10008 1.01%, #670005 98%);
+  border-radius: 20px;
+  color: #fff;
+  text-decoration: none;
+}
+.newsReservation a::before, .newsReservation a::after {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 13.75rem;
+  content: "";
+}
+.newsReservation a::before {
+  background: linear-gradient(180deg, #b10008 0%, #670005 100%);
+}
+.newsReservation a::after {
+  background: linear-gradient(180deg, #81010a 0%, #530105 100%);
+}
+.newsReservation a::after {
+  transition: opacity 0.5s ease-out;
+}
+.newsReservation a.is-hover::after {
+  opacity: 0;
+}
+
+.newsReservation_inner {
+  position: relative;
+  z-index: 1;
+  padding-block: 1.875rem;
+  padding-inline: 1.25rem;
+}
+.newsReservation_inner::before, .newsReservation_inner::after {
+  position: absolute;
+  inset-block-end: 0;
+  z-index: -1;
+  inline-size: clamp(9.6875rem, 1.1988rem + 26.1692vw, 24.375rem);
+  aspect-ratio: 78/31;
+  content: "";
+  background-size: 100% auto;
+}
+.newsReservation_inner::before {
+  inset-inline-start: 0;
+  background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_left.png.avif);
+}
+.is-no-avif .newsReservation_inner::before {
+  background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_left.png);
+}
+.newsReservation_inner::after {
+  inset-inline-end: 0;
+  background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_right.png.avif);
+}
+.is-no-avif .newsReservation_inner::after {
+  background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_right.png);
+}
+
+.newsReservation_ja {
+  font-size: clamp(1.125rem, 0.6826rem + 1.3636vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.newsReservation_en {
+  font-family: "Lexend", serif;
+  font-size: clamp(0.875rem, 0.7275rem + 0.4545vw, 1rem);
+  text-transform: uppercase;
+}
+
+.newsReservation_label.e-btn01 {
+  margin-block-start: 0.625rem;
+}
+
+@media (resolution >= 2dppx) {
+  .newsReservation_inner::before {
+    background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_left@2x.png.avif);
+  }
+  .is-no-avif .newsReservation_inner::before {
+    background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_left@2x.png);
+  }
+  .newsReservation_inner::after {
+    background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_right@2x.png.avif);
+  }
+  .is-no-avif .newsReservation_inner::after {
+    background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_right@2x.png);
+  }
+}
+@media (max-width: 32.4375rem) {
+  .newsReservation_inner::before, .newsReservation_inner::after {
+    display: none;
+  }
+}
+/* ------------------------------------------------------------
+* 店舗情報
+* ------------------------------------------------------------ */
 /* ----- 店舗詳細 ----- */
 .storeInfoList {
   padding-block: clamp(1.875rem, 0.7913rem + 3.3407vw, 3.75rem);
@@ -626,107 +730,6 @@
 @media (max-width: 32.4375rem) {
   .storeInfoList_item {
     grid-template-columns: none;
-  }
-}
-/* ----- WEB来店予約 ----- */
-.storeReservation {
-  margin-block-start: clamp(2.5rem, 1.7775rem + 2.2271vw, 3.75rem);
-}
-.storeReservation a {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  font-weight: 900;
-  color: #fff;
-  text-align: center;
-  background: linear-gradient(178deg, #b10008 1.01%, #670005 98%);
-  border-radius: 20px;
-  color: #fff;
-  text-decoration: none;
-}
-.storeReservation a::before, .storeReservation a::after {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline-start: 0;
-  inline-size: 100%;
-  block-size: 13.75rem;
-  content: "";
-}
-.storeReservation a::before {
-  background: linear-gradient(180deg, #b10008 0%, #670005 100%);
-}
-.storeReservation a::after {
-  background: linear-gradient(180deg, #81010a 0%, #530105 100%);
-}
-.storeReservation a::after {
-  transition: opacity 0.5s ease-out;
-}
-.storeReservation a.is-hover::after {
-  opacity: 0;
-}
-
-.storeReservation_inner {
-  position: relative;
-  z-index: 1;
-  padding-block: 1.875rem;
-  padding-inline: 1.25rem;
-}
-.storeReservation_inner::before, .storeReservation_inner::after {
-  position: absolute;
-  inset-block-end: 0;
-  z-index: -1;
-  inline-size: clamp(9.6875rem, 1.1988rem + 26.1692vw, 24.375rem);
-  aspect-ratio: 78/31;
-  content: "";
-  background-size: 100% auto;
-}
-.storeReservation_inner::before {
-  inset-inline-start: 0;
-  background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_left.png.avif);
-}
-.is-no-avif .storeReservation_inner::before {
-  background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_left.png);
-}
-.storeReservation_inner::after {
-  inset-inline-end: 0;
-  background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_right.png.avif);
-}
-.is-no-avif .storeReservation_inner::after {
-  background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_right.png);
-}
-
-.storeReservation_ja {
-  font-size: clamp(1.125rem, 0.6826rem + 1.3636vw, 1.5rem);
-  line-height: 1.4;
-}
-
-.storeReservation_en {
-  font-family: "Lexend", serif;
-  font-size: clamp(0.875rem, 0.7275rem + 0.4545vw, 1rem);
-  text-transform: uppercase;
-}
-
-.storeReservation_label.e-btn01 {
-  margin-block-start: 0.625rem;
-}
-
-@media (resolution >= 2dppx) {
-  .storeReservation_inner::before {
-    background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_left@2x.png.avif);
-  }
-  .is-no-avif .storeReservation_inner::before {
-    background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_left@2x.png);
-  }
-  .storeReservation_inner::after {
-    background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_right@2x.png.avif);
-  }
-  .is-no-avif .storeReservation_inner::after {
-    background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_right@2x.png);
-  }
-}
-@media (max-width: 32.4375rem) {
-  .storeReservation_inner::before, .storeReservation_inner::after {
-    display: none;
   }
 }
 /* ------------------------------------------------------------

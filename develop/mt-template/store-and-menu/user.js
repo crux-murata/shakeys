@@ -386,6 +386,7 @@
 
     mtapp.slideEditor('customfield_cf_shop_free');
     mtapp.slideEditor('customfield_cf_close_text');
+    mtapp.slideEditor('customfield_cf_menu_caution');
 
     /*
      * タブ切り替え
@@ -401,12 +402,12 @@
         {
           label: '店舗情報',
           selector:
-            '#mtapp-mf-customfield_cf_shop_info,#mtapp-mf-customfield_cf_large_button,#mtapp-mf-customfield_cf_small_button,#customfield_cf_reservation-field,#customfield_cf_shop_free-field'
+            '#customfield_cf_shop_free-field,#customfield_cf_reservation-field,#mtapp-mf-customfield_cf_shop_info,#mtapp-mf-customfield_cf_large_button,#mtapp-mf-customfield_cf_small_button'
         },
         {
           label: 'メニュー',
           selector:
-            '#mtapp-mf-customfield_cf_viking,#mtapp-mf-customfield_cf_large_menu_button,#mtapp-mf-customfield_cf_small_menu_button,#mtapp-mf-customfield_cf_menu,#mtapp-mf-customfield_cf_takeout,#customfield_cf_delivery_uber-field,#customfield_cf_delivery_demaecan-field,#customfield_cf_delivery_menu-field'
+            '#customfield_cf_menu_caution-field,#mtapp-mf-customfield_cf_viking,#mtapp-mf-customfield_cf_large_menu_button,#mtapp-mf-customfield_cf_small_menu_button,#mtapp-mf-customfield_cf_menu,#mtapp-mf-customfield_cf_takeout,#customfield_cf_delivery_uber-field,#customfield_cf_delivery_demaecan-field,#customfield_cf_delivery_menu-field'
         },
         {
           label: '閉店',

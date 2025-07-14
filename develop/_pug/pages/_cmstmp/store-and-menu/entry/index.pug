@@ -63,6 +63,107 @@ block contents
       div.l-container
         div.l-container_md
           div#tabpanelStore.tabpanel(role="tabpanel" tabindex="0" aria-labelledby="tabStore")
+
+
+            section.news
+              hgroup.e-hgroup01
+                h2.e-hgroup01_ja お知らせ
+                p.e-hgroup01_en Information
+
+              div.freeArea
+                div.m-editorBody
+                  h2 見出し2
+
+                  h3 見出し3
+
+                  h4 見出し4
+
+                  h5 見出し5
+
+                  h6 見出し6
+
+                  p 本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文
+                  p 本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文
+
+                  p #[strong 太字のテキスト]
+                  p #[em 斜体のテキスト]
+                  p #[span(style="text-decoration: underline;") 下線のテキスト]
+                  p #[s 取り消し線のテキスト]
+
+                  ul
+                    li 箇条書き
+                    li 箇条書き
+                    li 箇条書き
+
+                  ol
+                    li 番号付き箇条書き
+                    li 番号付き箇条書き
+                    li 番号付き箇条書き
+
+                  blockquote
+                    p 引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用
+                    p 引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用
+
+                  hr
+
+                  table
+                    thead
+                      tr
+                        th
+                        th 列見出し
+                        th 列見出し
+                    tbody
+                      tr
+                        th 行見出し
+                        td セル
+                        td セル
+                      tr
+                        th 行見出し
+                        td セル
+                        td セル
+
+              div.m-newsList_container
+                div.m-newsList.is-col04
+                  div.m-newsListItem_container
+                    article.m-newsListItem
+                      a(href="/_cmstmp/news/entry/")
+                        div.m-newsListItemThumb
+                          img(src="https://placehold.jp/300x200.png" alt="")
+                        div.m-newsListItem_body
+                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
+                          h3.m-newsListItem_heading 長い記事のタイトル長い記事のタイトル長い記事のタイトル長い記事のタイトル長い記事のタイトル長い記事のタイトル
+                  div.m-newsListItem_container
+                    article.m-newsListItem
+                      a(href="/_cmstmp/news/entry/")
+                        div.m-newsListItemThumb
+                          img(src="https://placehold.jp/300x1000.png" alt="")
+                        div.m-newsListItem_body
+                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
+                          h3.m-newsListItem_heading 縦長画像
+                  div.m-newsListItem_container
+                    article.m-newsListItem
+                      a(href="/_cmstmp/news/entry/")
+                        div.m-newsListItemThumb
+                          img(src="https://placehold.jp/1000x200.png" alt="")
+                        div.m-newsListItem_body
+                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
+                          h3.m-newsListItem_heading 横長画像
+                  div.m-newsListItem_container
+                    article.m-newsListItem
+                      a(href="/_cmstmp/news/entry/")
+                        div.m-newsListItemThumb
+                          img(src="https://placehold.jp/150x100.png" alt="")
+                        div.m-newsListItem_body
+                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
+                          h3.m-newsListItem_heading 縮小画像
+
+              div.newsReservation
+                a(href="dummy")
+                  div.newsReservation_inner
+                    p.newsReservation_ja ららぽーと名古屋みなとアクルス店
+                    p.newsReservation_en Lalaport Nagoyaminatoaquls
+                    p.newsReservation_label.e-btn01(data-btn-width="auto" data-btn-font="large") WEB来店予約
+
             section.store
               hgroup.e-hgroup01
                 h2.e-hgroup01_ja 店舗情報
@@ -102,109 +203,13 @@ block contents
                   li.btnList_item: a.e-btn02(href="dummy" data-btn-width="fluid"): span 汎用ボタン
                   li.btnList_item: a.e-btn02(href="dummy" data-btn-width="fluid"): span 汎用ボタン
 
-              div.storeReservation
-                a(href="dummy")
-                  div.storeReservation_inner
-                    p.storeReservation_ja ららぽーと名古屋みなとアクルス店
-                    p.storeReservation_en Lalaport Nagoyaminatoaquls
-                    p.storeReservation_label.e-btn01(data-btn-width="auto" data-btn-font="large") WEB来店予約
-
-            section.news
-              hgroup.e-hgroup01
-                h2.e-hgroup01_ja お知らせ
-                p.e-hgroup01_en Information
-              div.m-newsList_container
-                div.m-newsList.is-col04
-                  div.m-newsListItem_container
-                    article.m-newsListItem
-                      a(href="/_cmstmp/news/entry/")
-                        div.m-newsListItemThumb
-                          img(src="https://placehold.jp/300x200.png" alt="")
-                        div.m-newsListItem_body
-                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
-                          h3.m-newsListItem_heading 長い記事のタイトル長い記事のタイトル長い記事のタイトル長い記事のタイトル長い記事のタイトル長い記事のタイトル
-                  div.m-newsListItem_container
-                    article.m-newsListItem
-                      a(href="/_cmstmp/news/entry/")
-                        div.m-newsListItemThumb
-                          img(src="https://placehold.jp/300x1000.png" alt="")
-                        div.m-newsListItem_body
-                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
-                          h3.m-newsListItem_heading 縦長画像
-                  div.m-newsListItem_container
-                    article.m-newsListItem
-                      a(href="/_cmstmp/news/entry/")
-                        div.m-newsListItemThumb
-                          img(src="https://placehold.jp/1000x200.png" alt="")
-                        div.m-newsListItem_body
-                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
-                          h3.m-newsListItem_heading 横長画像
-                  div.m-newsListItem_container
-                    article.m-newsListItem
-                      a(href="/_cmstmp/news/entry/")
-                        div.m-newsListItemThumb
-                          img(src="https://placehold.jp/150x100.png" alt="")
-                        div.m-newsListItem_body
-                          p.m-newsListItem_date: time(datetime="2025-02-03") 2025年2月3日
-                          h3.m-newsListItem_heading 縮小画像
-
-            div.freeArea
-              div.m-editorBody
-                h2 見出し2
-
-                h3 見出し3
-
-                h4 見出し4
-
-                h5 見出し5
-
-                h6 見出し6
-
-                p 本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文
-                p 本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文本文
-
-                p #[strong 太字のテキスト]
-                p #[em 斜体のテキスト]
-                p #[span(style="text-decoration: underline;") 下線のテキスト]
-                p #[s 取り消し線のテキスト]
-
-                ul
-                  li 箇条書き
-                  li 箇条書き
-                  li 箇条書き
-
-                ol
-                  li 番号付き箇条書き
-                  li 番号付き箇条書き
-                  li 番号付き箇条書き
-
-                blockquote
-                  p 引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用
-                  p 引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用引用
-
-                hr
-
-                table
-                  thead
-                    tr
-                      th
-                      th 列見出し
-                      th 列見出し
-                  tbody
-                    tr
-                      th 行見出し
-                      td セル
-                      td セル
-                    tr
-                      th 行見出し
-                      td セル
-                      td セル
-
           div#tabpanelMenu.tabpanel.is-hide(role="tabpanel" tabindex="0" aria-labelledby="tabMenu")
             section.menu
               hgroup.e-hgroup01
                 h2.e-hgroup01_ja メニュー
                 p.e-hgroup01_en Menu
+              div.m-editorBody
+                p テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。
               section.menuViking
                 header.menuVikingHeader
                   div.menuVikingHeader_inner

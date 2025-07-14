@@ -6,13 +6,6 @@
 * 店舗情報
 * ------------------------------------------------------------ */
 
-/* ----- 見出し ----- */
-.store {
-  > .e-hgroup01 {
-    margin-block-start: f.clamp-vw(md, sm, v.$space60, v.$space40);
-  }
-}
-
 /* ----- 店舗詳細 ----- */
 .storeInfoList {
   padding-block: f.clamp-vw(lg, sm, v.$space60, v.$space30);
@@ -54,110 +47,5 @@
 @include m.mq(max, sm) {
   .storeInfoList_item {
     grid-template-columns: none;
-  }
-}
-
-/* ----- WEB来店予約 ----- */
-.storeReservation {
-  margin-block-start: f.clamp-vw(lg, sm, v.$space60, v.$space40);
-  a {
-    position: relative;
-    display: block;
-    overflow: hidden;
-    font-weight: 900;
-    color: #fff;
-    text-align: center;
-    background: linear-gradient(178deg, v.$main-color 1.01%, #670005 98%);
-    border-radius: v.$radius20;
-    @include m.reset-link(#fff);
-    &::before,
-    &::after {
-      position: absolute;
-      inset-block-end: 0;
-      inset-inline-start: 0;
-      inline-size: 100%;
-      block-size: f.rem(220px);
-      content: '';
-    }
-    &::before {
-      background: v.$gradient-hover;
-    }
-    &::after {
-      background: v.$gradient;
-      @include m.transition(opacity, 0.5s);
-    }
-    &.is-hover {
-      &::after {
-        opacity: 0;
-      }
-    }
-  }
-}
-.storeReservation_inner {
-  position: relative;
-  z-index: 1;
-  padding-block: f.rem(v.$space30);
-  padding-inline: f.rem(v.$space20);
-  &::before,
-  &::after {
-    position: absolute;
-    inset-block-end: 0;
-    z-index: -1;
-    inline-size: f.clamp-vw(lg, sm, 390px, 155px);
-    aspect-ratio: 78 / 31;
-    content: '';
-    background-size: 100% auto;
-  }
-  &::before {
-    inset-inline-start: 0;
-    @include m.avif-bg(
-      '/assets/img/store-and-menu/entry/deco_store_reservation_piza_left',
-      'png'
-    );
-  }
-  &::after {
-    inset-inline-end: 0;
-    @include m.avif-bg(
-      '/assets/img/store-and-menu/entry/deco_store_reservation_piza_right',
-      'png'
-    );
-  }
-}
-.storeReservation_ja {
-  font-size: f.clamp-vw(md, sm, v.$font-size24, v.$font-size18);
-  line-height: v.$line-height14;
-}
-.storeReservation_en {
-  font-family: v.$font-lexend;
-  font-size: f.clamp-vw(md, sm, v.$font-size16, v.$font-size14);
-  text-transform: uppercase;
-}
-.storeReservation_label {
-  &.e-btn01 {
-    margin-block-start: f.rem(v.$space10);
-  }
-}
-@include m.mq($retina: true) {
-  .storeReservation_inner {
-    &::before {
-      @include m.avif-bg(
-        '/assets/img/store-and-menu/entry/deco_store_reservation_piza_left@2x',
-        'png'
-      );
-    }
-    &::after {
-      @include m.avif-bg(
-        '/assets/img/store-and-menu/entry/deco_store_reservation_piza_right@2x',
-        'png'
-      );
-    }
-  }
-}
-@include m.mq(max, sm) {
-  .storeReservation_inner {
-    &::before,
-    &::after {
-      display: none;
-    }
   }
 }
