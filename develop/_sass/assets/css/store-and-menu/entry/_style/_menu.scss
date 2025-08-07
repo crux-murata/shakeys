@@ -9,7 +9,7 @@
 
 /* ----- 見出し ----- */
 .menu {
-  > .e-hgroup01 {
+  > .e-headingStyle01 {
     margin-block-start: f.clamp-vw(md, sm, v.$space60, v.$space40);
   }
 }
@@ -119,11 +119,8 @@
   background-color: v.$sub-color03;
   border-radius: v.$radius20;
 }
-.vikingListItem_hgroup {
+.vikingListItem_heading {
   padding: f.rem(v.$space10);
-  border-block: f.rem(4px) solid;
-}
-.vikingListItem_en {
   font-family: v.$font-lexend;
   font-size: f.clamp-vw(md, sm, v.$font-size46, v.$font-size34);
   color: v.$sub-color03;
@@ -132,9 +129,7 @@
     f.rem(-1px) f.rem(1px) 0 #fff,
     f.rem(-1px) f.rem(-1px) 0 #fff,
     f.rem(1px) f.rem(-1px) 0 #fff;
-}
-.vikingListItem_ja {
-  font-size: f.clamp-vw(md, sm, v.$font-size34, v.$font-size26);
+  border-block: f.rem(4px) solid #fff;
 }
 .vikingListItemHours {
   display: grid;
@@ -165,10 +160,6 @@
   color: v.$sub-color03;
   background-color: #fff;
   border-radius: v.$radius10;
-  em {
-    font-family: v.$font-lexend;
-    font-size: f.clamp-vw(md, sm, v.$font-size34, v.$font-size28);
-  }
 }
 .vikingListItem_body {
   display: flex;
@@ -247,7 +238,11 @@ $viking-colors: (
       .vikingListItem_header {
         background-color: $color;
       }
-      :is(.vikingListItem_en, .vikingListItem_limit, .vikingListItem_body) {
+      :is(
+        .vikingListItem_heading,
+        .vikingListItem_limit,
+        .vikingListItem_body
+      ) {
         color: $color;
       }
     }

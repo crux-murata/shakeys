@@ -125,7 +125,11 @@
     --color: #{v.$sub-color03};
   }
 }
-.section_point {
+.sectionHgroup {
+  font-weight: 900;
+  color: var(--color);
+}
+.sectionHgroup_point {
   inline-size: fit-content;
   padding-block: f.rem(v.$space5);
   padding-inline: f.rem(v.$space20);
@@ -137,15 +141,8 @@
   background-color: var(--color);
   border-radius: var(--border-radius-infinity);
 }
-.sectionHgroup {
+.sectionHgroup_heading {
   margin-block-start: f.rem(v.$space10);
-  font-weight: 900;
-  color: var(--color);
-}
-.sectionHgroup_en {
-  font-family: v.$font-lexend;
-}
-.sectionHgroup_ja {
   font-size: f.clamp-vw(md, sm, v.$font-size22, v.$font-size20);
 }
 .section_body {

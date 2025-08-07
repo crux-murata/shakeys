@@ -118,14 +118,14 @@
   opacity: 0.6;
 }
 
-.worldListItem_ja {
+.worldListItem_label {
   display: flex;
   -moz-column-gap: 0.3125rem;
   column-gap: 0.3125rem;
   align-items: baseline;
   color: #c9712c;
 }
-.worldListItem_ja::after {
+.worldListItem_label::after {
   content: '\e827';
   font-family: icons;
   font-style: normal;
@@ -137,20 +137,16 @@
   vertical-align: middle;
   speak: none;
 }
-.worldListItem_ja span {
+.worldListItem_label span {
   text-decoration: underline;
 }
-.worldListItem_ja span {
+.worldListItem_label span {
   transition: -webkit-text-decoration 0.2s ease-out;
   transition: text-decoration 0.2s ease-out;
   transition: text-decoration 0.2s ease-out, -webkit-text-decoration 0.2s ease-out;
 }
-.worldListItem_ja span:is(.is-hover .worldListItem_ja span) {
+.worldListItem_label span:is(.is-hover .worldListItem_label span) {
   text-decoration: none;
-}
-
-.worldListItem_en {
-  font-family: "Lexend", serif;
 }
 
 /* ------------------------------------------------------------

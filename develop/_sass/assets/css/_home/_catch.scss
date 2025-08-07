@@ -25,23 +25,16 @@
     @include m.avif-bg('/assets/img/common/deco_piza_02', 'png');
   }
 }
-:is(.catch_en, .catch_ja) {
+.catch_text {
   padding-inline: var(--page-gap);
-}
-.catch_en {
   font-family: v.$font-lexend;
   font-size: f.clamp-vw(lg, sm, v.$font-size60, v.$font-size28);
   line-height: v.$line-height14;
 }
-.catch_ja {
-  margin-block-start: f.rem(v.$space30);
-  font-size: f.clamp-vw(lg, sm, v.$font-size26, v.$font-size16);
-  line-height: v.$line-height16;
-}
 @include m.mq(min, sm, true) {
   .catch {
     &::before {
-      @include m.avif-bg('/assets/img/common/deco_piza_01@2x', 'png');
+      @include m.avif-bg('/assets/img/common/deco_piza_02@2x', 'png');
     }
   }
 }

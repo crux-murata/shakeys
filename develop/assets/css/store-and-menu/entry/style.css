@@ -214,7 +214,7 @@
 * メニュー
 * ------------------------------------------------------------ */
 /* ----- 見出し ----- */
-.menu > .e-hgroup01 {
+.menu > .e-headingStyle01 {
   margin-block-start: clamp(2.5rem, 1.0255rem + 4.5454vw, 3.75rem);
 }
 
@@ -337,20 +337,13 @@
   border-radius: 20px;
 }
 
-.vikingListItem_hgroup {
+.vikingListItem_heading {
   padding: 0.625rem;
-  border-block: 0.25rem solid;
-}
-
-.vikingListItem_en {
   font-family: "Lexend", serif;
   font-size: clamp(2.125rem, 1.2403rem + 2.7272vw, 2.875rem);
   color: #c9712c;
   text-shadow: 0.0625rem 0.0625rem 0 #fff, -0.0625rem 0.0625rem 0 #fff, -0.0625rem -0.0625rem 0 #fff, 0.0625rem -0.0625rem 0 #fff;
-}
-
-.vikingListItem_ja {
-  font-size: clamp(1.625rem, 1.0352rem + 1.8181vw, 2.125rem);
+  border-block: 0.25rem solid #fff;
 }
 
 .vikingListItemHours {
@@ -386,10 +379,6 @@
   color: #c9712c;
   background-color: #fff;
   border-radius: 10px;
-}
-.vikingListItem_limit em {
-  font-family: "Lexend", serif;
-  font-size: clamp(1.75rem, 1.3076rem + 1.3636vw, 2.125rem);
 }
 
 .vikingListItem_body {
@@ -468,14 +457,18 @@
 .vikingListItem.is-dinner .vikingListItem_header {
   background-color: #744c28;
 }
-.vikingListItem.is-dinner :is(.vikingListItem_en, .vikingListItem_limit, .vikingListItem_body) {
+.vikingListItem.is-dinner :is(.vikingListItem_heading,
+.vikingListItem_limit,
+.vikingListItem_body) {
   color: #744c28;
 }
 
 .vikingListItem.is-holiday .vikingListItem_header {
   background-color: #b10008;
 }
-.vikingListItem.is-holiday :is(.vikingListItem_en, .vikingListItem_limit, .vikingListItem_body) {
+.vikingListItem.is-holiday :is(.vikingListItem_heading,
+.vikingListItem_limit,
+.vikingListItem_body) {
   color: #b10008;
 }
 
@@ -579,7 +572,7 @@
 * ニュース
 * ------------------------------------------------------------ */
 /* ----- 見出し ----- */
-.news > .e-hgroup01 {
+.news > .e-headingStyle01 {
   margin-block-start: clamp(2.5rem, 1.0255rem + 4.5454vw, 3.75rem);
 }
 
@@ -650,15 +643,9 @@
   background-image: url(/assets/img/store-and-menu/entry/deco_store_reservation_piza_right.png);
 }
 
-.newsReservation_ja {
+.newsReservation_name {
   font-size: clamp(1.125rem, 0.6826rem + 1.3636vw, 1.5rem);
   line-height: 1.4;
-}
-
-.newsReservation_en {
-  font-family: "Lexend", serif;
-  font-size: clamp(0.875rem, 0.7275rem + 0.4545vw, 1rem);
-  text-transform: uppercase;
 }
 
 .newsReservation_label.e-btn01 {
@@ -760,7 +747,7 @@
   justify-content: center;
   min-block-size: 3.75rem;
   padding: 0.625rem;
-  font-size: clamp(1rem, 0.8525rem + 0.4545vw, 1.125rem);
+  font-size: clamp(1.125rem, 0.6826rem + 1.3636vw, 1.5rem);
   font-weight: 900;
   color: #b10008;
   text-align: center;
@@ -771,9 +758,6 @@
 }
 .tablist_btn {
   transition: color 0.2s ease-out, background-color 0.2s ease-out;
-}
-.tablist_btn span {
-  font-size: clamp(1.125rem, 0.6826rem + 1.3636vw, 1.5rem);
 }
 .tablist_btn:is([aria-selected=true], .is-hover) {
   color: #fff;
@@ -787,13 +771,18 @@
 /* ------------------------------------------------------------
 * タイトル
 * ------------------------------------------------------------ */
-.e-title_hgroup {
+.e-title {
+  margin-block-end: 0;
+  border-block-end: 0;
+}
+
+.e-title_text {
   position: relative;
   padding-inline-start: clamp(3.4375rem, 2.3538rem + 3.3407vw, 5.3125rem);
 }
-.e-title_hgroup::before {
+.e-title_text::before {
   position: absolute;
-  inset-block-start: 0;
+  inset-block-start: -0.3em;
   inset-inline-start: 0;
   inline-size: clamp(3.125rem, 2.0413rem + 3.3407vw, 5rem);
   aspect-ratio: 1/1;

@@ -1,34 +1,33 @@
 //- link要素のhreflang属性を挿入するmixin
   引数：
     path：
-      階層構造が同じ：pageUrl
-      階層構造が違う：パス情報をオブジェクトで指定
+      日本語ページのURL：pageUrl
   Pug：
     +hreflang(pageUrl)
-    +hreflang({
-      ja: '/hoge/',
-      en: '/en/hoge/'
-    })
   HTML：
-    <link rel="alternate" hreflang="ja" href="https://sample.com/hoge/">
-    <link rel="alternate" hreflang="en" href="https://sample.com/en/hoge/">
-    <link rel="alternate" hreflang="x-default" href="https://sample.com/hoge/">
+    <link rel="alternate" hreflang="en" href="https://en.shakeys.jp/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://cn.shakeys.jp/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://tw.shakeys.jp/">
+    <link rel="alternate" hreflang="ko" href="https://ko.shakeys.jp/">
+    <link rel="alternate" hreflang="x-default" href="https://www.shakeys.jp/">
 mixin hreflang(path)
   -
-    let jaHref = '';
-    let enHref = '';
-    //- 引数にオブジェクトを指定
-    if (typeof path === 'object' && variable !== null) {
-      jaHref = `${site.url}${path.ja}`;
-      enHref = `${site.url}${path.en}`;
-    }
-    //- 引数に pageUrl を指定
-    else {
-      const enDirName = 'en'
-      const pagePath = path.startsWith(`/${enDirName}/`) ? path.substring(3) : path;
-      jaHref = `${site.url}${pagePath}`;
-      enHref = `${site.url}/${enDirName}${pagePath}`;
-    }
-  link(rel="alternate" hreflang="ja" href=jaHref)
-  link(rel="alternate" hreflang="en" href=enHref)
+    const langList = ['en', 'cn', 'tw', 'ko']
+    const jaHref = `${site.url}${path}`;
+  each lang in langList
+    -
+      let hreflang;
+      switch (lang) {
+        case 'cn':
+          hreflang = 'zh-Hans';
+          break;
+        case 'tw':
+          hreflang = 'zh-Hant';
+          break;
+        default:
+          hreflang = lang;
+      }
+      const url = site.url.replace('www', lang);
+      const href = `${url}${path}`;
+    link(rel="alternate" hreflang=hreflang href=href)
   link(rel="alternate" hreflang="x-default" href=jaHref)

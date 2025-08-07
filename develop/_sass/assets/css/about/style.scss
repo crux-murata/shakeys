@@ -27,7 +27,7 @@
   background-color: #fff;
   border-radius: v.$radius20;
 }
-.secretItem_header {
+.secretItemHgroup {
   display: grid;
   grid-template-columns: auto 1fr;
   column-gap: f.rem(v.$space20);
@@ -35,7 +35,7 @@
   font-weight: 900;
   line-height: v.$line-height14;
 }
-.secretItem_num {
+.secretItemHgroup_num {
   display: flex;
   flex-direction: column-reverse;
   row-gap: f.rem(v.$space5);
@@ -53,12 +53,7 @@
     font-size: f.clamp-vw(md, sm, v.$font-size30, v.$font-size24);
   }
 }
-.secretItemHgroup_en {
-  font-family: v.$font-lexend;
-  font-size: f.clamp-vw(md, sm, v.$font-size18, v.$font-size16);
-  text-transform: uppercase;
-}
-.secretItemHgroup_ja {
+.secretItemHgroup_heading {
   font-size: f.clamp-vw(md, sm, v.$font-size28, v.$font-size22);
   color: v.$main-color;
 }

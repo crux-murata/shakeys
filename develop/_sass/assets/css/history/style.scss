@@ -115,7 +115,7 @@
     }
   }
 }
-.worldListItem_ja {
+.worldListItem_label {
   display: flex;
   column-gap: f.rem(v.$space5);
   align-items: baseline;
@@ -127,13 +127,10 @@
   span {
     text-decoration: underline;
     @include m.transition(text-decoration);
-    &:is(.is-hover .worldListItem_ja span) {
+    &:is(.is-hover .worldListItem_label span) {
       text-decoration: none;
     }
   }
-}
-.worldListItem_en {
-  font-family: v.$font-lexend;
 }
 
 /* ------------------------------------------------------------

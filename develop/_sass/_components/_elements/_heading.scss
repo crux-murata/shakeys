@@ -8,11 +8,14 @@
 
 /* 見出しグループ01
 * -------------------------------------------------- */
-.e-hgroup01 {
+.e-headingStyle01 {
+  position: relative;
+  z-index: 1;
   padding-block: f.clamp-vw(md, sm, v.$space15, v.$space10);
   padding-inline: f.rem(30px);
   margin-block: f.clamp-vw(lg, md, v.$space80, v.$space60)
     f.clamp-vw(md, sm, v.$space40, v.$space30);
+  font-size: f.clamp-vw(md, sm, v.$font-size26, v.$font-size20);
   font-weight: 900;
   line-height: v.$line-height14;
   color: v.$main-color;
@@ -34,41 +37,17 @@
     }
   }
 }
-:is(.e-hgroup01_ja, .e-hgroup01_en) {
-  position: relative;
-  z-index: 1;
-}
-.e-hgroup01_ja {
-  font-size: f.clamp-vw(md, sm, v.$font-size26, v.$font-size20);
-}
-.e-hgroup01_en {
-  font-family: v.$font-lexend;
-  font-size: f.clamp-vw(md, sm, v.$font-size18, v.$font-size16);
-  text-transform: uppercase;
-}
 @include m.mq(min, sm, true) {
-  .e-hgroup01 {
-    &::before {
-      @include m.avif-bg('/assets/img/common/deco_piza_02@2x', 'png');
+  .e-headingStyle01 {
+    &.is-deco {
+      &::before {
+        @include m.avif-bg('/assets/img/common/deco_piza_02@2x', 'png');
+      }
     }
   }
 }
-@include m.mq(min, sm) {
-  :is(.e-hgroup01_ja, .e-hgroup01_en) {
-    display: inline-block;
-  }
-  .e-hgroup01_ja {
-    margin-inline-end: f.rem(v.$space10);
-  }
-  .e-hgroup01_en {
-    vertical-align: text-bottom;
-  }
-}
 @include m.mq(max, sm) {
-  .e-hgroup01 {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  .e-headingStyle01 {
     text-align: center;
     &::before {
       display: none;
@@ -78,7 +57,7 @@
 
 /* 見出し01
 * -------------------------------------------------- */
-.e-headingStyle01 {
+.e-headingStyle02 {
   padding-block-end: f.rem(v.$space10);
   margin-block: f.rem(v.$space60) f.rem(v.$space40);
   font-size: f.clamp-vw(md, sm, v.$font-size24, v.$font-size20);

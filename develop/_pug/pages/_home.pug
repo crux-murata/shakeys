@@ -17,6 +17,8 @@ append setVar
   ---------------------------------------------------------
   ページ固有のlink要素の読み込み
   ---------------------------------------------------------
+append headAlternate
+  +hreflang(pageUrl)
 append headStylesheet
   link(rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide-core.min.css")
   link(rel="stylesheet" href=`${currentCssPath}home.css`)
@@ -84,8 +86,7 @@ block contents
         //#include virtual="/announcement/assets/cmsinc/home-announcement.html"
 
     div.catch
-      p.catch_en American type crispy pizza #[br.u-maxSmallHide]and fries Viking style!
-      p.catch_ja アメリカンタイプのクリスピーピザ ・ポテトをバイキング（食べ放題）スタイルで!!
+      p.catch_text American type crispy pizza #[br.u-maxSmallHide]and fries Viking style!
 
     if isCmsTemplate
       section.news
@@ -94,9 +95,7 @@ block contents
             +avifSource(sm, `${currentImgPath}deco_news_piza_sm.png`)
         div.l-container
           div.l-container_inner
-            hgroup.e-hgroup01
-              h2.e-hgroup01_ja お知らせ
-              p.e-hgroup01_en Information
+            h2.e-headingStyle01 お知らせ
             div.l-container_md
               div.m-newsList_container
                 div.m-newsList.is-col02
@@ -158,9 +157,7 @@ block contents
             +avifSource(sm, `${currentImgPath}deco_piza_store_sm.png`)
         div.l-container.is-max
           div.l-container_inner
-            hgroup.e-hgroup01
-              h2.e-hgroup01_ja 店舗一覧
-              p.e-hgroup01_en Store List
+            h2.e-headingStyle01 店舗一覧
             div.m-storeList
               article.m-storeListItem
                 a(href="/_cmstmp/store-and-menu/entry/")
@@ -219,23 +216,18 @@ block contents
     ul.linkList
       li.linkListItem
         a(href="/store-and-menu/")
-          div.linkListItem_inner
-            p.linkListItem_en Store and Menu Introduction
-            p.linkListItem_ja.e-btn01(data-btn-width="auto" data-btn-font="large") 店舗・メニュー紹介
+          div.linkListItem_label.e-btn01(data-btn-width="auto" data-btn-font="large") 店舗・メニュー紹介
       li.linkListItem
         a(href="/delivery/")
-          div.linkListItem_inner
-            p.linkListItem_en Takeout &amp; Delivery
-            p.linkListItem_ja.e-btn01(data-btn-width="auto" data-btn-font="large") テイクアウト＆デリバリー
+          div.linkListItem_label.e-btn01(data-btn-width="auto" data-btn-font="large") テイクアウト＆デリバリー
 
     div.about
       a(href="/about/")
         div.about_inner
           div.about_body
-            p.about_deco
+            div.about_deco
               +avif(`${currentImgPath}deco_about_ribon@2x.png`)
-            p.about_en ABOUT Shakey’s
-            p.about_ja.e-btn01(data-btn-width="auto" data-btn-font="large") シェーキーズのこと
+            div.about_label.e-btn01(data-btn-width="auto" data-btn-font="large") シェーキーズのこと
 
     div.l-container
       ul.bnrList

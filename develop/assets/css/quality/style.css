@@ -137,7 +137,12 @@
   --color: #c9712c;
 }
 
-.section_point {
+.sectionHgroup {
+  font-weight: 900;
+  color: var(--color);
+}
+
+.sectionHgroup_point {
   inline-size: -moz-fit-content;
   inline-size: fit-content;
   padding-block: 0.3125rem;
@@ -151,17 +156,8 @@
   border-radius: var(--border-radius-infinity);
 }
 
-.sectionHgroup {
+.sectionHgroup_heading {
   margin-block-start: 0.625rem;
-  font-weight: 900;
-  color: var(--color);
-}
-
-.sectionHgroup_en {
-  font-family: "Lexend", serif;
-}
-
-.sectionHgroup_ja {
   font-size: clamp(1.25rem, 1.1025rem + 0.4545vw, 1.375rem);
 }
 

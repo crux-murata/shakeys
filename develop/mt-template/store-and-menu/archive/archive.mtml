@@ -20,23 +20,20 @@ common_page_css=/assets/css/store-and-menu/common.css
 <mt:Include module="m-head" parent="1" />
 <mt:Include module="m-breadcrumbs" parent="1" />
 <main id="main">
-    <div class="e-title">
-        <hgroup class="e-title_hgroup">
-            <h1 class="e-title_ja">店舗・メニュー紹介：<mt:ArchiveTitle encode_html="1" /></h1>
-            <p class="e-title_en"><span>Store and menu introduction</span></p>
-        </hgroup>
+  <div class="e-title">
+    <h1 class="e-title_text">店舗・メニュー紹介：<mt:ArchiveTitle encode_html="1" /></h1>
+  </div>
+  <div class="l-container">
+    <div class="l-container_md">
+      <p class="lead">それぞれの店舗によりバイキングメニュー、料金が異なります。</p>
+      <!--#include virtual="/store-and-menu/assets/cmsinc/category.html"-->
+      <div class="m-storeList">
+        <mt:Entries compress="1" lastn="0" category="$category_label">
+            <mt:Include module="m-store-and-menu">
+        </mt:Entries>
+      </div>
     </div>
-    <div class="l-container">
-        <div class="l-container_md">
-            <p class="lead">それぞれの店舗によりバイキングメニュー、料金が異なります。</p>
-            <!--#include virtual="/store-and-menu/assets/cmsinc/category.html"-->
-            <div class="m-storeList">
-                <mt:Entries compress="1" lastn="0" category="$category_label">
-                    <mt:Include module="m-store-and-menu">
-                </mt:Entries>
-            </div>
-        </div>
-    </div>
+  </div>
 </main>
 <mt:Include module="m-footer" parent="1" />
 </mt:Unless>

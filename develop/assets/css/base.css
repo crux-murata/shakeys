@@ -1127,10 +1127,13 @@ body.is-menuHide .l-headerMenu {
  * ------------------------------------------------------------ */
 /* 見出しグループ01
 * -------------------------------------------------- */
-.e-hgroup01 {
+.e-headingStyle01 {
+  position: relative;
+  z-index: 1;
   padding-block: clamp(0.625rem, 0.2563rem + 1.1363vw, 0.9375rem);
   padding-inline: 1.875rem;
   margin-block: clamp(3.75rem, 1.1326rem + 4.3668vw, 5rem) clamp(1.875rem, 1.1377rem + 2.2727vw, 2.5rem);
+  font-size: clamp(1.25rem, 0.8076rem + 1.3636vw, 1.625rem);
   font-weight: 900;
   line-height: 1.4;
   color: #b10008;
@@ -1138,11 +1141,11 @@ body.is-menuHide .l-headerMenu {
   border: 0.25rem solid;
   border-radius: var(--border-radius-infinity);
 }
-.e-hgroup01.is-deco {
+.e-headingStyle01.is-deco {
   position: relative;
   margin-block-start: clamp(3.75rem, 1.5826rem + 6.6815vw, 7.5rem);
 }
-.e-hgroup01.is-deco::before {
+.e-headingStyle01.is-deco::before {
   position: absolute;
   inset-block-start: calc(clamp(3.125rem, 0.9576rem + 6.6815vw, 6.875rem) * -1);
   inset-inline-end: 0;
@@ -1152,58 +1155,29 @@ body.is-menuHide .l-headerMenu {
   background-size: 100% auto;
   background-image: url(/assets/img/common/deco_piza_02.png.avif);
 }
-.is-no-avif .e-hgroup01.is-deco::before {
+.is-no-avif .e-headingStyle01.is-deco::before {
   background-image: url(/assets/img/common/deco_piza_02.png);
 }
 
-:is(.e-hgroup01_ja, .e-hgroup01_en) {
-  position: relative;
-  z-index: 1;
-}
-
-.e-hgroup01_ja {
-  font-size: clamp(1.25rem, 0.8076rem + 1.3636vw, 1.625rem);
-}
-
-.e-hgroup01_en {
-  font-family: "Lexend", serif;
-  font-size: clamp(1rem, 0.8525rem + 0.4545vw, 1.125rem);
-  text-transform: uppercase;
-}
-
 @media (min-width: 32.4987rem) and (resolution >= 2dppx) {
-  .e-hgroup01::before {
+  .e-headingStyle01.is-deco::before {
     background-image: url(/assets/img/common/deco_piza_02@2x.png.avif);
   }
-  .is-no-avif .e-hgroup01::before {
+  .is-no-avif .e-headingStyle01.is-deco::before {
     background-image: url(/assets/img/common/deco_piza_02@2x.png);
   }
 }
-@media not all and (max-width: 32.4375rem) {
-  :is(.e-hgroup01_ja, .e-hgroup01_en) {
-    display: inline-block;
-  }
-  .e-hgroup01_ja {
-    margin-inline-end: 0.625rem;
-  }
-  .e-hgroup01_en {
-    vertical-align: text-bottom;
-  }
-}
 @media (max-width: 32.4375rem) {
-  .e-hgroup01 {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  .e-headingStyle01 {
     text-align: center;
   }
-  .e-hgroup01::before {
+  .e-headingStyle01::before {
     display: none;
   }
 }
 /* 見出し01
 * -------------------------------------------------- */
-.e-headingStyle01 {
+.e-headingStyle02 {
   padding-block-end: 0.625rem;
   margin-block: 3.75rem 2.5rem;
   font-size: clamp(1.25rem, 0.9551rem + 0.909vw, 1.5rem);
@@ -1248,31 +1222,20 @@ body.is-menuHide .l-headerMenu {
   padding-block: clamp(1.875rem, -0.3367rem + 6.8181vw, 3.75rem) clamp(1.25rem, -0.2245rem + 4.5454vw, 2.5rem);
   padding-inline: var(--page-gap);
   margin-block-end: 2.5rem;
-  font-weight: 900;
-  line-height: 1.4;
   border-block-end: 0.0625rem solid #c9c9c9;
 }
 
-.e-title_hgroup {
+.e-title_text {
   display: flex;
   flex-direction: column;
   row-gap: 0.3125rem;
   inline-size: 100%;
   max-inline-size: 75rem;
   margin-inline: auto;
-}
-
-.e-title_ja {
   font-size: clamp(1.375rem, 0.7248rem + 2.0044vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.4;
   color: #b10008;
-}
-
-.e-title_en {
-  font-family: "Lexend", serif;
-  font-size: clamp(0.875rem, 0.8027rem + 0.2227vw, 1rem);
-}
-.e-title_en span {
-  text-transform: uppercase;
 }
 
 /* ------------------------------------------------------------

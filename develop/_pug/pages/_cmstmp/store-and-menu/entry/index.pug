@@ -36,9 +36,7 @@ append headScript
 block contents
   main#main
     div.e-title
-      hgroup.e-title_hgroup
-        h1.e-title_ja ららぽーと名古屋みなとアクルス店
-        p.e-title_en: span Lalaport Nagoyaminatoaquls
+      h1.e-title_text ららぽーと名古屋みなとアクルス店
 
     div#js-heroSlider.heroSlider.splide
       div.splide__track
@@ -55,8 +53,8 @@ block contents
     div.js-tabContents.tab
       div.tablist(role="tablist")
         div.tablist_inner
-          button.tablist_btn#tabStore(type="button" role="tab" aria-selected="true" aria-controls="tabpanelStore") #[span 店舗情報]を見る
-          button.tablist_btn#tabMenu(type="button" role="tab" aria-selected="false" aria-controls="tabpanelMenu" tabindex="-1") #[span メニュー]を見る
+          button.tablist_btn#tabStore(type="button" role="tab" aria-selected="true" aria-controls="tabpanelStore") 店舗情報を見る
+          button.tablist_btn#tabMenu(type="button" role="tab" aria-selected="false" aria-controls="tabpanelMenu" tabindex="-1") メニューを見る
 
 
 
@@ -66,9 +64,7 @@ block contents
 
 
             section.news
-              hgroup.e-hgroup01
-                h2.e-hgroup01_ja お知らせ
-                p.e-hgroup01_en Information
+              h2.e-headingStyle01 お知らせ
 
               div.freeArea
                 div.m-editorBody
@@ -160,14 +156,11 @@ block contents
               div.newsReservation
                 a(href="dummy")
                   div.newsReservation_inner
-                    p.newsReservation_ja ららぽーと名古屋みなとアクルス店
-                    p.newsReservation_en Lalaport Nagoyaminatoaquls
+                    p.newsReservation_name ららぽーと名古屋みなとアクルス店
                     p.newsReservation_label.e-btn01(data-btn-width="auto" data-btn-font="large") WEB来店予約
 
             section.store
-              hgroup.e-hgroup01
-                h2.e-hgroup01_ja 店舗情報
-                p.e-hgroup01_en Store Information
+              h2.e-headingStyle01 店舗情報
               dl.storeInfoList
                 div.storeInfoList_item
                   dt.storeInfoList_term: span 住所
@@ -205,9 +198,7 @@ block contents
 
           div#tabpanelMenu.tabpanel.is-hide(role="tabpanel" tabindex="0" aria-labelledby="tabMenu")
             section.menu
-              hgroup.e-hgroup01
-                h2.e-hgroup01_ja メニュー
-                p.e-hgroup01_en Menu
+              h2.e-headingStyle01 メニュー
               div.m-editorBody
                 p テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。
               section.menuViking
@@ -221,13 +212,11 @@ block contents
                   section.vikingListItem.is-lunch
                     div.vikingListItem_inner
                       header.vikingListItem_header
-                        hgroup.vikingListItem_hgroup
-                          p.vikingListItem_en Lunch Viking
-                          h4.vikingListItem_ja ランチバイキング
+                        h4.vikingListItem_heading Lunch Viking
                         div.vikingListItemHours
                           p.vikingListItemHours_day 平日
                           p.vikingListItemHours_time #[em 11:00]〜#[em 15:00]
-                        p.vikingListItem_limit #[em 90]分制
+                        p.vikingListItem_limit 90分制
                       div.vikingListItem_body
                         dl.vikingListItemPrices
                           div.vikingListItemPrices_item
@@ -248,9 +237,7 @@ block contents
                   section.vikingListItem.is-dinner
                     div.vikingListItem_inner
                       header.vikingListItem_header
-                        hgroup.vikingListItem_hgroup
-                          p.vikingListItem_en Dinner Viking
-                          h4.vikingListItem_ja ディナーバイキング
+                        h4.vikingListItem_heading Dinner Viking
                         div.vikingListItemHours
                           p.vikingListItemHours_day 月～木曜日
                           p.vikingListItemHours_time #[em 15:00]〜#[em 21:30]
@@ -259,7 +246,7 @@ block contents
                           p.vikingListItemHours_day 金､祝前日
                           p.vikingListItemHours_time #[em 15:00]〜#[em 22:30]
                           p.vikingListItemHours_note （受付終了 22:00）
-                        p.vikingListItem_limit #[em 120]分制
+                        p.vikingListItem_limit 120分制
                       div.vikingListItem_body
                         dl.vikingListItemPrices
                           div.vikingListItemPrices_item
@@ -280,9 +267,7 @@ block contents
                   section.vikingListItem.is-holiday
                     div.vikingListItem_inner
                       header.vikingListItem_header
-                        hgroup.vikingListItem_hgroup
-                          p.vikingListItem_en Holiday Viking
-                          h4.vikingListItem_ja ホリデーバイキング
+                        p.vikingListItem_heading Holiday Viking
                         div.vikingListItemHours
                           p.vikingListItemHours_day 日､祝日
                           p.vikingListItemHours_time #[em 11:00]〜#[em 21:30]
@@ -291,7 +276,7 @@ block contents
                           p.vikingListItemHours_day 土
                           p.vikingListItemHours_time #[em 11:00]〜#[em 22:30]
                           p.vikingListItemHours_note （受付終了 22:00）
-                        p.vikingListItem_limit #[em 120]分制
+                        p.vikingListItem_limit 120分制
                       div.vikingListItem_body
                         dl.vikingListItemPrices
                           div.vikingListItemPrices_item
@@ -326,7 +311,7 @@ block contents
                     li.btnList_item: a.e-btn02(href="dummy" data-btn-width="fluid"): span 汎用ボタン
 
               section.mainMenu
-                h3.e-headingStyle01 代表的なメニュー
+                h3.e-headingStyle02 代表的なメニュー
                 div.mainMenuList_container
                   div.mainMenuList
                     section.mainMenuListItem
@@ -376,9 +361,7 @@ block contents
                       div.mainMenuListItem_pic: img(src="https://placehold.jp/600x600.jpg" alt="")
 
             section.takeout
-              hgroup.e-hgroup01
-                h2.e-hgroup01_ja テイクアウトで注文する
-                p.e-hgroup01_en Takeout
+              h2.e-headingStyle01 テイクアウトで注文する
               p 店頭での【テイクアウト】は全店対応しています。各店舗により各サービスへの対応、取扱商品や価格が異なる場合がございます。
               div.btnList_container
                 ul.btnList.is-col02
@@ -386,9 +369,7 @@ block contents
                   li.btnList_item: a.e-btn02(href="dummy.pdf" data-btn-width="fluid"): span テイクアウトメニューを見る
 
             section.delivery
-              hgroup.e-hgroup01
-                h2.e-hgroup01_ja デリバリーサービスで注文する
-                p.e-hgroup01_en Delivery Service
+              h2.e-headingStyle01 デリバリーサービスで注文する
               p ご自宅までお届けのデリバリー(外部業者)にも対応しています。各店舗により各サービスへの対応、取扱商品や価格が異なる場合がございます。#[br]ご注文は下記リンクからお進みください。
               ul.deliveryList
                 -

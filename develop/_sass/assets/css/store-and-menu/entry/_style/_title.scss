@@ -5,12 +5,16 @@
 /* ------------------------------------------------------------
 * タイトル
 * ------------------------------------------------------------ */
-.e-title_hgroup {
+.e-title {
+  margin-block-end: 0;
+  border-block-end: 0;
+}
+.e-title_text {
   position: relative;
   padding-inline-start: f.clamp-vw(lg, sm, 85px, 55px);
   &::before {
     position: absolute;
-    inset-block-start: 0;
+    inset-block-start: -0.3em;
     inset-inline-start: 0;
     inline-size: f.clamp-vw(lg, sm, 80px, 50px);
     aspect-ratio: 1 / 1;

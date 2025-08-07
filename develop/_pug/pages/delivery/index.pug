@@ -4,6 +4,8 @@ extends /_bases/_layout
   ---------------------------------------------------------
   ページ固有のlink要素の読み込み
   ---------------------------------------------------------
+append headAlternate
+  +hreflang(pageUrl)
 append headStylesheet
   link(rel="stylesheet" href=`${currentCssPath}style.css`)
 
@@ -14,9 +16,7 @@ append headStylesheet
 block contents
   main#main
     div.e-title
-      hgroup.e-title_hgroup
-        h1.e-title_ja #{meta[pageUrl].pageName}
-        p.e-title_en: span Takeout &amp; Delivery
+      h1.e-title_text #{meta[pageUrl].pageName}
 
     div.l-container
       div.l-container_md

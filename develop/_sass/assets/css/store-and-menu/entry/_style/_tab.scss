@@ -26,7 +26,7 @@
   justify-content: center;
   min-block-size: f.rem(60px);
   padding: f.rem(v.$space10);
-  font-size: f.clamp-vw(md, sm, v.$font-size18, v.$font-size16);
+  font-size: f.clamp-vw(md, sm, v.$font-size24, v.$font-size18);
   font-weight: 900;
   color: v.$main-color;
   text-align: center;
@@ -35,9 +35,6 @@
   border-inline: f.rem(6px) solid v.$main-color;
   border-radius: v.$radius20 v.$radius20 0 0;
   @include m.transition(color background-color);
-  span {
-    font-size: f.clamp-vw(md, sm, v.$font-size24, v.$font-size18);
-  }
   &:is([aria-selected='true'], .is-hover) {
     color: #fff;
     background-color: v.$main-color;

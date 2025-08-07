@@ -83,13 +83,7 @@
   padding-inline: var(--page-gap);
 }
 
-.about_en {
-  margin-block-start: calc(1.875rem * -1);
-  font-family: "Lexend", serif;
-  font-weight: 900;
-}
-
-.about_ja.e-btn01 {
+.about_label.e-btn01 {
   margin-block-start: 0.625rem;
 }
 
@@ -349,28 +343,19 @@
   background-image: url(/assets/img/common/deco_piza_02.png);
 }
 
-:is(.catch_en, .catch_ja) {
+.catch_text {
   padding-inline: var(--page-gap);
-}
-
-.catch_en {
   font-family: "Lexend", serif;
   font-size: clamp(1.75rem, 0.594rem + 3.5634vw, 3.75rem);
   line-height: 1.4;
 }
 
-.catch_ja {
-  margin-block-start: 1.875rem;
-  font-size: clamp(1rem, 0.6387rem + 1.1135vw, 1.625rem);
-  line-height: 1.6;
-}
-
 @media (min-width: 32.4987rem) and (resolution >= 2dppx) {
   .catch::before {
-    background-image: url(/assets/img/common/deco_piza_01@2x.png.avif);
+    background-image: url(/assets/img/common/deco_piza_02@2x.png.avif);
   }
   .is-no-avif .catch::before {
-    background-image: url(/assets/img/common/deco_piza_01@2x.png);
+    background-image: url(/assets/img/common/deco_piza_02@2x.png);
   }
 }
 /* ------------------------------------------------------------
@@ -532,30 +517,25 @@
 .linkListItem a::before {
   transition: opacity 0.2s ease-out;
 }
-.linkListItem a[href="/store-and-menu/"] {
+.linkListItem a[href$="/store-and-menu/"] {
   background-image: url(/assets/img/home/bg_link-list_store-and-menu_lg.jpg.avif);
 }
-.is-no-avif .linkListItem a[href="/store-and-menu/"] {
+.is-no-avif .linkListItem a[href$="/store-and-menu/"] {
   background-image: url(/assets/img/home/bg_link-list_store-and-menu_lg.jpg);
 }
-.linkListItem a[href="/delivery/"] {
+.linkListItem a[href$="/delivery/"] {
   background-image: url(/assets/img/home/bg_link-list_delivery_lg.jpg.avif);
 }
-.is-no-avif .linkListItem a[href="/delivery/"] {
+.is-no-avif .linkListItem a[href$="/delivery/"] {
   background-image: url(/assets/img/home/bg_link-list_delivery_lg.jpg);
 }
 .linkListItem a.is-hover::before {
   opacity: 0;
 }
-.linkListItem .linkListItem_inner {
+.linkListItem .linkListItem_label {
   position: relative;
 }
-.linkListItem .linkListItem_en {
-  font-family: "Lexend", serif;
-  font-size: clamp(1rem, 0.7051rem + 0.909vw, 1.25rem);
-  text-transform: uppercase;
-}
-.linkListItem .linkListItem_ja.e-btn01 {
+.linkListItem .linkListItem_label.e-btn01 {
   margin-block-start: 0.625rem;
 }
 

@@ -4,6 +4,8 @@ extends /_bases/_layout
   ---------------------------------------------------------
   ページ固有のlink要素の読み込み
   ---------------------------------------------------------
+append headAlternate
+  +hreflang(pageUrl)
 append headStylesheet
   link(rel="stylesheet" href=`${currentCssPath}style.css`)
 
@@ -14,9 +16,7 @@ append headStylesheet
 block contents
   main#main
     div.e-title
-      hgroup.e-title_hgroup
-        h1.e-title_ja #{meta[pageUrl].pageName}
-        p.e-title_en: span History
+      h1.e-title_text #{meta[pageUrl].pageName}
 
     div.l-container
       div.l-container_md
@@ -45,16 +45,12 @@ block contents
                     a(href="https://www.shakeys.com/" target="_blank")
                       div.worldListItem_flag
                         +avif(`${currentImgPath}fig_flag_united-states.png`)
-                      div.worldListItem_body
-                        p.worldListItem_ja #[span アメリカ合衆国]
-                        p.worldListItem_en United States
+                      div.worldListItem_label #[span アメリカ合衆国]
                   li.worldListItem
                     a(href="https://www.shakeyspizza.ph/" target="_blank")
                       div.worldListItem_flag
                         +avif(`${currentImgPath}fig_flag_philippines.png`)
-                      div.worldListItem_body
-                        p.worldListItem_ja #[span フィリピン]
-                        p.worldListItem_en Philippines
+                      div.worldListItem_label #[span フィリピン]
 
         section.year
           h2.year_heading 日本上陸#[span 1973]

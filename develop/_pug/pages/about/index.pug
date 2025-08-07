@@ -4,6 +4,8 @@ extends /_bases/_layout
   ---------------------------------------------------------
   ページ固有のlink要素の読み込み
   ---------------------------------------------------------
+append headAlternate
+  +hreflang(pageUrl)
 append headStylesheet
   link(rel="stylesheet" href=`${currentCssPath}style.css`)
 
@@ -14,9 +16,7 @@ append headStylesheet
 block contents
   main#main
     div.e-title
-      hgroup.e-title_hgroup
-        h1.e-title_ja #{meta[pageUrl].pageName}
-        p.e-title_en #[span ABOUT] Shakey’s
+      h1.e-title_text #{meta[pageUrl].pageName}
 
     div.l-container
       div.l-container_md
@@ -26,41 +26,33 @@ block contents
 
       section.secret
         div.l-container_md
-          hgroup.e-hgroup01.is-deco
-            h2.e-hgroup01_ja おいしさの秘密
-            p.e-hgroup01_en The secret of good taste
+          h2.e-headingStyle01.is-deco おいしさの秘密
 
         div.l-container_lg
           -
             const secretList = [
               {
-                en: 'Flour',
-                ja: 'ピザに最適な小麦粉',
+                heading: 'ピザに最適な小麦粉',
                 text: '厳選された小麦粉（フラワー）、生イースト、そして秘伝のスパイス。'
               },
               {
-                en: 'Sleep for 18 hours',
-                ja: '18時間も眠ります',
+                heading: '18時間も眠ります',
                 text: 'こねあがった生地の素（ドウ）は、4時間かけて発酵させます。その後、冷蔵庫で18時間じっくり寝かせて熟成させます。'
               },
               {
-                en: 'One by one,politely',
-                ja: '一枚一枚、ていねいに',
+                heading: '一枚一枚、ていねいに',
                 text: 'ピザのおいしさを決める一番のポイントが、一枚一枚の生地を作り出すローリング作業。厳しいトレーニングをマスターする必要があります。'
               },
               {
-                en: 'Original sauce',
-                ja: 'オリジナルソース',
+                heading: 'オリジナルソース',
                 text: 'トマトペーストとスパイスをミックスしたオリジナルピザソースとゴーダチーズが、生地の美味しさを引き立てます。'
               },
               {
-                en: 'Bake the pizza',
-                ja: '熱々！！キツネ色',
+                heading: '熱々！！キツネ色',
                 text: '丁寧にトッピングされたピザを、裏面がこんがりとキツネ色になるまで、熱々のオーブンで一枚一枚焼き上げます。'
               },
               {
-                en: 'Nice cut',
-                ja: 'ナイスカット',
+                heading: 'ナイスカット',
                 text: '直径30cmのピザを一気に切れる大きな包丁で、勢い良く切り分けます。これも大きなまな板（ピール）の上を滑らせて、お皿にナイスイン!'
               }
             ]
@@ -69,11 +61,9 @@ block contents
             section.secretItem
               div.l-container_md
                 div.secretItem_body
-                  header.secretItem_header
-                    p.secretItem_num point#[em #{num}]
-                    hgroup.secretItemHgroup
-                      p.secretItemHgroup_en #{item.en}
-                      h3.secretItemHgroup_ja #{item.ja}
+                  hgroup.secretItemHgroup
+                    p.secretItemHgroup_num point#[em #{num}]
+                    h3.secretItemHgroup_heading #{item.heading}
                   p.secretItem_text #{item.text}
               div.secretItem_pic
                 +avif(`${currentImgPath}pic_secret_0${num}@2x.png`)

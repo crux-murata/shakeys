@@ -185,12 +185,6 @@
           description: '',
           data: ''
         },
-        heading_ja: {
-          type: 'text',
-          label: '日本語見出し',
-          description: '',
-          data: ''
-        },
         datetype: {
           type: 'text',
           label: '曜日タイプ',
@@ -265,13 +259,6 @@
               label: '',
               description: '',
               fields: ['heading_en']
-            },
-            {
-              col: 12,
-              class: '',
-              label: '',
-              description: '',
-              fields: ['heading_ja']
             },
             {
               col: 12,
@@ -397,7 +384,7 @@
         {
           label: '基本情報',
           selector:
-            '#customfield_cf_shop_img-field,#mtapp-mf-customfield_cf_slide,#customfield_cf_english_title-field'
+            '#customfield_cf_shop_img-field,#mtapp-mf-customfield_cf_slide'
         },
         {
           label: '店舗情報',

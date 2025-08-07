@@ -87,12 +87,7 @@ common_body_css_class=p-storeAndMenu
 <mt:Include module="m-breadcrumbs" parent="1" />
 <main id="main">
   <div class="e-title">
-    <hgroup class="e-title_hgroup">
-      <h1 class="e-title_ja"><mt:EntryTitle encode_html="1" /></h1>
-      <mt:If tag="cf_english_title">
-        <p class="e-title_en"><span><mt:cf_english_title encode_html="1" /></span></p>
-      </mt:If>
-    </hgroup>
+    <h1 class="e-title_text"><mt:EntryTitle encode_html="1" /></h1>
   </div>
 
 <mt:Ignore> 閉店店舗 </mt:Ignore>
@@ -146,10 +141,7 @@ common_body_css_class=p-storeAndMenu
         <div class="tabpanel" id="tabpanelStore" role="tabpanel" tabindex="0" aria-labelledby="tabStore">
 
           <section class="news">
-            <hgroup class="e-hgroup01">
-              <h2 class="e-hgroup01_ja">お知らせ</h2>
-              <p class="e-hgroup01_en">Information</p>
-            </hgroup>
+            <h2 class="e-headingStyle01">お知らせ</h2>
             <mt:If tag="cf_shop_free">
               <div class="freeArea">
                 <div class="m-editorBody">
@@ -180,10 +172,7 @@ common_body_css_class=p-storeAndMenu
               <div class="newsReservation">
                 <a href="<mt:cf_reservation encode_html="1" />" target="_blank">
                   <div class="newsReservation_inner">
-                    <p class="newsReservation_ja"><mt:EntryTitle encode_html="1" /></p>
-                    <mt:If tag="cf_english_title">
-                      <p class="newsReservation_en"><mt:cf_english_title encode_html="1" /></p>
-                    </mt:If>
+                    <p class="newsReservation_name"><mt:EntryTitle encode_html="1" /></p>
                     <p class="newsReservation_label e-btn01" data-btn-width="auto" data-btn-font="large">WEB来店予約</p>
                   </div>
                 </a>
@@ -193,11 +182,7 @@ common_body_css_class=p-storeAndMenu
           </section>
 
           <section class="store">
-            <hgroup class="e-hgroup01">
-              <h2 class="e-hgroup01_ja">店舗情報</h2>
-              <p class="e-hgroup01_en">Store Information</p>
-            </hgroup>
-
+            <h2 class="e-headingStyle01">店舗情報</h2>
             <mt:Ignore> 店舗情報詳細 </mt:Ignore>
             <mt:IfNestVar name="cf_shop_info_json.items">
               <dl class="storeInfoList">
@@ -219,11 +204,7 @@ common_body_css_class=p-storeAndMenu
       </div>
       <div class="tabpanel is-hide" id="tabpanelMenu" role="tabpanel" tabindex="0" aria-labelledby="tabMenu">
         <section class="menu">
-          <hgroup class="e-hgroup01">
-            <h2 class="e-hgroup01_ja">メニュー</h2>
-            <p class="e-hgroup01_en">Menu</p>
-          </hgroup>
-
+          <h2 class="e-headingStyle01">メニュー</h2>
           <mt:Ignore> メニュー用注釈テキスト </mt:Ignore>
           <mt:If tag="cf_menu_caution">
             <div class="m-editorBody"><mt:cf_menu_caution /></div>
@@ -244,12 +225,11 @@ common_body_css_class=p-storeAndMenu
               <section class="vikingListItem is-<mt:NestVar encode_html="1" name="item.data.heading_en" lower_case="1" regex_replace="/\s.*$/","">">
                 <div class="vikingListItem_inner">
                   <header class="vikingListItem_header">
-                    <hgroup class="vikingListItem_hgroup">
-                      <mt:IfNestVar name="item.data.heading_en"><p class="vikingListItem_en"><mt:NestVar encode_html="1" name="item.data.heading_en"></p></mt:IfNestVar>
-                      <mt:IfNestVar name="item.data.heading_ja"><h4 class="vikingListItem_ja"><mt:NestVar encode_html="1" name="item.data.heading_ja"></h4></mt:IfNestVar>
-                    </hgroup>
 
-                  <mt:Ignore> 営業時間 </mt:Ignore>
+                    <mt:Ignore> 英語見出し </mt:Ignore>
+                    <mt:IfNestVar name="item.data.heading_en"><h4 class="vikingListItem_heading"><mt:NestVar encode_html="1" name="item.data.heading_en"></h4></mt:IfNestVar>
+
+                    <mt:Ignore> 営業時間 </mt:Ignore>
                   <mt:Foreach name="item.data.time_table" as="time_table">
                     <div class="vikingListItemHours">
                       <mt:IfNestVar name="time_table.datetype">
@@ -265,7 +245,7 @@ common_body_css_class=p-storeAndMenu
                   </mt:Foreach>
                     <mt:Ignore> ○○分制 </mt:Ignore>
                     <mt:IfNestVar name="item.data.timelimit">
-                      <p class="vikingListItem_limit"><em><mt:NestVar encode_html="1" name="item.data.timelimit"></em>分制</p>
+                      <p class="vikingListItem_limit"><mt:NestVar encode_html="1" name="item.data.timelimit">分制</p>
                     </mt:IfNestVar>
                   </header>
                   <div class="vikingListItem_body">
@@ -307,7 +287,7 @@ common_body_css_class=p-storeAndMenu
         <mt:Ignore> メニュー </mt:Ignore>
         <mt:IfNestVar name="cf_menu_json.items">
           <section class="mainMenu">
-            <h3 class="e-headingStyle01">代表的なメニュー</h3>
+            <h3 class="e-headingStyle02">代表的なメニュー</h3>
             <div class="mainMenuList_container">
               <div class="mainMenuList">
                 <mt:Foreach name="cf_menu_json.items" as="item">
@@ -333,10 +313,7 @@ common_body_css_class=p-storeAndMenu
         <mt:Ignore> テイクアウト </mt:Ignore>
       <mt:IfNestVar name="cf_takeout_json.items">
         <section class="takeout">
-          <hgroup class="e-hgroup01">
-            <h2 class="e-hgroup01_ja">テイクアウトで注文する</h2>
-            <p class="e-hgroup01_en">Takeout</p>
-          </hgroup>
+          <h2 class="e-headingStyle01">テイクアウトで注文する</h2>
           <p>店頭での【テイクアウト】は全店対応しています。各店舗により各サービスへの対応、取扱商品や価格が異なる場合がございます。</p>
         <mt:Include module="m-btn" button_items="$cf_takeout" >
         </section>
@@ -346,10 +323,7 @@ common_body_css_class=p-storeAndMenu
       <mt:SetVarBlock name="delivery_flag" strip_linefeeds="1"><mt:cf_delivery_uber /><mt:cf_delivery_demaecan /><mt:cf_delivery_menu /></mt:SetVarBlock>
       <mt:If name="delivery_flag">
         <section class="delivery">
-          <hgroup class="e-hgroup01">
-            <h2 class="e-hgroup01_ja">デリバリーサービスで注文する</h2>
-            <p class="e-hgroup01_en">Delivery Service</p>
-          </hgroup>
+          <h2 class="e-headingStyle01">デリバリーサービスで注文する</h2>
           <p>ご自宅までお届けのデリバリー(外部業者)にも対応しています。各店舗により各サービスへの対応、取扱商品や価格が異なる場合がございます。<br>ご注文は下記リンクからお進みください。</p>
           <ul class="deliveryList">
             <mt:If tag="cf_delivery_uber">

@@ -74,12 +74,7 @@
   z-index: 1;
   padding-inline: var(--page-gap);
 }
-.about_en {
-  margin-block-start: calc(f.rem(v.$space30) * -1);
-  font-family: v.$font-lexend;
-  font-weight: 900;
-}
-.about_ja {
+.about_label {
   &.e-btn01 {
     margin-block-start: f.rem(v.$space10);
   }

@@ -8,7 +8,7 @@
 
 /* ----- 見出し ----- */
 .news {
-  > .e-hgroup01 {
+  > .e-headingStyle01 {
     margin-block-start: f.clamp-vw(md, sm, v.$space60, v.$space40);
   }
 }
@@ -79,14 +79,9 @@
     );
   }
 }
-.newsReservation_ja {
+.newsReservation_name {
   font-size: f.clamp-vw(md, sm, v.$font-size24, v.$font-size18);
   line-height: v.$line-height14;
-}
-.newsReservation_en {
-  font-family: v.$font-lexend;
-  font-size: f.clamp-vw(md, sm, v.$font-size16, v.$font-size14);
-  text-transform: uppercase;
 }
 .newsReservation_label {
   &.e-btn01 {
