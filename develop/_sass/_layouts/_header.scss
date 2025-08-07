@@ -15,6 +15,17 @@
   background-color: #372217;
   background-size: 600px 400px;
   @include m.avif-bg('/assets/img/common/bg_wood');
+  body.is-menuShow & {
+    &::before {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      content: '';
+      background-color: rgb(0 0 0 / 0.7);
+    }
+  }
 }
 @include m.mq(min, sm, true) {
   .l-header {
@@ -91,191 +102,70 @@
       inline-size: f.clamp-vw(md, sm, 130px, 100px);
     }
   }
-  body.is-menuShow & {
-    display: none;
-  }
 }
 
-/* ハンバーガーメニューボタン
+/* ボタン
  * -------------------------------------------------- */
-.l-headerBurger {
+.l-headerLang {
   margin-inline-start: auto;
 }
-.l-headerBurger_btn {
+.l-header_btn {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   inline-size: var(--header-height);
   block-size: 100%;
-  font-family: v.$font-lexend;
-  font-size: f.clamp-vw(md, sm, v.$font-size12, v.$font-size10);
-  font-weight: 900;
   color: #fff;
-  text-transform: uppercase;
   @include m.transition(color);
   &::before {
-    font-size: f.clamp-vw(md, sm, v.$font-size48, v.$font-size34);
     line-height: 1;
-    content: f.ico(menu);
     @include m.iconfont-reset;
   }
-  &.is-hover {
-    color: v.$main-color;
+  span {
+    font-family: v.$font-lexend;
+    font-size: f.clamp-vw(md, sm, v.$font-size12, v.$font-size10);
+    font-weight: 900;
+    text-transform: uppercase;
   }
-  body.is-menuShow & {
+  &:is(.l-headerLang .l-header_btn) {
+    row-gap: f.rem(4px);
+    padding-block-start: f.rem(2px);
     &::before {
+      font-size: f.clamp-vw(md, sm, v.$font-size42, v.$font-size28);
+      content: f.ico(language);
+    }
+  }
+  &:is(.l-headerMenu .l-header_btn) {
+    &::before {
+      font-size: f.clamp-vw(md, sm, v.$font-size48, v.$font-size34);
+      content: f.ico(menu);
+    }
+  }
+  &:is(
+      .l-headerLang .l-header_btn[aria-expanded='true'],
+      .l-headerMenu .l-header_btn[aria-expanded='true']
+    ) {
+    row-gap: 0;
+    padding-block-start: 0;
+    &::before {
+      font-size: f.clamp-vw(md, sm, v.$font-size48, v.$font-size34);
       content: f.ico(close);
     }
   }
-}
-
-/* メニュー
- * -------------------------------------------------- */
-.l-headerMenu {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  z-index: list.index(v.$z-index, header) + 1;
-  z-index: -1;
-  inline-size: 100%;
-  block-size: 100%;
-  overflow: hidden;
-  color: #fff;
-  background-color: #372217;
-  background-size: 600px 400px;
-  animation-name: menu-hide;
-  animation-duration: 0s;
-  animation-fill-mode: forwards;
-  @include m.avif-bg('/assets/img/common/bg_wood');
-  &::before {
-    position: absolute;
-    inset-block-end: 0;
-    inset-inline-start: 50%;
-    z-index: -1;
-    block-size: f.clamp-vw(lg, sm, 370px, 170px);
-    aspect-ratio: 150 / 37;
-    content: '';
-    background-size: 100% auto;
-    translate: -50% 0;
-    @include m.avif-bg('/assets/img/common/bg_menu_lg', 'png');
-  }
-  body.is-menuShow & {
-    animation-name: menu-show;
-    animation-duration: 0.5s;
-    animation-timing-function: v.$ease-in-out-cubic;
-    animation-fill-mode: forwards;
-  }
-  body.is-menuHide & {
-    animation-name: menu-hide;
-    animation-duration: 0.5s;
-    animation-timing-function: v.$ease-out-quint;
-    animation-fill-mode: forwards;
-  }
-}
-@keyframes menu-show {
-  0% {
-    visibility: hidden;
-    opacity: 0;
-  }
-  100% {
-    visibility: visible;
-    opacity: 1;
-  }
-}
-@keyframes menu-hide {
-  0% {
-    visibility: visible;
-    opacity: 1;
-  }
-  100% {
-    visibility: hidden;
-    opacity: 0;
-  }
-}
-@include m.mq(min, sm, true) {
-  .l-headerMenu {
-    @include m.avif-bg('/assets/img/common/bg_wood@2x');
-    &::before {
-      @include m.avif-bg('/assets/img/common/bg_menu_lg@2x', 'png');
+  &:is(body.is-menuShow .l-header_btn[aria-expanded='false']) {
+    &::after {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      content: '';
+      background-color: rgb(0 0 0 / 0.7);
     }
   }
-}
-@include m.mq(max, sm) {
-  .l-headerMenu {
-    @include m.avif-bg('/assets/img/common/bg_wood');
-    &::before {
-      @include m.avif-bg('/assets/img/common/bg_menu_sm', 'png');
-    }
-  }
-}
-.l-headerMenu_inner {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  inline-size: 100%;
-  max-inline-size: f.rem(v.$contents-width-lg);
-  block-size: 100%;
-  padding-block: var(--header-height);
-  padding-inline: var(--page-gap);
-  margin-inline: auto;
-  overflow-y: auto;
-  text-align: center;
-}
-.l-headerMenu_logo {
-  inline-size: f.clamp-vw(lg, sm, 140px, 100px);
-  margin-block-start: f.clamp-vw(md, sm, 180px, 130px);
-}
-.l-headerMenu_text {
-  margin-block-start: f.rem(v.$space15);
-  font-family: v.$font-lexend;
-  font-weight: 900;
-}
-.l-headerMenuNavList {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  padding-block: f.rem(v.$space10);
-  padding-inline: f.rem(v.$space40);
-  margin-block-start: f.rem(v.$space30);
-  background-color: v.$main-color;
-  border-radius: var(--border-radius-infinity);
-}
-.l-headerMenuNavList_item {
-  a {
-    display: block;
-    padding-block: f.rem(v.$space5);
-    padding-inline: f.rem(v.$space10);
-    font-weight: 900;
-    @include m.reset-link(#fff);
-    span {
-      display: inline-block;
-      padding-block: f.rem(v.$space5);
-      padding-inline: f.rem(v.$space20);
-      border: f.rem(2px) solid transparent;
-      border-radius: var(--border-radius-infinity);
-      @include m.transition(background-color border-color);
-    }
-    &:is(.is-hover, .is-current, .is-parents) {
-      span {
-        background-color: v.$sub-color03;
-        border-color: #fff;
-      }
-    }
-    &:focus-visible {
-      outline-color: v.$sub-color03;
-    }
-  }
-}
-@include m.mq(max, 700px) {
-  .l-headerMenuNav {
-    inline-size: 100%;
-    max-inline-size: f.rem(600px);
-  }
-  .l-headerMenuNavList {
-    flex-direction: column;
-    padding-inline: 0;
-    border-radius: f.rem(v.$radius20);
+  &.is-hover {
+    color: v.$main-color;
   }
 }

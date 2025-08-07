@@ -186,7 +186,7 @@ class AddTapClass {
   constructor() {
     this.event = {
       enter: window.ontouchstart === null ? 'touchstart' : 'mouseover',
-      leave: window.ontouchend === null ? 'touchend' : 'mouseout'
+      leave: window.ontouchend === null ? ['touchend', 'touchcancel'] : ['mouseout']
     };
     this.target = 'a, button, summary, .js-hover';
   }
@@ -201,10 +201,12 @@ class AddTapClass {
     });
   }
   addLeaveEvent() {
-    (0, _delegateEvent.default)(document, this.event.leave, this.target, (e, el) => {
-      if (el.contains(e.relatedTarget)) return;
-      el.classList.remove('is-hover');
-    });
+    for (const event of this.event.leave) {
+      (0, _delegateEvent.default)(document, event, this.target, (e, el) => {
+        if (el.contains(e.relatedTarget)) return;
+        el.classList.remove('is-hover');
+      });
+    }
   }
 }
 const addTapClass = new AddTapClass();
@@ -471,14 +473,18 @@ var _ariaHidden = require("aria-hidden");
 var _focusTrap = require("focus-trap");
 var _bodyScrollLock = require("body-scroll-lock");
 /*
- * タブレット・スマホのメニュー
+ * メインメニュー、言語変更メニュー
  */
 
 class Menu {
   constructor() {
     this.body = document.body;
     this.menu = document.getElementById('js-menu');
-    this.menuBtn = document.getElementById('js-burgerBtn');
+    this.menuBtns = document.querySelectorAll('.js-menuBtn');
+    this.menuType = null;
+    this.menuBtn = null;
+    this.menuBtnLabel = null;
+    this.menuBody = null;
     this.animationProperty = 'animationend'; // or transitionend
     this.showClass = 'is-menuShow';
     this.hideClass = 'is-menuHide';
@@ -488,68 +494,70 @@ class Menu {
     this.init();
   }
   init() {
-    this.attachClickEventMenuBtn();
-  }
-
-  // 開く
-  showMenu() {
-    if (!this.isAnimating) {
-      this.isAnimating = true;
-      this.body.classList.remove(this.hideClass);
-      this.body.classList.add(this.showClass);
-      this.menuBtn.setAttribute('aria-label', 'メニューを閉じる');
-      this.menuBtn.setAttribute('aria-expanded', 'true');
-      this.menuBtn.textContent = 'Close';
-      (0, _bodyScrollLock.disableBodyScroll)(this.menu, {
-        reserveScrollBarGap: true
-      });
-      this.menu.addEventListener(this.animationProperty, () => {
-        this.isAnimating = false;
-        this.trap = (0, _focusTrap.createFocusTrap)([this.menuBtn.parentNode, this.menu], {
-          // Esc キーを押したときに無効化する
-          escapeDeactivates: () => {
-            this.hideMenu();
-          },
-          // 無効化したときにフォーカスを元の要素に戻す
-          returnFocusOnDeactivate: true
-        });
-        this.trap.activate();
-        this.undoAriaHidden = (0, _ariaHidden.inertOthers)([this.menu, this.menuBtn]);
-      }, {
-        once: true
-      });
-    }
-  }
-
-  // 閉じる
-  hideMenu() {
-    if (!this.isAnimating) {
-      this.isAnimating = true;
-      this.body.classList.remove(this.showClass);
-      this.body.classList.add(this.hideClass);
-      this.menuBtn.setAttribute('aria-label', 'メニューを開く');
-      this.menuBtn.setAttribute('aria-expanded', 'false');
-      this.menuBtn.textContent = 'Menu';
-      (0, _bodyScrollLock.enableBodyScroll)(this.menu);
-      this.menu.addEventListener(this.animationProperty, () => {
-        this.isAnimating = false;
-        this.undoAriaHidden();
-        this.trap.deactivate();
-      }, {
-        once: true
-      });
-    }
-  }
-
-  // メニューボタンをクリック
-  attachClickEventMenuBtn() {
-    this.menuBtn.addEventListener('click', () => {
-      if (this.body.classList.contains(this.showClass)) {
-        this.hideMenu();
-      } else {
-        this.showMenu();
-      }
+    this.menuBtns.forEach(btn => {
+      btn.addEventListener('click', () => this.toggleMenu(btn));
     });
+  }
+  toggleMenu(btn) {
+    this.setupMenuElements(btn);
+    if (this.body.classList.contains(this.showClass)) {
+      this.closeMenu();
+    } else {
+      this.showMenu();
+    }
+  }
+  setupMenuElements(btn) {
+    this.menuBtn = btn;
+    this.menuType = btn.dataset.menuType;
+    this.menuBtnLabel = btn.querySelector('span');
+    this.menuBody = this.menu.querySelector(`.l-menuBody.is-${this.menuType}`);
+  }
+  showMenu() {
+    if (this.isAnimating) return;
+    this.isAnimating = true;
+    this.updateMenuState(true);
+    (0, _bodyScrollLock.disableBodyScroll)(this.menu, {
+      reserveScrollBarGap: true
+    });
+    this.menu.addEventListener(this.animationProperty, () => {
+      this.isAnimating = false;
+      this.trap = (0, _focusTrap.createFocusTrap)([this.menu, this.menuBtn.parentNode], {
+        // Esc キーを押したときに無効化する
+        escapeDeactivates: () => {
+          this.closeMenu();
+        },
+        // 無効化したときにフォーカスを元の要素に戻す
+        returnFocusOnDeactivate: true
+      });
+      this.trap.activate();
+      this.undoAriaHidden = (0, _ariaHidden.inertOthers)([this.menu, this.menuBtn.parentNode]);
+    }, {
+      once: true
+    });
+  }
+  closeMenu() {
+    if (this.isAnimating) return;
+    this.isAnimating = true;
+    this.updateMenuState(false);
+    (0, _bodyScrollLock.enableBodyScroll)(this.menu);
+    this.menu.addEventListener(this.animationProperty, () => {
+      this.isAnimating = false;
+      this.undoAriaHidden();
+      this.trap.deactivate();
+    }, {
+      once: true
+    });
+  }
+  updateMenuState(isOpen) {
+    this.body.classList.toggle(this.showClass, isOpen);
+    this.body.classList.toggle(this.closeClass, !isOpen);
+    this.menuBtn.setAttribute('aria-expanded', String(isOpen));
+    this.menuBody.style.display = isOpen ? 'block' : 'none';
+    if (isOpen) {
+      this.menuBtnLabel.textContent = 'Close';
+    } else {
+      this.menuBtnLabel.textContent = this.menuType === 'lang' ? 'Language' : 'Menu';
+    }
   }
 }
 const menu = new Menu();

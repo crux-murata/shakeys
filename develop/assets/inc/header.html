@@ -3,23 +3,41 @@
   <p class="l-header_skip"><a href="#main">本文へ移動</a></p>
   <div class="l-header_inner">
     <p class="l-header_logo"><a href="/"><img src="/assets/img/common/logo_shakeys_white.svg" alt="シェーキーズ" width="510" height="151" loading="lazy"></a></p>
-    <div class="l-headerBurger">
-      <button class="l-headerBurger_btn" id="js-burgerBtn" type="button" aria-controls="js-menu" aria-label="メニューを開く" aria-haspopup="true" aria-expanded="false">Menu</button>
+    <div class="l-headerLang">
+      <button class="l-header_btn js-menuBtn" type="button" data-menu-type="lang" aria-controls="js-menu" aria-label="言語メニューを開く" aria-haspopup="true" aria-expanded="false"><span>Language</span></button>
     </div>
-    <div class="l-headerMenu" id="js-menu">
-      <div class="l-headerMenu_inner">
-        <p class="l-headerMenu_logo"><img src="/assets/img/common/logo_shakeys_white.svg" alt="シェーキーズ" width="510" height="151" loading="lazy">
-        </p>
-        <p class="l-headerMenu_text">American type crispy pizza and fries Viking style!</p>
-        <nav class="l-headerMenuNav">
-          <ul class="l-headerMenuNavList">
-            <li class="l-headerMenuNavList_item"><a href="/store-and-menu/"><span>店舗・メニュー紹介</span></a></li>
-            <li class="l-headerMenuNavList_item"><a href="/delivery/"><span>テイクアウト&amp;デリバリー</span></a></li>
-            <li class="l-headerMenuNavList_item"><a href="/about/"><span>シェーキーズのこと</span></a></li>
-            <li class="l-headerMenuNavList_item"><a href="/quality/"><span>クオリティ</span></a></li>
-            <li class="l-headerMenuNavList_item"><a href="/history/"><span>ヒストリー</span></a></li>
-          </ul>
-        </nav>
+    <div class="l-headerMenu">
+      <button class="l-header_btn js-menuBtn" type="button" data-menu-type="main" aria-controls="js-menu" aria-label="メインメニューを開く" aria-haspopup="true" aria-expanded="false"><span>Menu</span></button>
+    </div>
+    <div class="l-menu" id="js-menu">
+      <div class="l-menuBody is-lang">
+        <div class="l-menuBody_inner">
+          <nav class="l-menuNav is-lang" aria-label="言語メニュー">
+            <ul class="l-menuNavLangList">
+              <li class="l-menuNavLangList_item"><a class="e-btn01 cl-norewrite" href="/">日本語</a></li>
+              <li class="l-menuNavLangList_item"><a class="e-btn01 cl-norewrite" href="https://en.shakeys.jp/">English</a></li>
+              <li class="l-menuNavLangList_item"><a class="e-btn01 cl-norewrite" href="https://cn.shakeys.jp/">简体中文</a></li>
+              <li class="l-menuNavLangList_item"><a class="e-btn01 cl-norewrite" href="https://tw.shakeys.jp/">繁體中文</a></li>
+              <li class="l-menuNavLangList_item"><a class="e-btn01 cl-norewrite" href="https://ko.shakeys.jp/">한국어</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="l-menuBody is-main">
+        <div class="l-menuBody_inner">
+          <p class="l-menu_logo"><img src="/assets/img/common/logo_shakeys_white.svg" alt="シェーキーズ" width="510" height="151" loading="lazy">
+          </p>
+          <p class="l-menu_text">American type crispy pizza and fries Viking style!</p>
+          <nav class="l-menuNav" aria-label="メインメニュー">
+            <ul class="l-menuNavMainList">
+              <li class="l-menuNavMainList_item"><a href="/store-and-menu/"><span>店舗・メニュー紹介</span></a></li>
+              <li class="l-menuNavMainList_item"><a href="/delivery/"><span>テイクアウト&amp;デリバリー</span></a></li>
+              <li class="l-menuNavMainList_item"><a href="/about/"><span>シェーキーズのこと</span></a></li>
+              <li class="l-menuNavMainList_item"><a href="/quality/"><span>クオリティ</span></a></li>
+              <li class="l-menuNavMainList_item"><a href="/history/"><span>ヒストリー</span></a></li>
+            </ul>
+          </nav>
+        </div>
       </div>
     </div>
   </div>

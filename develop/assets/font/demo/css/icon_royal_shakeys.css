@@ -1,11 +1,11 @@
 @font-face {
   font-family: 'icon_royal_shakeys';
-  src: url('../font/icon_royal_shakeys.eot?27496366');
-  src: url('../font/icon_royal_shakeys.eot?27496366#iefix') format('embedded-opentype'),
-       url('../font/icon_royal_shakeys.woff2?27496366') format('woff2'),
-       url('../font/icon_royal_shakeys.woff?27496366') format('woff'),
-       url('../font/icon_royal_shakeys.ttf?27496366') format('truetype'),
-       url('../font/icon_royal_shakeys.svg?27496366#icon_royal_shakeys') format('svg');
+  src: url('../font/icon_royal_shakeys.eot?47293435');
+  src: url('../font/icon_royal_shakeys.eot?47293435#iefix') format('embedded-opentype'),
+       url('../font/icon_royal_shakeys.woff2?47293435') format('woff2'),
+       url('../font/icon_royal_shakeys.woff?47293435') format('woff'),
+       url('../font/icon_royal_shakeys.ttf?47293435') format('truetype'),
+       url('../font/icon_royal_shakeys.svg?47293435#icon_royal_shakeys') format('svg');
   font-weight: normal;
   font-style: normal;
 }
@@ -15,7 +15,7 @@
 @media screen and (-webkit-min-device-pixel-ratio:0) {
   @font-face {
     font-family: 'icon_royal_shakeys';
-    src: url('../font/icon_royal_shakeys.svg?27496366#icon_royal_shakeys') format('svg');
+    src: url('../font/icon_royal_shakeys.svg?47293435#icon_royal_shakeys') format('svg');
   }
 }
 */
@@ -81,3 +81,4 @@
 .icon-blank:before { content: '\e827'; } /* '' */
 .icon-pdf:before { content: '\e828'; } /* '' */
 .icon-tel:before { content: '\e829'; } /* '' */
+.icon-language:before { content: '\e830'; } /* '' */

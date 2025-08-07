@@ -7,17 +7,49 @@ header.l-header
   div.l-header_inner
     p.l-header_logo: a(href="/")
       +img(`${commonImgPath}logo_shakeys_white.svg`, 'シェーキーズ', true)
-    div.l-headerBurger
-      button#js-burgerBtn.l-headerBurger_btn(type="button" aria-controls="js-menu" aria-label="メニューを開く" aria-haspopup="true" aria-expanded="false") Menu
-    div#js-menu.l-headerMenu
-      div.l-headerMenu_inner
-        p.l-headerMenu_logo
-          +img(`${commonImgPath}logo_shakeys_white.svg`, 'シェーキーズ', true)
-        p.l-headerMenu_text American type crispy pizza and fries Viking style!
-        nav.l-headerMenuNav
-          ul.l-headerMenuNavList
-            li.l-headerMenuNavList_item: a(href="/store-and-menu/"): span 店舗・メニュー紹介
-            li.l-headerMenuNavList_item: a(href="/delivery/"): span テイクアウト&amp;デリバリー
-            li.l-headerMenuNavList_item: a(href="/about/"): span シェーキーズのこと
-            li.l-headerMenuNavList_item: a(href="/quality/"): span クオリティ
-            li.l-headerMenuNavList_item: a(href="/history/"): span ヒストリー
+    div.l-headerLang
+      button.l-header_btn.js-menuBtn(type="button" data-menu-type="lang" aria-controls="js-menu" aria-label="言語メニューを開く" aria-haspopup="true" aria-expanded="false"): span Language
+    div.l-headerMenu
+      button.l-header_btn.js-menuBtn(type="button" data-menu-type="main" aria-controls="js-menu" aria-label="メインメニューを開く" aria-haspopup="true" aria-expanded="false"): span Menu
+    div#js-menu.l-menu
+      div.l-menuBody.is-lang
+        div.l-menuBody_inner
+          nav.l-menuNav.is-lang(aria-label="言語メニュー")
+            ul.l-menuNavLangList
+              -
+                const langList = [
+                  {
+                    url: '/',
+                    label: '日本語'
+                  },
+                  {
+                    url: 'https://en.shakeys.jp/',
+                    label: 'English'
+                  },
+                  {
+                    url: 'https://cn.shakeys.jp/',
+                    label: '简体中文'
+                  },
+                  {
+                    url: 'https://tw.shakeys.jp/',
+                    label: '繁體中文'
+                  },
+                  {
+                    url: 'https://ko.shakeys.jp/',
+                    label: '한국어'
+                  },
+                ]
+              each lang in langList
+                li.l-menuNavLangList_item: a.e-btn01.cl-norewrite(href=`${lang.url}`) #{lang.label}
+      div.l-menuBody.is-main
+        div.l-menuBody_inner
+          p.l-menu_logo
+            +img(`${commonImgPath}logo_shakeys_white.svg`, 'シェーキーズ', true)
+          p.l-menu_text American type crispy pizza and fries Viking style!
+          nav.l-menuNav(aria-label="メインメニュー")
+            ul.l-menuNavMainList
+              li.l-menuNavMainList_item: a(href="/store-and-menu/"): span 店舗・メニュー紹介
+              li.l-menuNavMainList_item: a(href="/delivery/"): span テイクアウト&amp;デリバリー
+              li.l-menuNavMainList_item: a(href="/about/"): span シェーキーズのこと
+              li.l-menuNavMainList_item: a(href="/quality/"): span クオリティ
+              li.l-menuNavMainList_item: a(href="/history/"): span ヒストリー
