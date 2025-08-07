@@ -34,6 +34,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^store/PLAZAHOUSE/?(index.php)?$ /store-and-menu/plazahouse.html [L,R=301]
   RewriteRule ^store/TSUBOKAWA/?(index.php)?$ /store-and-menu/tsubogawa.html [L,R=301]
   RewriteRule ^store/AEONHAEBARU/?(index.php)?$ /store-and-menu/aeon-haebaru.html [L,R=301]
+  RewriteRule ^store-and-menu/cat/$ /store-and-menu/tokyo/ [L,R=301]
 
   ## メニューPDFのリダイレクト
   RewriteRule ^store/docs/sh_menu.pdf$ /store-and-menu/upfiles/sh_menu.pdf [L,R=301]
