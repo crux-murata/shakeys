@@ -291,10 +291,10 @@ common_body_css_class=p-storeAndMenu
             <div class="mainMenuList_container">
               <div class="mainMenuList">
                 <mt:Foreach name="cf_menu_json.items" as="item">
-                  <section class="mainMenuListItem">
+                  <div class="mainMenuListItem">
                     <div class="mainMenuListItem_inner">
                       <p class="mainMenuListItem_catch"><mt:NestVar encode_html="1" name="item.data.catch" /></p>
-                      <h4 class="mainMenuListItem_heading"><mt:NestVar encode_html="1" name="item.data.name" /></h4>
+                      <div class="mainMenuListItem_heading"><mt:NestVar name="item.data.name" /></div>
                     </div>
                     <mt:SetVarBlock name="thumb_id"><mt:NestVar encode_html="1" name="item.data.image.id" /></mt:SetVarBlock>
                     <mt:EntryAssets type="image">
@@ -302,7 +302,7 @@ common_body_css_class=p-storeAndMenu
                         <div class="mainMenuListItem_pic"><img src="<mt:AssetThumbnailURL width="600" height="600" square="1">" width="600" height="600" alt=""></div>
                       </mt:If>
                     </mt:EntryAssets>
-                  </section>
+                  </div>
                 </mt:Foreach>
               </div>
             </div>
