@@ -317,7 +317,7 @@
           data: ''
         },
         name: {
-          type: 'textarea',
+          type: 'tinymce',
           label: 'メニューの名前',
           description: '',
           data: ''
