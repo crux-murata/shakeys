@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
+        <loc>http://shakeys.dev.localhost/store-and-menu/202511.html</loc>
+        <lastmod>2025-11-28T12:47:45+09:00</lastmod>
+    </url>
+    <url>
         <loc>http://shakeys.dev.localhost/store-and-menu/post_1.html</loc>
         <lastmod>2025-03-12T13:28:13+09:00</lastmod>
     </url>
     <url>
         <loc>http://shakeys.dev.localhost/store-and-menu/tokyo-bay.html</loc>
-        <lastmod>2025-07-10T12:05:48+09:00</lastmod>
+        <lastmod>2025-11-28T12:48:48+09:00</lastmod>
     </url>
     <url>
         <loc>http://shakeys.dev.localhost/store-and-menu/post.html</loc>
@@ -26,7 +30,7 @@
     </url>
     <url>
         <loc>http://shakeys.dev.localhost/store-and-menu/kanto/</loc>
-        <lastmod>2025-07-10T12:05:48+09:00</lastmod>
+        <lastmod>2025-11-28T12:47:45+09:00</lastmod>
     </url>
     <url>
         <loc>http://shakeys.dev.localhost/store-and-menu/</loc>
