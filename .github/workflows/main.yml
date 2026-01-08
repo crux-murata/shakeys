@@ -23,6 +23,7 @@ jobs:
 
       - name: ソースコードを圧縮
         run: |
+            pwd ;
             cd ${{ vars.DEPLOY_DIR }} ;
             mkdir /tmp/${{ env.RANDOM_ID }};
             tar -zcf /tmp/${{ env.RANDOM_ID }}/${{ env.REPO_NAME }}-${{ env.RANDOM_ID }}.tar.gz .;
