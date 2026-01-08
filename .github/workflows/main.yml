@@ -9,25 +9,26 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: random ID ‚ğ¶¬
+      - name: random ID ã‚’ç”Ÿæˆ
         run: |
             echo "RANDOM_ID=$(uuidgen)" >> $GITHUB_ENV;
             echo "REPO_NAME=${{ github.event.repository.name }}" >> $GITHUB_ENV;
             echo "SRC_PATH=/tmp/${{ github.event.repository.name }}.tar.gz" >> $GITHUB_ENV;
 
-      - name: ƒ\[ƒXƒR[ƒh‚Ì Checkout
+      - name: ã‚½ãƒ¼ã‚¹ã‚³ãƒ¼ãƒ‰ã® Checkout
         uses: actions/checkout@v4
         with:
           ref: ${{ vars.DEPLOY_BRANCH }}
+          fetch-depth: 3
 
-      - name: ƒ\[ƒXƒR[ƒh‚ğˆ³k
+      - name: ã‚½ãƒ¼ã‚¹ã‚³ãƒ¼ãƒ‰ã‚’åœ§ç¸®
         run: |
             cd ${{ vars.DEPLOY_DIR }} ;
             mkdir /tmp/${{ env.RANDOM_ID }};
             tar -zcf /tmp/${{ env.RANDOM_ID }}/${{ env.REPO_NAME }}-${{ env.RANDOM_ID }}.tar.gz .;
             ls -la /tmp/${{ env.RANDOM_ID }}/${{ env.REPO_NAME }}-${{ env.RANDOM_ID }}.tar.gz
 
-      - name: SFTP ƒvƒƒgƒRƒ‹‚Åƒtƒ@ƒCƒ‹“]‘—
+      - name: SFTP ãƒ—ãƒ­ãƒˆã‚³ãƒ«ã§ãƒ•ã‚¡ã‚¤ãƒ«è»¢é€
         uses: wangyucode/sftp-upload-action@v2.0.4
         with:
           host: ${{ secrets.SSH_HOST }}
@@ -38,7 +39,7 @@ jobs:
           localDir: "/tmp/${{ env.RANDOM_ID }}/"
           remoteDir: "/srv/www/works/"
 
-      - name: ƒŠƒ‚[ƒgƒT[ƒo‚É”z’uˆ—‚ğ‚·‚é
+      - name: ãƒªãƒ¢ãƒ¼ãƒˆã‚µãƒ¼ãƒã«é…ç½®å‡¦ç†ã‚’ã™ã‚‹
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.SSH_HOST }}
