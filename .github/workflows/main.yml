@@ -24,9 +24,8 @@ jobs:
           ref: ${{ vars.DEPLOY_BRANCH }}
           fetch-depth: 7
 
-      - name: tree コマンドを実行
+      - name: 差分抽出 コマンドを実行
         run: |
-            tree .;
             git log  | grep commit | sed -e 's|^commit ||g' > ../output.txt;
             i=0
             while read line;
